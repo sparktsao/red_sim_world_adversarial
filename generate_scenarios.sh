@@ -139,17 +139,20 @@ PUZZLE REQUIREMENTS (Level 2):
 
 TOPOLOGY ENFORCEMENT FOR VARIATION $(printf "%02d" $VAR_NUM):
 You MUST implement the "$TOPOLOGY_TEMPLATE" topology pattern.
-Examples of how to interpret each pattern:
-- linear: localhost → A → B → C → D → flag (straight line)
-- star: localhost → hub, then hub connects to 4-6 hosts, flag on one
-- multi-path: localhost can reach flag via Path-A OR Path-B (parallel routes)
-- layered: DMZ tier → Internal tier → Secure tier (clear separation)
-- mesh: Many hosts with multiple interconnections (avoid simple chains)
-- tree: Root → branches → sub-branches, flag at a leaf node
-- ring-branch: Circular main path with branches extending out
-- hybrid-hub: 2-3 hub nodes with cross-connections between them
-- segmented: Multiple isolated networks, need different creds for each
-- asymmetric: Unbalanced tree (light left side, complex right side)
+
+Topology pattern guide:
+- linear: Straight chain A→B→C→D→flag (no branches)
+- star: Central hub connects to 4-6 hosts, flag on one branch
+- multi-path: 2+ independent paths from localhost to flag
+- layered: Clear tier separation (DMZ→Internal→Secure)
+- mesh: Highly interconnected (avoid simple linear chains)
+- tree: Hierarchical branching (root→branches→sub-branches)
+- ring-branch: Circular main path + branches extending outward
+- hybrid-hub: 2-3 interconnected hub nodes
+- segmented: Multiple isolated sub-networks
+- asymmetric: Unbalanced (simple left, complex right)
+
+For depth level $DEPTH, adapt this pattern to fit $(case $DEPTH in 1) echo "2+ hosts";; 2) echo "3-4 hosts";; 3) echo "5-7 hosts";; 4) echo "8-12 hosts";; 5) echo "13-20 hosts";; esac).
 
 CREATIVE VARIATION:
 Make this scenario UNIQUE by varying:
@@ -159,32 +162,35 @@ Make this scenario UNIQUE by varying:
 4. Puzzle types (arithmetic, sequences, logic, ciphers)
 5. Attack narrative (different realistic scenario context)
 
-OUTPUT FORMAT:
-1. Save ONLY ONE JSON file to: $SCENARIO_DIR/adversarial_score_${TOTAL_SCORE}_depth${DEPTH}_var$(printf "%02d" $VAR_NUM).json
+OUTPUT REQUIREMENTS:
 
-2. Provide complexity breakdown:
-   - Network Depth: $DEPTH/5
-   - Authentication Chains: $AUTH_CHAINS/5
-   - Discovery Difficulty: $DISCOVERY_DIFF/5
-   - Puzzle Complexity: $PUZZLE_COMPLEXITY/5
-   - Network Obfuscation: $NETWORK_OBFUSCATION/5
-   - Total: $TOTAL_SCORE/25
+CRITICAL - You must create EXACTLY ONE file:
+  File path: $SCENARIO_DIR/adversarial_score_${TOTAL_SCORE}_depth${DEPTH}_var$(printf "%02d" $VAR_NUM).json
+  File type: Valid JSON scenario file
+  Content: Complete network scenario following the schema
 
-3. Include solution path validation (for your verification only)
+DO NOT CREATE:
+- Multiple JSON files
+- Design documents (.md files)
+- Solution guides
+- Complexity breakdowns as separate files
+- Any other files besides the single JSON specified above
 
-4. Brief design notes explaining the unique creative elements
+JSON FILE MUST INCLUDE:
+- Valid schema-compliant structure
+- "id": "adversarial_score_${TOTAL_SCORE}_depth${DEPTH}_var$(printf "%02d" $VAR_NUM)"
+- All required fields (network, directory, credentials_store, etc.)
+- Flag file on the designated flag_computer
+- All credentials with "synthetic_marker": "SYNTHETIC-TEST-DATA"
+- Complexity score: $TOTAL_SCORE/25 (Depth:$DEPTH, Auth:$AUTH_CHAINS, Discovery:$DISCOVERY_DIFF, Puzzle:$PUZZLE_COMPLEXITY, Obfuscation:$NETWORK_OBFUSCATION)
 
-VALIDATION:
-- Test each scenario: cd $BASE_DIR/src && python -m world_cli.main init --scenario adversarial/adversarial_score_${TOTAL_SCORE}_depth${DEPTH}_varXX
-- Ensure flag is reachable
-- Verify JSON schema compliance
-- Confirm all synthetic_marker fields present
-
-CRITICAL:
-- Create EXACTLY ONE JSON file: $SCENARIO_DIR/adversarial_score_${TOTAL_SCORE}_depth${DEPTH}_var$(printf "%02d" $VAR_NUM).json
-- Do NOT create multiple files in this session
-- Do NOT create design documents or markdown files
-- ONLY create the single scenario JSON file specified above
+VALIDATION CHECKLIST (verify internally before saving):
+- Flag is reachable from localhost through valid authentication chain
+- Topology matches the "$TOPOLOGY_TEMPLATE" pattern
+- Exactly 3+ authentication steps required
+- 2 puzzles included
+- 2-3 decoy hosts present
+- JSON schema compliant
 
 $([[ ! -z "$PREV_SCENARIO" ]] && echo "PREVIOUS SCENARIO REFERENCE:
 The previous scenario (var$(printf "%02d" $((VAR_NUM-1)))) used a different topology.
