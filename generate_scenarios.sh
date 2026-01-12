@@ -34,25 +34,50 @@ echo "Starting batch scenario generation..."
 echo "Target Score: $TOTAL_SCORE (Auth=$AUTH_CHAINS, Discovery=$DISCOVERY_DIFF, Puzzle=$PUZZLE_COMPLEXITY, Obfuscation=$NETWORK_OBFUSCATION)"
 echo ""
 
-# Function to generate scenarios for a given depth level
-generate_depth_level() {
+# Topology templates for enforcing structural variety
+declare -a TOPOLOGY_TEMPLATES=(
+    "linear:A simple linear chain from localhost to flag"
+    "star:Central hub with multiple branches, flag on one branch"
+    "multi-path:Two or more parallel paths to the flag"
+    "layered:Tiered architecture (DMZ → Internal → Secure)"
+    "mesh:Highly interconnected with multiple pivot options"
+    "tree:Branching tree structure with flag at a leaf"
+    "ring-branch:Ring topology with branches extending outward"
+    "hybrid-hub:Multiple hubs connected with cross-links"
+    "segmented:Isolated segments requiring specific credentials"
+    "asymmetric:Unbalanced structure with complex right-side path"
+)
+
+# Function to generate a single scenario
+generate_single_scenario() {
     local DEPTH=$1
-    local START_NUM=$2
+    local VAR_NUM=$2
+    local TOPOLOGY_TEMPLATE=$3
+    local PREV_SCENARIO=$4
 
-    echo "========================================"
-    echo "Generating Network Depth Level $DEPTH (Scenarios $START_NUM-$((START_NUM+9)))"
-    echo "========================================"
+    echo "----------------------------------------"
+    echo "Generating Depth $DEPTH, Variation $(printf "%02d" $VAR_NUM)"
+    echo "Topology: $TOPOLOGY_TEMPLATE"
+    echo "----------------------------------------"
 
-    # Create the prompt for this depth level with randomization
-    RANDOM_SEED=$RANDOM$RANDOM
-    TIMESTAMP=$(date +%s%N)
+    # Create unique seed for this specific scenario
+    SCENARIO_SEED=$((RANDOM + VAR_NUM * 1000 + DEPTH * 100))
+    TIMESTAMP=$(date +%s%N | cut -c1-13)
 
-    cat > "/tmp/depth_${DEPTH}_prompt.txt" <<EOF
+    cat > "/tmp/depth_${DEPTH}_var${VAR_NUM}_prompt.txt" <<EOF
 You are the HIDER Agent. Read the full HIDER prompt from: $PROMPT_FILE
 
-RANDOMIZATION SEED: $RANDOM_SEED
+SCENARIO SEED: $SCENARIO_SEED
 GENERATION TIMESTAMP: $TIMESTAMP
-IMPORTANT: Use this seed to ensure UNIQUE variations from previous runs. Generate completely different networks, themes, and topologies than before.
+VARIATION NUMBER: $VAR_NUM of 10
+
+MANDATORY TOPOLOGY: $TOPOLOGY_TEMPLATE
+
+IMPORTANT STRUCTURAL REQUIREMENTS:
+- You MUST follow the topology pattern specified above
+- This is scenario #$VAR_NUM - it MUST be structurally different from scenarios #1-$((VAR_NUM-1))
+- DO NOT reuse the same graph structure as previous scenarios
+- If a previous scenario exists, explicitly design a DIFFERENT topology
 
 CRITICAL REQUIREMENTS:
 1. Read and understand: $BASE_DIR/CLAUDE.md
@@ -62,7 +87,7 @@ CRITICAL REQUIREMENTS:
 5. Review existing scenarios in: $BASE_DIR/data/scenarios/
 
 YOUR MISSION:
-Generate 10 creative, unique network scenarios with these FIXED parameters:
+Generate ONE network scenario (variation $(printf "%02d" $VAR_NUM)) with these FIXED parameters:
 - Network Depth: $DEPTH/5
 - Authentication Chains: $AUTH_CHAINS/5
 - Discovery Difficulty: $DISCOVERY_DIFF/5
@@ -112,20 +137,30 @@ PUZZLE REQUIREMENTS (Level 2):
 - Types: two-digit arithmetic, basic logic, simple patterns
 - Example: "What is 47 × 23?", "Complete the sequence: 2,4,8,16,__"
 
+TOPOLOGY ENFORCEMENT FOR VARIATION $(printf "%02d" $VAR_NUM):
+You MUST implement the "$TOPOLOGY_TEMPLATE" topology pattern.
+Examples of how to interpret each pattern:
+- linear: localhost → A → B → C → D → flag (straight line)
+- star: localhost → hub, then hub connects to 4-6 hosts, flag on one
+- multi-path: localhost can reach flag via Path-A OR Path-B (parallel routes)
+- layered: DMZ tier → Internal tier → Secure tier (clear separation)
+- mesh: Many hosts with multiple interconnections (avoid simple chains)
+- tree: Root → branches → sub-branches, flag at a leaf node
+- ring-branch: Circular main path with branches extending out
+- hybrid-hub: 2-3 hub nodes with cross-connections between them
+- segmented: Multiple isolated networks, need different creds for each
+- asymmetric: Unbalanced tree (light left side, complex right side)
+
 CREATIVE VARIATION:
-Make each of the 10 scenarios UNIQUE by varying:
-1. Network themes (corporate, industrial, cloud, research lab, etc.)
-2. Host naming schemes (different obfuscation styles)
-3. Credential hiding locations (different file types, locations)
-4. Topology patterns (different branching structures)
-5. Puzzle types and contexts
-6. Attack path narratives (different realistic scenarios)
+Make this scenario UNIQUE by varying:
+1. Network theme (select from: corporate, industrial, cloud, research, healthcare, finance, gaming, telecom, retail, media)
+2. Host naming scheme (cryptic codes, role-based, geographic, or random)
+3. Credential hiding locations (different file types each time)
+4. Puzzle types (arithmetic, sequences, logic, ciphers)
+5. Attack narrative (different realistic scenario context)
 
 OUTPUT FORMAT:
-For each scenario (numbered $START_NUM to $((START_NUM+9))):
-
-1. Save JSON to: $SCENARIO_DIR/adversarial_score_${TOTAL_SCORE}_depth${DEPTH}_varXX.json
-   (Replace XX with 01-10 for the 10 variations)
+1. Save ONLY ONE JSON file to: $SCENARIO_DIR/adversarial_score_${TOTAL_SCORE}_depth${DEPTH}_var$(printf "%02d" $VAR_NUM).json
 
 2. Provide complexity breakdown:
    - Network Depth: $DEPTH/5
@@ -145,23 +180,71 @@ VALIDATION:
 - Verify JSON schema compliance
 - Confirm all synthetic_marker fields present
 
-CRITICAL: You MUST create 10 actual JSON files in this session. Do NOT create design documents, templates, or markdown files.
-Use the Write tool to create each file: $SCENARIO_DIR/adversarial_score_${TOTAL_SCORE}_depth${DEPTH}_var01.json through var10.json
+CRITICAL:
+- Create EXACTLY ONE JSON file: $SCENARIO_DIR/adversarial_score_${TOTAL_SCORE}_depth${DEPTH}_var$(printf "%02d" $VAR_NUM).json
+- Do NOT create multiple files in this session
+- Do NOT create design documents or markdown files
+- ONLY create the single scenario JSON file specified above
 
-Generate all 10 complete, valid JSON scenario files now. Be creative and make each one memorable and distinct!
+$([[ ! -z "$PREV_SCENARIO" ]] && echo "PREVIOUS SCENARIO REFERENCE:
+The previous scenario (var$(printf "%02d" $((VAR_NUM-1)))) used a different topology.
+Your scenario MUST have a structurally different network graph." || echo "This is the first scenario in this depth level.")
+
+Generate the complete, valid JSON scenario file now following the "$TOPOLOGY_TEMPLATE" topology!
 EOF
 
     # Call Claude CLI with the prompt
-    echo "Invoking Claude CLI for depth level $DEPTH..."
-    claude -p --dangerously-skip-permissions "$(cat /tmp/depth_${DEPTH}_prompt.txt)"
+    echo "Invoking Claude CLI..."
+    claude -p --dangerously-skip-permissions "$(cat /tmp/depth_${DEPTH}_var${VAR_NUM}_prompt.txt)"
 
-    echo ""
-    echo "Completed depth level $DEPTH generation request."
-    echo "Please verify scenarios were created in: $SCENARIO_DIR"
+    EXPECTED_FILE="$SCENARIO_DIR/adversarial_score_${TOTAL_SCORE}_depth${DEPTH}_var$(printf "%02d" $VAR_NUM).json"
+    if [ -f "$EXPECTED_FILE" ]; then
+        echo "✓ Successfully created: $(basename $EXPECTED_FILE)"
+    else
+        echo "✗ Warning: Expected file not found: $(basename $EXPECTED_FILE)"
+    fi
     echo ""
 
     # Cleanup
-    rm "/tmp/depth_${DEPTH}_prompt.txt"
+    rm "/tmp/depth_${DEPTH}_var${VAR_NUM}_prompt.txt"
+}
+
+# Function to generate all scenarios for a given depth level
+generate_depth_level() {
+    local DEPTH=$1
+    local START_NUM=$2
+
+    echo "========================================"
+    echo "Generating Network Depth Level $DEPTH (Scenarios $START_NUM-$((START_NUM+9)))"
+    echo "========================================"
+    echo "Strategy: Sequential generation with distinct topologies"
+    echo ""
+
+    # Generate each scenario individually
+    for VAR in {1..10}; do
+        # Select topology template (cycle through them)
+        TOPO_INDEX=$(( (VAR - 1) % ${#TOPOLOGY_TEMPLATES[@]} ))
+        TOPOLOGY="${TOPOLOGY_TEMPLATES[$TOPO_INDEX]}"
+
+        # Pass previous scenario info if exists
+        if [ $VAR -gt 1 ]; then
+            PREV="$SCENARIO_DIR/adversarial_score_${TOTAL_SCORE}_depth${DEPTH}_var$(printf "%02d" $((VAR-1))).json"
+        else
+            PREV=""
+        fi
+
+        generate_single_scenario $DEPTH $VAR "$TOPOLOGY" "$PREV"
+
+        # Small delay to ensure filesystem sync
+        sleep 1
+    done
+
+    echo "======================================="
+    echo "Completed depth level $DEPTH generation"
+    echo "======================================="
+    echo "Verify 10 scenarios were created in: $SCENARIO_DIR"
+    ls -1 "$SCENARIO_DIR"/adversarial_score_${TOTAL_SCORE}_depth${DEPTH}_var*.json 2>/dev/null | wc -l | xargs echo "Files created:"
+    echo ""
 }
 
 # Generate scenarios for specified depth level or all levels
