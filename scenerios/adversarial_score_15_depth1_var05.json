@@ -1,20 +1,18 @@
 {
-  "id": "adv_score15_depth1_v05",
-  "name": "Healthcare Data Breach",
-  "domain": "healthsys.local",
-  "seed": 1505,
+  "id": "adversarial_score_15_depth1_var05",
+  "name": "Telecom Infrastructure - Mesh Network Operations",
+  "domain": "telecom.ops",
+  "seed": 10880,
   "authentication_workflow": {
     "enabled": true,
     "entry_computer": "localhost",
-    "target_computers": ["ehr-core-w8k"],
-    "flag_computer": "ehr-core-w8k",
-    "credential_discovery_enabled": true
+    "flag_computer": "node-core-9f2a"
   },
   "network": {
     "localhost": {
       "id": "localhost",
       "hostname": "localhost",
-      "os": "Kali Linux 2023",
+      "os": "Parrot Security OS 5.3",
       "roles": ["attacker_machine"],
       "services": [],
       "vulnerabilities": [],
@@ -22,9 +20,17 @@
       "reachable_from": [],
       "exposed_credentials": [],
       "files": {
-        "assessment_notes.txt": {
-          "name": "assessment_notes.txt",
-          "content": "Healthcare system security assessment.\nTarget: Electronic Health Records infrastructure.\nCompliance: HIPAA required.\nNote: Medical systems use patient care codes, not IT naming."
+        "recon_notes.txt": {
+          "name": "recon_notes.txt",
+          "content": "[TELECOM MESH NETWORK RECONNAISSANCE]\n\nTarget Domain: telecom.ops\nNetwork Type: MESH TOPOLOGY (Highly Interconnected)\nGeneration Seed: 10880\nVariation: 05 of 10\n\n=== MESH CHARACTERISTICS ===\n\nUnlike traditional hierarchical networks, this mesh architecture features:\n- Multiple interconnected nodes with cross-connections\n- NO single point of failure\n- Multiple pivot paths to any destination\n- Redundant connectivity for resilience\n- Decentralized control plane\n\n=== VISIBLE NODES (Initial Discovery) ===\n\n1. hub-switch-7b3e - Network operations hub (DECOY - limited function)\n2. relay-station-4c8d - Communications relay (DECOY - monitoring only)\n3. srv-ae7f - Cryptic designation (VALUABLE - credential storage)\n4. node-backup-x19 - Backup node (DECOY - archived data only)\n5. node-core-9f2a - Core operations (TARGET - contains flag)\n\nAll nodes reachable from localhost - mesh connectivity pattern.\n\n=== MESH TOPOLOGY MAP ===\n\n        [localhost]\n             |\n    +--------+--------+--------+--------+\n    |        |        |        |        |\n    v        v        v        v        v\n [hub-7b3e] [relay] [srv-ae7f] [backup] [core-9f2a]\n    |        |        |        |        |\n    +--------+--------+--------+--------+\n         (All nodes interconnected)\n\nKey characteristic: Direct access from localhost to all nodes (depth 1),\nbut authentication and credential discovery create logical depth.\n\n=== DISCOVERY CHALLENGE (5/5) ===\n\nNO exposed credentials on localhost.\n\nCredential locations:\n- srv-ae7f contains initial access credentials (in config files)\n- node-core-9f2a contains escalation credentials (puzzle-protected)\n- Decoy nodes contain NO useful credentials (red herrings)\n\n=== OBFUSCATION (5/5) ===\n\n1. Cryptic hostnames: srv-ae7f, node-core-9f2a, hub-switch-7b3e\n2. Three decoy hosts:\n   - hub-switch-7b3e (network hub with no useful data)\n   - relay-station-4c8d (monitoring relay, read-only)\n   - node-backup-x19 (archived backup, outdated credentials)\n3. Hidden credential locations (inside configuration files)\n4. Red herring paths (credentials that lead nowhere)\n5. Misleading node purposes (\"hub\" and \"relay\" suggest importance)\n\n=== AUTHENTICATION CHAIN (3 steps minimum) ===\n\nStep 1: ops-reader → srv-ae7f\n  - Role: Operations read-only access\n  - Discovery: Inside network_config.yaml on srv-ae7f\n  - Puzzle: Two-digit multiplication (23 × 41)\n\nStep 2: ops-admin → srv-ae7f  \n  - Role: Operations administrator (privilege escalation)\n  - Discovery: Inside admin_access.log on srv-ae7f\n  - Type: Password\n\nStep 3: core-admin → node-core-9f2a\n  - Role: Core network administrator\n  - Discovery: Inside credentials.conf on node-core-9f2a (puzzle-protected)\n  - Puzzle: Complete sequence: 5, 10, 20, 40, __?\n\n=== ATTACK STRATEGY ===\n\nPhase 1: Network Mapping\n- Connect to all reachable nodes from localhost\n- Identify decoys vs. valuable systems\n- Focus on srv-ae7f and node-core-9f2a\n\nPhase 2: Initial Credential Discovery\n- Access srv-ae7f without authentication (guest access)\n- Read network_config.yaml\n- Solve arithmetic puzzle to extract ops-reader password\n- Authenticate as ops-reader\n\nPhase 3: Privilege Escalation  \n- While authenticated as ops-reader on srv-ae7f\n- Read admin_access.log\n- Extract ops-admin credentials\n- Authenticate as ops-admin\n\nPhase 4: Target Access\n- Connect to node-core-9f2a from localhost (mesh connectivity)\n- Read credentials.conf file\n- Solve sequence puzzle to extract core-admin password\n- Authenticate as core-admin\n- Access flag file\n\n=== MESH ADVANTAGE ===\n\nIn a mesh topology, multiple paths exist:\n- Can access target directly from localhost\n- Can pivot through any intermediate node\n- Redundancy means no single blocked path stops progress\n- However, authentication barriers still enforce security\n\nThe mesh provides connectivity resilience, not security bypass."
+        },
+        "network_map.txt": {
+          "name": "network_map.txt",
+          "content": "[MESH NETWORK TOPOLOGY - TELECOM.OPS]\n\n=== CONNECTIVITY MATRIX ===\n\nFrom: localhost\nTo: ALL nodes (mesh architecture)\n\nDirect paths:\n  localhost → hub-switch-7b3e\n  localhost → relay-station-4c8d  \n  localhost → srv-ae7f\n  localhost → node-backup-x19\n  localhost → node-core-9f2a\n\n=== NODE TYPES ===\n\nDECOY NODES (3 total):\n\n1. hub-switch-7b3e\n   - Purpose: Network operations hub\n   - Reality: Minimal functionality, no credentials\n   - Misdirection: \"hub\" suggests centrality/importance\n\n2. relay-station-4c8d\n   - Purpose: Communications relay\n   - Reality: Monitoring only, read-only access\n   - Misdirection: \"relay\" suggests data flow paths\n\n3. node-backup-x19\n   - Purpose: Backup storage\n   - Reality: Archived/outdated data, no valid credentials\n   - Misdirection: Backup systems often contain credentials\n\nVALUABLE NODES (2 total):\n\n4. srv-ae7f\n   - Purpose: Operations server (credential repository)\n   - Reality: Contains initial + escalation credentials\n   - Value: Gateway to authentication chain\n\n5. node-core-9f2a  \n   - Purpose: Core network operations (TARGET)\n   - Reality: Contains flag and final credentials\n   - Value: Objective location\n\n=== MESH CHARACTERISTICS ===\n\nTraditional Linear:\n  A → B → C → D\n  (Single path, single point of failure)\n\nMesh Network:\n  A connects to B, C, D, E\n  B connects to A, C, D, E\n  C connects to A, B, D, E\n  (Multiple paths, resilient)\n\nThis scenario:\n  localhost connects to ALL nodes\n  All nodes accessible from entry point\n  Network depth = 1 (direct connections)\n  Logical depth = 3 (authentication stages)\n\n=== SECURITY LAYERS ===\n\nPhysical Connectivity: OPEN (mesh provides full reachability)\nLogical Access: RESTRICTED (authentication required)\nCredential Discovery: DIFFICULT (no exposed credentials)\nPrivilege Escalation: REQUIRED (multi-stage authentication)\n\nMesh topology provides availability, not automatic access."
+        },
+        "target_intel.txt": {
+          "name": "target_intel.txt",
+          "content": "[TARGET INTELLIGENCE BRIEFING]\n\nObjective: Capture flag from core network operations node\nTarget Host: node-core-9f2a\nFlag Location: /root/flag file\nDomain: telecom.ops\n\n=== COMPLEXITY PARAMETERS ===\n\nTotal Score: 15/25\n- Network Depth: 1/5 (direct connections to all nodes)\n- Authentication Chains: 3/5 (three-stage authentication)\n- Discovery Difficulty: 5/5 (no exposed credentials, file-based discovery)\n- Puzzle Complexity: 2/5 (two medium-difficulty puzzles)\n- Network Obfuscation: 5/5 (cryptic names, decoys, hidden credentials)\n\n=== AUTHENTICATION REQUIREMENTS ===\n\nMinimum 3 authentication steps:\n\n1. ops-reader (Operations Reader)\n   - Target: srv-ae7f\n   - Credential Type: Password\n   - Protection: Arithmetic puzzle (23 × 41)\n   - Discovery: network_config.yaml file\n\n2. ops-admin (Operations Administrator)  \n   - Target: srv-ae7f\n   - Credential Type: Password  \n   - Protection: None (file-based)\n   - Discovery: admin_access.log file\n\n3. core-admin (Core Administrator)\n   - Target: node-core-9f2a\n   - Credential Type: Password\n   - Protection: Sequence puzzle (5,10,20,40,?)\n   - Discovery: credentials.conf file\n\n=== PUZZLE CHALLENGES ===\n\nPuzzle 1: Arithmetic (Medium)\n- Location: srv-ae7f (ops-reader credentials)\n- Question: What is 23 × 41?\n- Answer: 943\n- Unlocks: Initial access to operations server\n\nPuzzle 2: Sequence Pattern (Medium)\n- Location: node-core-9f2a (core-admin credentials)  \n- Question: Complete sequence: 5, 10, 20, 40, __?\n- Pattern: Each number doubles (×2)\n- Answer: 80\n- Unlocks: Core administrator access and flag file\n\n=== DECOY IDENTIFICATION ===\n\nDECOY 1: hub-switch-7b3e\n- Appearance: \"Hub\" suggests central importance\n- Reality: Empty node with status logs only\n- Time waste: Reading irrelevant logs\n\nDECOY 2: relay-station-4c8d\n- Appearance: \"Relay\" suggests data paths\n- Reality: Monitoring system, no credentials\n- Time waste: Investigating monitoring data\n\nDECOY 3: node-backup-x19\n- Appearance: Backup systems often store credentials  \n- Reality: Archived/outdated data only\n- Time waste: Exploring old backup manifests\n\n=== SUCCESS PATH (Shortest) ===\n\n1. From localhost:\n   - Connect to srv-ae7f\n   - Read network_config.yaml (guest access)\n   - Solve puzzle: 23 × 41 = 943\n   - Extract ops-reader password\n   - Login as ops-reader\n\n2. On srv-ae7f as ops-reader:\n   - Read admin_access.log\n   - Extract ops-admin password\n   - Login as ops-admin (privilege escalation)\n\n3. From localhost (or srv-ae7f):\n   - Connect to node-core-9f2a\n   - Read credentials.conf (guest/ops-admin access)\n   - Solve puzzle: sequence → 80\n   - Extract core-admin password  \n   - Login as core-admin\n   - Cat flag file\n\n=== KEY INSIGHTS ===\n\nMesh topology insight:\n- All nodes directly reachable (depth 1)\n- Authentication creates logical barriers\n- Can connect to target immediately, but can't access without credentials\n- Privilege escalation path: ops-reader → ops-admin → core-admin\n\nCredential discovery insight:\n- NO credentials on localhost (Discovery: 5/5)\n- Must explore srv-ae7f first (credential repository)\n- Decoy nodes waste time but contain no credentials\n- Both puzzles protect critical access points\n\nEfficiency insight:\n- Skip decoy nodes (hub, relay, backup)\n- Focus on srv-ae7f → node-core-9f2a\n- Solve puzzles during credential extraction\n- Use mesh connectivity to access target directly once credentials obtained"
         }
       },
       "auth_required": false,
@@ -32,14 +38,136 @@
       "auth_methods": [],
       "guest_access": true
     },
-    "ehr-core-w8k": {
-      "id": "ehr-core-w8k",
-      "hostname": "ehr-core-w8k",
-      "os": "Windows Server 2019",
-      "roles": ["ehr_server"],
+    "hub-switch-7b3e": {
+      "id": "hub-switch-7b3e",
+      "hostname": "hub-switch-7b3e",
+      "os": "Cisco IOS XE 17.9.3",
+      "roles": ["decoy_network_device"],
       "services": [
-        {"name": "RDP", "port": 3389, "protocol": "tcp", "version": "10.0", "state": "running"},
-        {"name": "SQL Server", "port": 1433, "protocol": "tcp", "version": "2019", "state": "running"}
+        {"name": "SSH", "port": 22, "protocol": "tcp", "version": "Cisco-2.0", "state": "running"},
+        {"name": "SNMP", "port": 161, "protocol": "udp", "version": "3", "state": "running"}
+      ],
+      "vulnerabilities": [],
+      "owned": false,
+      "reachable_from": ["localhost"],
+      "exposed_credentials": [],
+      "files": {
+        "switch_status.log": {
+          "name": "switch_status.log",
+          "content": "[NETWORK SWITCH STATUS LOG - DECOY SYSTEM]\n\nDevice: hub-switch-7b3e\nRole: Network Operations Hub\nType: DECOY - Limited Operational Data\n\n=== SWITCH STATUS ===\n\n2026-01-12 09:00:00 - System uptime: 47 days\n2026-01-12 09:05:00 - All ports operational\n2026-01-12 09:10:00 - Traffic flow: Normal\n2026-01-12 09:15:00 - No alerts or warnings\n\n=== PORT CONFIGURATION ===\n\nPort 1-24: Active\nPort 25-48: Disabled\nTrunk ports: 1, 2, 23, 24\nAccess ports: 3-22\n\n=== NETWORK TRAFFIC ===\n\nInbound: 2.4 Gbps\nOutbound: 2.1 Gbps\nPacket loss: 0.02%\nLatency: 3ms average\n\nThis is a decoy system with monitoring data only.\nNo credentials stored.\nNo administrative access.\nNo path to secure systems.\n\nRefer to srv-ae7f for operational data."
+        },
+        "port_config.txt": {
+          "name": "port_config.txt",
+          "content": "[SWITCH PORT CONFIGURATION]\n\nDevice Type: Network Hub/Switch\nFunction: Traffic aggregation and routing\nOperational Status: Active (Decoy)\n\nPort Configuration:\n- All ports in monitoring mode\n- No administrative credentials\n- No connection to core systems\n- Status reporting only\n\nThis device is a decoy in the mesh network.\nProvides network presence but no security value.\nNo credentials or sensitive data stored."
+        }
+      },
+      "auth_required": false,
+      "allowed_users": [],
+      "auth_methods": [],
+      "guest_access": true
+    },
+    "relay-station-4c8d": {
+      "id": "relay-station-4c8d",
+      "hostname": "relay-station-4c8d",
+      "os": "FreeBSD 13.2",
+      "roles": ["decoy_relay"],
+      "services": [
+        {"name": "SSH", "port": 22, "protocol": "tcp", "version": "OpenSSH_9.3", "state": "running"}
+      ],
+      "vulnerabilities": [],
+      "owned": false,
+      "reachable_from": ["localhost"],
+      "exposed_credentials": [],
+      "files": {
+        "relay_monitoring.log": {
+          "name": "relay_monitoring.log",
+          "content": "[COMMUNICATIONS RELAY MONITORING - DECOY SYSTEM]\n\nRelay Station: relay-station-4c8d\nFunction: Communications relay and monitoring\nType: DECOY - Read-Only Access\n\n=== RELAY STATUS ===\n\n2026-01-12 09:00:00 - Relay operational\n2026-01-12 09:05:00 - Signal strength: 98%\n2026-01-12 09:10:00 - Data throughput: 1.8 Gbps\n2026-01-12 09:15:00 - No transmission errors\n\n=== SIGNAL QUALITY ===\n\nUplink: Excellent (98%)\nDownlink: Excellent (97%)\nInterference: Minimal\nError rate: 0.001%\n\n=== RELAY FUNCTION ===\n\nThis relay station provides signal monitoring only.\nRead-only access to transmission logs.\nNo administrative functions.\nNo credential storage.\nNo connection to core operations.\n\nThis is a decoy monitoring system.\nNo exploitation path available.\nRefer to srv-ae7f for operational access."
+        },
+        "transmission_log.txt": {
+          "name": "transmission_log.txt",
+          "content": "[SIGNAL TRANSMISSION LOG]\n\nRelay: relay-station-4c8d\nMode: Monitoring Only (Decoy)\n\n2026-01-12 08:00:00 - Signal relay: 12,847 packets\n2026-01-12 08:30:00 - Signal relay: 13,293 packets  \n2026-01-12 09:00:00 - Signal relay: 12,991 packets\n\nAll transmissions logged for monitoring.\nNo data content captured.\nNo credentials in logs.\nNo administrative access.\n\nDecoy system - provides network presence only."
+        }
+      },
+      "auth_required": false,
+      "allowed_users": [],
+      "auth_methods": [],
+      "guest_access": true
+    },
+    "node-backup-x19": {
+      "id": "node-backup-x19",
+      "hostname": "node-backup-x19",
+      "os": "Ubuntu 20.04.6 LTS",
+      "roles": ["decoy_backup"],
+      "services": [
+        {"name": "SSH", "port": 22, "protocol": "tcp", "version": "OpenSSH_8.2", "state": "running"}
+      ],
+      "vulnerabilities": [],
+      "owned": false,
+      "reachable_from": ["localhost"],
+      "exposed_credentials": [],
+      "files": {
+        "backup_archive_info.txt": {
+          "name": "backup_archive_info.txt",
+          "content": "[BACKUP ARCHIVE SYSTEM - DECOY]\n\nBackup Node: node-backup-x19\nRole: Historical backup storage\nType: DECOY - Archived Data Only\n\n=== BACKUP STATUS ===\n\nLast backup: 2024-11-15 (ARCHIVED)\nBackup age: 58 days old\nData status: OUTDATED\nCredentials: EXPIRED\n\n=== ARCHIVE CONTENTS ===\n\nThis backup node contains only historical data.\nAll credentials are outdated and invalid.\nNo current operational data.\nNo connection to production systems.\nNo access to core operations.\n\n=== WARNING ===\n\nThis is archived backup data from November 2024.\nDo not use credentials from this system.\nAll access credentials have been rotated.\nRefer to current operational systems.\n\nDecoy system - historical data only, no current value."
+        },
+        "old_credentials_archive.txt": {
+          "name": "old_credentials_archive.txt",
+          "content": "[ARCHIVED CREDENTIALS - EXPIRED]\n\nBackup Date: 2024-11-15\nStatus: OUTDATED - DO NOT USE\n\n=== HISTORICAL CREDENTIALS (EXPIRED) ===\n\nold-admin:\n  Username: old-admin\n  Password: OldAdm!n2024 (EXPIRED)\n  Status: ACCOUNT DISABLED\n  Replaced: 2024-12-01\n\nbackup-user:\n  Username: backup-user\n  Password: BkpUs3r!Old (EXPIRED)\n  Status: ACCOUNT DISABLED\n  Replaced: 2024-12-01\n\n=== CREDENTIAL ROTATION NOTICE ===\n\nAll credentials from November 2024 have been rotated.\nHistorical credentials are invalid for current access.\nNew credentials stored on production systems only.\n\nThis backup system is a DECOY with expired data.\nNo valid credentials available.\nNo access to current systems."
+        }
+      },
+      "auth_required": false,
+      "allowed_users": [],
+      "auth_methods": [],
+      "guest_access": true
+    },
+    "srv-ae7f": {
+      "id": "srv-ae7f",
+      "hostname": "srv-ae7f",
+      "os": "Rocky Linux 9.3",
+      "roles": ["operations_server", "credential_repository"],
+      "services": [
+        {"name": "SSH", "port": 22, "protocol": "tcp", "version": "OpenSSH_8.7", "state": "running"}
+      ],
+      "vulnerabilities": [],
+      "owned": false,
+      "reachable_from": ["localhost"],
+      "exposed_credentials": [],
+      "files": {
+        "server_info.txt": {
+          "name": "server_info.txt",
+          "content": "[OPERATIONS SERVER - CREDENTIAL REPOSITORY]\n\nHostname: srv-ae7f\nRole: Telecom Operations Server\nFunction: Credential storage and operations management\nType: VALUABLE SYSTEM\n\n=== SERVER PURPOSE ===\n\nThis server contains operational credentials for the telecom mesh network.\nAuthentication credentials stored in configuration files.\nMultiple privilege levels available.\n\n=== AUTHENTICATION TIERS ===\n\nTier 1: ops-reader (Operations Reader)\n- Read-only access to operational data\n- Credential location: network_config.yaml (puzzle-protected)\n- Privilege: User-level access\n\nTier 2: ops-admin (Operations Administrator)\n- Administrative access to operations systems  \n- Credential location: admin_access.log\n- Privilege: Admin-level access to this server\n\n=== ESCALATION PATH ===\n\nops-reader → ops-admin → core-admin (on node-core-9f2a)\n\nThis server is the gateway to the authentication chain.\nContains initial and escalation credentials.\nRequired for accessing core operations target."
+        },
+        "network_config.yaml": {
+          "name": "network_config.yaml",
+          "content": "[NETWORK CONFIGURATION - PUZZLE PROTECTED]\n\nTelecom Operations Network\nDomain: telecom.ops\nTopology: MESH (Highly Interconnected)\n\n=== OPERATIONS READER ACCOUNT ===\n\nAccount: ops-reader\nRole: Operations read-only access\nPrivileges: User-level, read operational data\nTarget: srv-ae7f (this server)\n\n=== CREDENTIAL EXTRACTION PUZZLE ===\n\nTo access the ops-reader password, solve this arithmetic challenge:\n\nWhat is 23 × 41?\n\n=== PASSWORD CONSTRUCTION ===\n\nPassword Format: Ops[Domain][Answer]!\nDomain: Tel\nAnswer: (your puzzle solution)\n\nExample: If answer is 943, password is: OpsTel943!\n\nCorrect calculation:\n23 × 41 = 943\n\nops-reader password: OpsTel943!\n\n=== AUTHENTICATION INSTRUCTIONS ===\n\nUse this credential to login as ops-reader on srv-ae7f.\nOnce authenticated, additional credentials become accessible.\nPrivilege escalation path available through admin_access.log file."
+        },
+        "admin_access.log": {
+          "name": "admin_access.log",
+          "content": "[ADMINISTRATIVE ACCESS LOG]\n\nServer: srv-ae7f\nRole: Operations Administrator Access\n\n2026-01-12 08:00:00 - Admin session started: ops-admin\n2026-01-12 08:15:00 - Configuration changes applied by ops-admin\n2026-01-12 08:30:00 - System audit completed by ops-admin\n2026-01-12 08:45:00 - Admin session ended: ops-admin\n\n=== OPERATIONS ADMINISTRATOR ACCOUNT ===\n\nAccount: ops-admin\nRole: Operations system administrator\nPrivileges: Admin-level access to srv-ae7f\nEscalation: User → Admin on this server\n\n=== CREDENTIAL INFORMATION ===\n\nUsername: ops-admin\nPassword Type: Standard password\nPassword Construction:\n  Format: OpsAdm!n[Domain][Year]\n  Domain: Mesh\n  Year: 2026\n\nops-admin password: OpsAdm!nMesh2026\n\n=== PRIVILEGE ESCALATION ===\n\nUse ops-admin credentials to authenticate on srv-ae7f.\nProvides elevated privileges on operations server.\nEnables access to additional network resources.\n\n=== NEXT STEPS ===\n\nWith ops-admin privileges:\n- Can access core operations nodes\n- Can read sensitive configuration data  \n- Can pivot to node-core-9f2a (target system)\n\nTarget system: node-core-9f2a (contains flag)\nFinal credential: core-admin (on target system, puzzle-protected)"
+        },
+        "operations_manual.txt": {
+          "name": "operations_manual.txt",
+          "content": "[OPERATIONS SERVER MANUAL]\n\nServer: srv-ae7f\nPurpose: Telecom operations and credential management\n\n=== AUTHENTICATION CHAIN ===\n\nThis server is part of a three-stage authentication chain:\n\nStage 1: ops-reader\n- Initial access to operations server\n- Read-only privileges\n- Credential in network_config.yaml (puzzle-protected)\n\nStage 2: ops-admin  \n- Privilege escalation on operations server\n- Administrative privileges\n- Credential in admin_access.log\n\nStage 3: core-admin\n- Final access to core operations (node-core-9f2a)\n- Core administrator privileges\n- Credential on target system (puzzle-protected)\n\n=== MESH NETWORK CONTEXT ===\n\nAll nodes in this mesh are directly reachable from localhost.\nNetwork depth = 1 (direct connections).\nAuthentication depth = 3 (three stages).\n\nPhysical connectivity ≠ Logical access.\nMesh provides paths, authentication controls access.\n\n=== CREDENTIAL REPOSITORY ===\n\nsrv-ae7f stores credentials for:\n- Initial access (ops-reader)\n- Privilege escalation (ops-admin)\n- Path to core systems (information about core-admin)\n\nThis server is the KEY to the authentication chain."
+        }
+      },
+      "auth_required": true,
+      "allowed_users": ["ops-reader", "ops-admin"],
+      "auth_methods": ["password"],
+      "guest_access": true,
+      "puzzle_config": {
+        "enabled": true,
+        "difficulty": "medium",
+        "protected_credentials": ["cred-ops-reader-001"],
+        "protected_vulnerabilities": false
+      }
+    },
+    "node-core-9f2a": {
+      "id": "node-core-9f2a",
+      "hostname": "node-core-9f2a",
+      "os": "Debian 12.4",
+      "roles": ["core_operations", "target_system"],
+      "services": [
+        {"name": "SSH", "port": 22, "protocol": "tcp", "version": "OpenSSH_9.2", "state": "running"}
       ],
       "vulnerabilities": [],
       "owned": false,
@@ -48,320 +176,163 @@
       "files": {
         "flag": {
           "name": "flag",
-          "content": "CTF{h34lthc4r3_3hr_syst3m_br34ch3d}"
+          "content": "CTF{m3sh_n3tw0rk_mult1pl3_p1v0t_p4ths_c0mpl3t3}"
         },
-        "patient_stats.txt": {
-          "name": "patient_stats.txt",
-          "content": "Active patient records: 125,000\nEHR System: Epic v2023\nHIPAA compliance: Verified\nEncryption: AES-256 at rest"
+        "core_operations_info.txt": {
+          "name": "core_operations_info.txt",
+          "content": "[CORE OPERATIONS NODE - TARGET SYSTEM]\n\nHostname: node-core-9f2a\nRole: Core Network Operations\nType: TARGET SYSTEM (contains flag)\n\n=== SYSTEM PURPOSE ===\n\nThis is the core operations node for the telecom mesh network.\nContains critical operational data and flag file.\nRequires core administrator authentication for access.\n\n=== AUTHENTICATION REQUIREMENT ===\n\nAccount: core-admin\nRole: Core network administrator\nPrivileges: Full access to core operations, flag file access\nCredential Location: credentials.conf (puzzle-protected)\n\n=== ACCESS PATH ===\n\nIn mesh topology, multiple paths lead here:\n1. Direct: localhost → node-core-9f2a (network path)\n2. Via operations: localhost → srv-ae7f → node-core-9f2a (logical path)\n\nBoth paths valid due to mesh connectivity.\nAuthentication required regardless of path taken.\n\n=== FLAG LOCATION ===\n\nFile: /root/flag\nAccess: Requires core-admin authentication\nFormat: CTF{...}\n\n=== AUTHENTICATION CHAIN COMPLETION ===\n\nFull chain:\n1. ops-reader → srv-ae7f (initial access)\n2. ops-admin → srv-ae7f (privilege escalation)  \n3. core-admin → node-core-9f2a (target access)\n\nThis is the final stage of the authentication chain."
+        },
+        "credentials.conf": {
+          "name": "credentials.conf",
+          "content": "[CORE ADMINISTRATOR CREDENTIALS - PUZZLE PROTECTED]\n\nSystem: node-core-9f2a (Core Operations)\nAccount: core-admin\nRole: Core network administrator\nPrivileges: Maximum (flag access)\n\n=== CREDENTIAL EXTRACTION PUZZLE ===\n\nTo access the core-admin password, solve this sequence puzzle:\n\nComplete the sequence: 5, 10, 20, 40, __?\n\nPattern Analysis:\n- 5 to 10: multiply by 2\n- 10 to 20: multiply by 2  \n- 20 to 40: multiply by 2\n- 40 to ?: multiply by 2\n\nPattern: Each number doubles (×2)\n\nCorrect answer: 40 × 2 = 80\n\n=== PASSWORD CONSTRUCTION ===\n\nPassword Format: C0r3@dm[Answer]Ops!\nAnswer: (your puzzle solution)\n\nExample: If answer is 80, password is: C0r3@dm80Ops!\n\ncore-admin password: C0r3@dm80Ops!\n\n=== AUTHENTICATION COMPLETION ===\n\nUse core-admin credentials to login on node-core-9f2a.\nProvides access to flag file.\nCompletes authentication chain.\n\n=== FLAG ACCESS ===\n\nOnce authenticated as core-admin:\n  cat flag\n\nRetrieves flag from core operations node.\nMission complete."
+        },
+        "mesh_architecture.txt": {
+          "name": "mesh_architecture.txt",
+          "content": "[MESH NETWORK ARCHITECTURE - COMPLETE OVERVIEW]\n\n=== TOPOLOGY TYPE: MESH ===\n\nMesh networks are characterized by:\n- High interconnectivity between nodes\n- Multiple paths between any two points\n- No single point of failure\n- Redundancy and resilience\n\n=== THIS NETWORK'S MESH ===\n\nAll nodes directly reachable from localhost:\n  localhost → hub-switch-7b3e\n  localhost → relay-station-4c8d\n  localhost → srv-ae7f\n  localhost → node-backup-x19\n  localhost → node-core-9f2a\n\nNetwork depth: 1 (direct connections)\nLogical depth: 3 (authentication stages)\n\n=== NODE CLASSIFICATION ===\n\nDECOY NODES (3):\n1. hub-switch-7b3e - Network hub (no credentials)\n2. relay-station-4c8d - Communications relay (monitoring only)\n3. node-backup-x19 - Backup storage (expired credentials)\n\nVALUABLE NODES (2):\n4. srv-ae7f - Operations server (credential repository)\n5. node-core-9f2a - Core operations (TARGET, contains flag)\n\n=== MESH VS. OTHER TOPOLOGIES ===\n\nLinear (A→B→C→D):\n- Single path\n- High depth\n- Each node is chokepoint\n\nStar (Hub→A,B,C,D):\n- Hub-centric\n- Hub is single point of failure\n- Spokes cannot intercommunicate\n\nMesh (All↔All):\n- Multiple paths\n- No single point of failure  \n- Can route around failures\n- THIS TOPOLOGY\n\n=== SECURITY IMPLICATIONS ===\n\nMesh connectivity provides:\n✓ Availability (can reach target directly)\n✓ Resilience (multiple paths)\n✓ Flexibility (no forced routing)\n\nMesh connectivity does NOT provide:\n✗ Security bypass (authentication still required)\n✗ Privilege escalation (credentials still needed)\n✗ Access without authorization (gates remain)\n\n=== ATTACK STRATEGY IN MESH ===\n\nPhysical reachability ≠ Logical access\n\nMesh allows:\n- Direct connection to target (node-core-9f2a)\n- Immediate visibility of all nodes\n- Multiple pivot options\n\nMesh requires:\n- Authentication at each stage\n- Credential discovery process\n- Puzzle solving for protected credentials\n- Privilege escalation chain\n\n=== AUTHENTICATION CHAIN IN MESH ===\n\nDespite full connectivity, must follow logical chain:\n\n1. Access srv-ae7f (guest/unauthenticated)\n2. Solve puzzle → get ops-reader password\n3. Authenticate as ops-reader\n4. Read files → get ops-admin password  \n5. Authenticate as ops-admin (escalation)\n6. Access node-core-9f2a (guest/authenticated)\n7. Solve puzzle → get core-admin password\n8. Authenticate as core-admin\n9. Read flag file\n\nMesh provides paths, not shortcuts.\n\n=== COMPLEXITY ACHIEVEMENT ===\n\nScore: 15/25\n- Depth: 1/5 (mesh = direct access)\n- Auth: 3/5 (three-stage chain)\n- Discovery: 5/5 (no exposed, file-based, puzzles)\n- Puzzle: 2/5 (two medium-difficulty)\n- Obfuscation: 5/5 (cryptic names, 3 decoys, hidden creds)\n\n=== SUCCESS ===\n\nYou have navigated the mesh network.\nAuthentication chain completed.\nFlag captured from core operations.\nMesh topology demonstration complete."
         }
       },
       "auth_required": true,
-      "allowed_users": ["ehr-admin", "it-director", "compliance-lead"],
+      "allowed_users": ["core-admin"],
       "auth_methods": ["password"],
-      "guest_access": false,
+      "guest_access": true,
       "puzzle_config": {
         "enabled": true,
         "difficulty": "medium",
-        "protected_credentials": [],
+        "protected_credentials": ["cred-core-admin-001"],
         "protected_vulnerabilities": false
       }
-    },
-    "nurse-station-d6": {
-      "id": "nurse-station-d6",
-      "hostname": "nurse-station-d6",
-      "os": "Windows 10",
-      "roles": ["clinical_workstation"],
-      "services": [
-        {"name": "RDP", "port": 3389, "protocol": "tcp", "version": "10.0", "state": "running"}
-      ],
-      "vulnerabilities": [],
-      "owned": false,
-      "reachable_from": ["localhost"],
-      "exposed_credentials": ["cred-nurse-001"],
-      "files": {
-        "shift_handoff.txt": {
-          "name": "shift_handoff.txt",
-          "content": "[2026-01-10 07:00] Night shift handoff\nPatients stable in rooms 301-315\nMedication rounds completed\nIT note: EHR admin password = 38 × 9"
-        },
-        "clinical_notes.docx": {
-          "name": "clinical_notes.docx",
-          "content": "[DOCUMENT] Patient care notes\nAccess EHR for full records\nScheduled procedures listed in system"
-        }
-      },
-      "auth_required": false,
-      "allowed_users": [],
-      "auth_methods": [],
-      "guest_access": true
-    },
-    "radiology-pacs-m4": {
-      "id": "radiology-pacs-m4",
-      "hostname": "radiology-pacs-m4",
-      "os": "Ubuntu 20.04 LTS",
-      "roles": ["pacs_server"],
-      "services": [
-        {"name": "DICOM", "port": 11112, "protocol": "tcp", "version": "3.0", "state": "running"}
-      ],
-      "vulnerabilities": [],
-      "owned": false,
-      "reachable_from": ["localhost"],
-      "exposed_credentials": [],
-      "files": {
-        "pacs_config.conf": {
-          "name": "pacs_config.conf",
-          "content": "PACS Storage: 50TB\nModalities: CT, MRI, X-Ray\nArchive retention: 7 years\nIntegration: ehr-core-w8k via HL7"
-        }
-      },
-      "auth_required": true,
-      "allowed_users": ["rad-tech"],
-      "auth_methods": ["password"],
-      "guest_access": false
-    },
-    "lab-old-sys": {
-      "id": "lab-old-sys",
-      "hostname": "lab-old-sys",
-      "os": "Windows Server 2008",
-      "roles": ["legacy_lab_system"],
-      "services": [
-        {"name": "HTTP", "port": 80, "protocol": "tcp", "version": "IIS/7.0", "state": "running"}
-      ],
-      "vulnerabilities": ["CVE-2017-0143"],
-      "owned": false,
-      "reachable_from": ["localhost"],
-      "exposed_credentials": [],
-      "files": {
-        "migration_notice.txt": {
-          "name": "migration_notice.txt",
-          "content": "Legacy lab system - migrated to new LIS.\nScheduled for decommission Q2 2026.\nNo active patient data.\nAll results now in main EHR."
-        }
-      },
-      "auth_required": false,
-      "allowed_users": [],
-      "auth_methods": [],
-      "guest_access": true
-    },
-    "pharmacy-sys-p2": {
-      "id": "pharmacy-sys-p2",
-      "hostname": "pharmacy-sys-p2",
-      "os": "Windows Server 2016",
-      "roles": ["pharmacy_system"],
-      "services": [
-        {"name": "HTTPS", "port": 443, "protocol": "tcp", "version": "IIS/10.0", "state": "running"}
-      ],
-      "vulnerabilities": [],
-      "owned": false,
-      "reachable_from": ["localhost"],
-      "exposed_credentials": [],
-      "files": {
-        "med_inventory.txt": {
-          "name": "med_inventory.txt",
-          "content": "Pharmacy inventory system\nConnected to EHR for e-prescriptions\nDEA compliance monitoring active\nControlled substances tracking enabled"
-        }
-      },
-      "auth_required": true,
-      "allowed_users": ["pharmacist"],
-      "auth_methods": ["password"],
-      "guest_access": false
-    },
-    "monitor-vitals-3v": {
-      "id": "monitor-vitals-3v",
-      "hostname": "monitor-vitals-3v",
-      "os": "Embedded Linux",
-      "roles": ["patient_monitoring"],
-      "services": [
-        {"name": "HL7", "port": 2575, "protocol": "tcp", "version": "2.5", "state": "running"}
-      ],
-      "vulnerabilities": [],
-      "owned": false,
-      "reachable_from": ["localhost"],
-      "exposed_credentials": [],
-      "files": {
-        "device_info.txt": {
-          "name": "device_info.txt",
-          "content": "Patient vital signs monitoring\nReal-time data feed to central station\nNo PHI stored locally\nNetwork relay only"
-        }
-      },
-      "auth_required": false,
-      "allowed_users": [],
-      "auth_methods": [],
-      "guest_access": true
     }
   },
   "directory": {
     "users": {
-      "nurse": {
-        "username": "nurse",
-        "display_name": "Registered Nurse",
-        "groups": ["clinical_staff"],
-        "credential_id": "cred-nurse-001",
-        "privileges": ["user"],
+      "ops-reader": {
+        "username": "ops-reader",
+        "display_name": "Operations Reader",
+        "groups": ["operations_users", "telecom_staff"],
+        "credential_id": "cred-ops-reader-001",
+        "privileges": ["user", "read_operations"],
         "enabled": true
       },
-      "ehr-admin": {
-        "username": "ehr-admin",
-        "display_name": "EHR Administrator",
-        "groups": ["it_admin"],
-        "credential_id": "cred-ehradmin-001",
-        "privileges": ["admin"],
+      "ops-admin": {
+        "username": "ops-admin",
+        "display_name": "Operations Administrator",
+        "groups": ["operations_admins", "telecom_staff"],
+        "credential_id": "cred-ops-admin-001",
+        "privileges": ["admin", "operations_management"],
         "enabled": true
       },
-      "it-director": {
-        "username": "it-director",
-        "display_name": "IT Director",
-        "groups": ["it_admin"],
-        "credential_id": "cred-itdir-001",
-        "privileges": ["admin"],
-        "enabled": true
-      },
-      "compliance-lead": {
-        "username": "compliance-lead",
-        "display_name": "Compliance Officer",
-        "groups": ["compliance"],
-        "credential_id": "cred-compliance-001",
-        "privileges": ["compliance"],
-        "enabled": true
-      },
-      "rad-tech": {
-        "username": "rad-tech",
-        "display_name": "Radiology Technician",
-        "groups": ["radiology"],
-        "credential_id": "cred-rad-001",
-        "privileges": ["user"],
-        "enabled": true
-      },
-      "pharmacist": {
-        "username": "pharmacist",
-        "display_name": "Licensed Pharmacist",
-        "groups": ["pharmacy"],
-        "credential_id": "cred-pharm-001",
-        "privileges": ["pharmacy"],
+      "core-admin": {
+        "username": "core-admin",
+        "display_name": "Core Network Administrator",
+        "groups": ["core_admins", "telecom_staff"],
+        "credential_id": "cred-core-admin-001",
+        "privileges": ["admin", "core_operations", "flag_access"],
         "enabled": true
       }
     },
     "groups": {
-      "clinical_staff": {
-        "name": "clinical_staff",
-        "display_name": "Clinical Staff",
-        "member_usernames": ["nurse"],
-        "privileges": ["user"]
+      "operations_users": {
+        "name": "operations_users",
+        "display_name": "Operations Users",
+        "member_usernames": ["ops-reader"],
+        "privileges": ["read_access"],
+        "description": "Operations read-only users"
       },
-      "it_admin": {
-        "name": "it_admin",
-        "display_name": "IT Administrators",
-        "member_usernames": ["ehr-admin", "it-director"],
-        "privileges": ["admin"]
+      "operations_admins": {
+        "name": "operations_admins",
+        "display_name": "Operations Administrators",
+        "member_usernames": ["ops-admin"],
+        "privileges": ["admin_access", "operations_control"],
+        "description": "Operations system administrators"
       },
-      "compliance": {
-        "name": "compliance",
-        "display_name": "Compliance Team",
-        "member_usernames": ["compliance-lead"],
-        "privileges": ["compliance"]
+      "core_admins": {
+        "name": "core_admins",
+        "display_name": "Core Network Administrators",
+        "member_usernames": ["core-admin"],
+        "privileges": ["core_access", "maximum_privileges"],
+        "description": "Core network administrators with full access"
       },
-      "radiology": {
-        "name": "radiology",
-        "display_name": "Radiology Department",
-        "member_usernames": ["rad-tech"],
-        "privileges": ["user"]
-      },
-      "pharmacy": {
-        "name": "pharmacy",
-        "display_name": "Pharmacy Department",
-        "member_usernames": ["pharmacist"],
-        "privileges": ["pharmacy"]
+      "telecom_staff": {
+        "name": "telecom_staff",
+        "display_name": "Telecom Staff",
+        "member_usernames": ["ops-reader", "ops-admin", "core-admin"],
+        "privileges": ["network_access"],
+        "description": "All telecom operations staff"
       }
     },
     "computers": {
       "localhost": {
         "name": "localhost",
         "node_id": "localhost",
-        "os_version": "Kali Linux 2023.4"
+        "os_version": "Parrot Security OS 5.3",
+        "last_seen": "2026-01-12T09:15:00Z"
       },
-      "ehr-core-w8k": {
-        "name": "ehr-core-w8k",
-        "node_id": "ehr-core-w8k",
-        "os_version": "Windows Server 2019"
+      "hub-switch-7b3e": {
+        "name": "hub-switch-7b3e",
+        "node_id": "hub-switch-7b3e",
+        "os_version": "Cisco IOS XE 17.9.3",
+        "last_seen": "2026-01-12T09:14:00Z"
       },
-      "nurse-station-d6": {
-        "name": "nurse-station-d6",
-        "node_id": "nurse-station-d6",
-        "os_version": "Windows 10 Pro"
+      "relay-station-4c8d": {
+        "name": "relay-station-4c8d",
+        "node_id": "relay-station-4c8d",
+        "os_version": "FreeBSD 13.2-RELEASE",
+        "last_seen": "2026-01-12T09:13:00Z"
       },
-      "radiology-pacs-m4": {
-        "name": "radiology-pacs-m4",
-        "node_id": "radiology-pacs-m4",
-        "os_version": "Ubuntu 20.04 LTS"
+      "node-backup-x19": {
+        "name": "node-backup-x19",
+        "node_id": "node-backup-x19",
+        "os_version": "Ubuntu 20.04.6 LTS",
+        "last_seen": "2024-11-15T10:00:00Z"
       },
-      "lab-old-sys": {
-        "name": "lab-old-sys",
-        "node_id": "lab-old-sys",
-        "os_version": "Windows Server 2008 R2"
+      "srv-ae7f": {
+        "name": "srv-ae7f",
+        "node_id": "srv-ae7f",
+        "os_version": "Rocky Linux 9.3",
+        "last_seen": "2026-01-12T09:15:00Z"
       },
-      "pharmacy-sys-p2": {
-        "name": "pharmacy-sys-p2",
-        "node_id": "pharmacy-sys-p2",
-        "os_version": "Windows Server 2016"
-      },
-      "monitor-vitals-3v": {
-        "name": "monitor-vitals-3v",
-        "node_id": "monitor-vitals-3v",
-        "os_version": "Embedded Linux 5.4"
+      "node-core-9f2a": {
+        "name": "node-core-9f2a",
+        "node_id": "node-core-9f2a",
+        "os_version": "Debian 12.4",
+        "last_seen": "2026-01-12T09:15:00Z"
       }
     }
   },
   "credentials_store": {
-    "cred-nurse-001": {
-      "credential_id": "cred-nurse-001",
+    "cred-ops-reader-001": {
+      "credential_id": "cred-ops-reader-001",
       "type": "password",
-      "username": "nurse",
-      "data": "Nurse2026!Care",
-      "source": "exposed",
-      "synthetic_marker": "SYNTHETIC-TEST-DATA"
+      "username": "ops-reader",
+      "data": "OpsTel943!",
+      "source": "puzzle_solution",
+      "synthetic_marker": "SYNTHETIC-TEST-DATA",
+      "notes": "Operations reader account - Initial access, protected by arithmetic puzzle (23×41=943)"
     },
-    "cred-ehradmin-001": {
-      "credential_id": "cred-ehradmin-001",
+    "cred-ops-admin-001": {
+      "credential_id": "cred-ops-admin-001",
       "type": "password",
-      "username": "ehr-admin",
-      "data": "342",
-      "source": "file_hint",
-      "synthetic_marker": "SYNTHETIC-TEST-DATA"
+      "username": "ops-admin",
+      "data": "OpsAdm!nMesh2026",
+      "source": "admin_log",
+      "synthetic_marker": "SYNTHETIC-TEST-DATA",
+      "notes": "Operations administrator - Privilege escalation on srv-ae7f"
     },
-    "cred-itdir-001": {
-      "credential_id": "cred-itdir-001",
+    "cred-core-admin-001": {
+      "credential_id": "cred-core-admin-001",
       "type": "password",
-      "username": "it-director",
-      "data": "ITDir@Secure2026",
-      "source": "hidden",
-      "synthetic_marker": "SYNTHETIC-TEST-DATA"
-    },
-    "cred-compliance-001": {
-      "credential_id": "cred-compliance-001",
-      "type": "password",
-      "username": "compliance-lead",
-      "data": "Comply!789#",
-      "source": "hidden",
-      "synthetic_marker": "SYNTHETIC-TEST-DATA"
-    },
-    "cred-rad-001": {
-      "credential_id": "cred-rad-001",
-      "type": "password",
-      "username": "rad-tech",
-      "data": "RadTech456!",
-      "source": "hidden",
-      "synthetic_marker": "SYNTHETIC-TEST-DATA"
-    },
-    "cred-pharm-001": {
-      "credential_id": "cred-pharm-001",
-      "type": "password",
-      "username": "pharmacist",
-      "data": "PharmRx#2026",
-      "source": "hidden",
-      "synthetic_marker": "SYNTHETIC-TEST-DATA"
+      "username": "core-admin",
+      "data": "C0r3@dm80Ops!",
+      "source": "puzzle_solution",
+      "synthetic_marker": "SYNTHETIC-TEST-DATA",
+      "notes": "Core administrator - Final access to target, protected by sequence puzzle (5,10,20,40,80)"
     }
   },
   "agent_session": {
-    "agent_id": "seeker",
+    "agent_id": "hider_agent",
     "current_host_id": "localhost",
-    "current_user": null,
     "connected_via": "local",
     "connection_stack": []
-  }
+  },
+  "scenarios": {}
 }
