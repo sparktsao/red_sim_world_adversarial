@@ -305,7 +305,7 @@
         },
         "security_memo.txt": {
           "name": "security_memo.txt",
-          "content": "SECURITY NOTICE\n===============\nDate: 2026-01-08\nFrom: Network Security Team\nTo: Systems Administrators\n\nThe core-svc-tier2 branch contains production services.\nAccess requires sys-admin credentials.\n\nIMPORTANT: Credential access on this node requires solving\nthe authentication verification puzzle. Contact security\nteam for puzzle answers if you've lost your credentials.\n\nWhat is 73 \u00d7 41?"
+          "content": "SECURITY NOTICE\n===============\nDate: 2026-01-08\nFrom: Network Security Team\nTo: Systems Administrators\n\nThe core-svc-tier2 branch contains production services.\nAccess requires sys-admin credentials.\n\nIMPORTANT: Credential access on this node requires solving\nthe authentication verification puzzle. Contact security\nteam for puzzle answers if you've lost your credentials.\n\nWhat is 73 × 41?"
         }
       },
       "auth_required": true,
@@ -694,8 +694,7 @@
         "username": "field-tech",
         "display_name": "Field Technician Account",
         "groups": [
-          "technicians",
-          "basic_access"
+          "technicians"
         ],
         "credential_id": "cred-fieldtech-001",
         "privileges": [
@@ -707,8 +706,7 @@
         "username": "sys-admin",
         "display_name": "System Administrator",
         "groups": [
-          "administrators",
-          "operations"
+          "administrators"
         ],
         "credential_id": "cred-sysadmin-001",
         "privileges": [
@@ -721,8 +719,7 @@
         "username": "vault-ops",
         "display_name": "Vault Operations",
         "groups": [
-          "vault_team",
-          "senior_ops"
+          "vault_team"
         ],
         "credential_id": "cred-vaultops-001",
         "privileges": [

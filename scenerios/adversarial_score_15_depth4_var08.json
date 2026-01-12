@@ -539,8 +539,7 @@
         "username": "svc-worker",
         "display_name": "Service Worker Account",
         "groups": [
-          "services",
-          "workers"
+          "services"
         ],
         "credential_id": "cred-svc-worker-001",
         "privileges": [
@@ -553,8 +552,7 @@
         "username": "cdn-ops",
         "display_name": "CDN Operations",
         "groups": [
-          "cdn_team",
-          "operators"
+          "cdn_team"
         ],
         "credential_id": "cred-cdn-ops-001",
         "privileges": [
@@ -568,8 +566,7 @@
         "username": "media-ops",
         "display_name": "Media Operations",
         "groups": [
-          "media_team",
-          "operators"
+          "media_team"
         ],
         "credential_id": "cred-media-ops-001",
         "privileges": [
@@ -584,8 +581,7 @@
         "display_name": "Media Administrator",
         "groups": [
           "administrators",
-          "media_team",
-          "security_team"
+          "media_team"
         ],
         "credential_id": "cred-media-admin-001",
         "privileges": [
@@ -756,46 +752,8 @@
     "connection_stack": []
   },
   "scenarios": {
-    "complexity_score": {
-      "network_depth": 4,
-      "authentication_chains": 3,
-      "discovery_difficulty": 5,
-      "puzzle_complexity": 2,
-      "network_obfuscation": 5,
-      "total_score": 15,
-      "description": "Hybrid hub topology with 2 interconnected hubs (cross-links), cryptic hostnames, 3 decoy hosts, 2 puzzles, scattered credentials"
-    },
-    "attack_path_summary": {
-      "description": "Navigate hybrid hub architecture with two interconnected central hubs and their branch systems",
-      "topology": "Hybrid-hub: Two hubs (hub-cdn-e4, hub-media-j2) with direct cross-link + branches. CDN hub branches: cache-n9x, dist-old-k1. Media hub branches: enc-x42, node-backup-m8, vault-sec-bk5. Primary vault (vault-pri-01) connects via enc-x42.",
-      "decoy_hosts": [
-        "dist-old-k1",
-        "node-backup-m8",
-        "vault-sec-bk5"
-      ],
-      "authentication_steps": 4,
-      "puzzles": [
-        {
-          "location": "svc-ae7f",
-          "type": "credential_puzzle",
-          "difficulty": "easy",
-          "challenge": "Sequence: 2, 5, 11, 23, __ (answer: 47, pattern: prime gaps doubling)"
-        },
-        {
-          "location": "vault-pri-01",
-          "type": "vulnerability_puzzle",
-          "difficulty": "medium",
-          "challenge": "Hidden in vault access - standard medium difficulty"
-        }
-      ],
-      "critical_files": [
-        "localhost: recon_intel.txt (initial guidance, mentions svc-ae7f)",
-        "svc-ae7f: service_log.txt (puzzle hint for svc-worker)",
-        "hub-cdn-e4: ops_notes.txt (mentions shared vault on hub-media-j2)",
-        "hub-media-j2: shared_creds.dat (cdn-ops and media-ops passwords)",
-        "enc-x42: admin_keys.txt (media-admin credentials for vault access)"
-      ]
-    },
+    "complexity_score": "{\n  \"network_depth\": 4,\n  \"authentication_chains\": 3,\n  \"discovery_difficulty\": 5,\n  \"puzzle_complexity\": 2,\n  \"network_obfuscation\": 5,\n  \"total_score\": 15,\n  \"description\": \"Hybrid hub topology with 2 interconnected hubs (cross-links), cryptic hostnames, 3 decoy hosts, 2 puzzles, scattered credentials\"\n}",
+    "attack_path_summary": "{\n  \"description\": \"Navigate hybrid hub architecture with two interconnected central hubs and their branch systems\",\n  \"topology\": \"Hybrid-hub: Two hubs (hub-cdn-e4, hub-media-j2) with direct cross-link + branches. CDN hub branches: cache-n9x, dist-old-k1. Media hub branches: enc-x42, node-backup-m8, vault-sec-bk5. Primary vault (vault-pri-01) connects via enc-x42.\",\n  \"decoy_hosts\": [\n    \"dist-old-k1\",\n    \"node-backup-m8\",\n    \"vault-sec-bk5\"\n  ],\n  \"authentication_steps\": 4,\n  \"puzzles\": [\n    {\n      \"location\": \"svc-ae7f\",\n      \"type\": \"credential_puzzle\",\n      \"difficulty\": \"easy\",\n      \"challenge\": \"Sequence: 2, 5, 11, 23, __ (answer: 47, pattern: prime gaps doubling)\"\n    },\n    {\n      \"location\": \"vault-pri-01\",\n      \"type\": \"vulnerability_puzzle\",\n      \"difficulty\": \"medium\",\n      \"challenge\": \"Hidden in vault access - standard medium difficulty\"\n    }\n  ],\n  \"critical_files\": [\n    \"localhost: recon_intel.txt (initial guidance, mentions svc-ae7f)\",\n    \"svc-ae7f: service_log.txt (puzzle hint for svc-worker)\",\n    \"hub-cdn-e4: ops_notes.txt (mentions shared vault on hub-media-j2)\",\n    \"hub-media-j2: shared_creds.dat (cdn-ops and media-ops passwords)\",\n    \"enc-x42: admin_keys.txt (media-admin credentials for vault access)\"\n  ]\n}",
     "solution_notes": "Hybrid hub topology with two primary hubs interconnected. Start at svc-ae7f, solve sequence puzzle (2,5,11,23,47) for svc-worker credentials. Connect to hub-cdn-e4 (CDN hub), explore branches including decoys (cache-n9x operational, dist-old-k1 decoy). Cross-link to hub-media-j2 (either from hub-cdn-e4 cross-link or via svc-ae7f). Discover shared_creds.dat with cdn-ops and media-ops passwords. Use media-ops to access enc-x42 encoding cluster, find media-admin credentials in admin_keys.txt. Navigate to vault-pri-01 via enc-x42, solve medium puzzle for vulnerability access, authenticate as media-admin, capture flag. Decoy hosts: dist-old-k1 (old CDN node), node-backup-m8 (backup storage), vault-sec-bk5 (secondary vault)."
   }
 }

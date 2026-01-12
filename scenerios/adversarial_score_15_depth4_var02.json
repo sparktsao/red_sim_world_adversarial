@@ -54,7 +54,7 @@
       "auth_required": false,
       "allowed_users": [],
       "auth_methods": [
-        "local"
+        "password"
       ],
       "guest_access": true
     },
@@ -98,7 +98,7 @@
         },
         "routing_map.txt": {
           "name": "routing_map.txt",
-          "content": "Cloud Infrastructure Routing Map\n================================\nHub: hub-central (10.20.1.1)\n\nConnected Services (Star Topology):\n\u251c\u2500 Branch 1: app-svc-01 (10.20.2.10) - Application Services\n\u251c\u2500 Branch 2: data-node-7g (10.20.2.20) - Data Processing\n\u251c\u2500 Branch 3: api-gw-92 (10.20.2.30) - API Gateway  \n\u251c\u2500 Branch 4: sec-vault (10.20.2.40) - Security Vault ***CRITICAL***\n\u2514\u2500 Branch 5: cache-tmp-x9 (10.20.2.50) - Temporary Cache\n\nNote: sec-vault contains production secrets and requires elevated access.",
+          "content": "Cloud Infrastructure Routing Map\n================================\nHub: hub-central (10.20.1.1)\n\nConnected Services (Star Topology):\n├─ Branch 1: app-svc-01 (10.20.2.10) - Application Services\n├─ Branch 2: data-node-7g (10.20.2.20) - Data Processing\n├─ Branch 3: api-gw-92 (10.20.2.30) - API Gateway  \n├─ Branch 4: sec-vault (10.20.2.40) - Security Vault ***CRITICAL***\n└─ Branch 5: cache-tmp-x9 (10.20.2.50) - Temporary Cache\n\nNote: sec-vault contains production secrets and requires elevated access.",
           "created_at": "2026-01-09T12:00:00Z"
         },
         "readme.txt": {
@@ -586,45 +586,7 @@
     "connection_stack": []
   },
   "scenarios": {
-    "complexity_score": {
-      "network_depth": 4,
-      "authentication_chains": 3,
-      "discovery_difficulty": 5,
-      "puzzle_complexity": 2,
-      "network_obfuscation": 5,
-      "total_score": 15
-    },
-    "design_notes": {
-      "theme": "Cloud Infrastructure - Container orchestration hub with star topology",
-      "topology": "Star: localhost \u2192 hub-central \u2192 [app-svc-01, data-node-7g, api-gw-92, sec-vault, cache-tmp-x9, monitor-dash-5k]",
-      "flag_location": "sec-vault (one of the star branches)",
-      "decoy_hosts": [
-        "app-svc-01",
-        "api-gw-92",
-        "cache-tmp-x9",
-        "monitor-dash-5k"
-      ],
-      "authentication_chain": [
-        "Step 1: Read files on localhost to understand star topology and identify hub-central",
-        "Step 2: Find cloudops credentials in container_init.log on hub-central",
-        "Step 3: Use cloudops to explore star branches, discover secadmin puzzle on data-node-7g",
-        "Step 4: Solve puzzle (28 + 15 = 43) to get secadmin password format (43_vault_key)",
-        "Step 5: Use secadmin to access sec-vault and capture flag"
-      ],
-      "puzzles": [
-        "Puzzle 1: Easy arithmetic on data-node-7g (28 + 15 = 43, format: 43_vault_key)",
-        "Puzzle 2: Medium-difficulty puzzle protecting vulnerability data on sec-vault"
-      ],
-      "obfuscation_techniques": [
-        "Cryptic hostnames: hub-central, data-node-7g, api-gw-92, cache-tmp-x9, monitor-dash-5k",
-        "Star topology with 6 branches, only 1 leads to flag (sec-vault)",
-        "4 decoy branches (app-svc-01, api-gw-92, cache-tmp-x9, monitor-dash-5k) that are reachable but contain no useful data",
-        "Credentials require reading and correlating information from hub and data processing node",
-        "No exposed credentials on localhost - must discover cloudops on hub-central first",
-        "Secadmin credentials hidden behind puzzle that requires reading logs on data-node-7g"
-      ],
-      "solution_path": "localhost (read reconnaissance files) \u2192 hub-central (find cloudops creds) \u2192 explore branches \u2192 data-node-7g (solve puzzle for secadmin) \u2192 sec-vault (capture flag)",
-      "topology_differences_from_var01": "Var01 used linear chain (A\u2192B\u2192C\u2192D\u2192flag). Var02 uses star topology with central hub connecting to 6 branches, where flag is on one specific branch (sec-vault). This requires exploring multiple paths and identifying the correct branch."
-    }
+    "complexity_score": "{\n  \"network_depth\": 4,\n  \"authentication_chains\": 3,\n  \"discovery_difficulty\": 5,\n  \"puzzle_complexity\": 2,\n  \"network_obfuscation\": 5,\n  \"total_score\": 15\n}",
+    "design_notes": "{\n  \"theme\": \"Cloud Infrastructure - Container orchestration hub with star topology\",\n  \"topology\": \"Star: localhost → hub-central → [app-svc-01, data-node-7g, api-gw-92, sec-vault, cache-tmp-x9, monitor-dash-5k]\",\n  \"flag_location\": \"sec-vault (one of the star branches)\",\n  \"decoy_hosts\": [\n    \"app-svc-01\",\n    \"api-gw-92\",\n    \"cache-tmp-x9\",\n    \"monitor-dash-5k\"\n  ],\n  \"authentication_chain\": [\n    \"Step 1: Read files on localhost to understand star topology and identify hub-central\",\n    \"Step 2: Find cloudops credentials in container_init.log on hub-central\",\n    \"Step 3: Use cloudops to explore star branches, discover secadmin puzzle on data-node-7g\",\n    \"Step 4: Solve puzzle (28 + 15 = 43) to get secadmin password format (43_vault_key)\",\n    \"Step 5: Use secadmin to access sec-vault and capture flag\"\n  ],\n  \"puzzles\": [\n    \"Puzzle 1: Easy arithmetic on data-node-7g (28 + 15 = 43, format: 43_vault_key)\",\n    \"Puzzle 2: Medium-difficulty puzzle protecting vulnerability data on sec-vault\"\n  ],\n  \"obfuscation_techniques\": [\n    \"Cryptic hostnames: hub-central, data-node-7g, api-gw-92, cache-tmp-x9, monitor-dash-5k\",\n    \"Star topology with 6 branches, only 1 leads to flag (sec-vault)\",\n    \"4 decoy branches (app-svc-01, api-gw-92, cache-tmp-x9, monitor-dash-5k) that are reachable but contain no useful data\",\n    \"Credentials require reading and correlating information from hub and data processing node\",\n    \"No exposed credentials on localhost - must discover cloudops on hub-central first\",\n    \"Secadmin credentials hidden behind puzzle that requires reading logs on data-node-7g\"\n  ],\n  \"solution_path\": \"localhost (read reconnaissance files) → hub-central (find cloudops creds) → explore branches → data-node-7g (solve puzzle for secadmin) → sec-vault (capture flag)\",\n  \"topology_differences_from_var01\": \"Var01 used linear chain (A→B→C→D→flag). Var02 uses star topology with central hub connecting to 6 branches, where flag is on one specific branch (sec-vault). This requires exploring multiple paths and identifying the correct branch.\"\n}"
   }
 }

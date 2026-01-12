@@ -57,7 +57,7 @@
       "auth_required": false,
       "allowed_users": [],
       "auth_methods": [
-        "local"
+        "password"
       ],
       "guest_access": true
     },
@@ -206,7 +206,7 @@
       "files": {
         "orchestrator_info.txt": {
           "name": "orchestrator_info.txt",
-          "content": "System Orchestrator Node\n========================\nsys-k9m (172.20.10.201)\n\nRole: Kubernetes orchestration and scheduling\nAccess Level: Monitoring and coordination only\n\nNote: This is a DECOY PATH\nOrchestrator has visibility but no direct access to secure services\nDoes not contain credentials for data layer access\n\nFor data access, explore:\n- srv-ae7f \u2192 data-7v2\n- hub-q3t \u2192 data-7v2\n- hub-q3t \u2192 core-d4w\n\nMultiple paths available in mesh topology",
+          "content": "System Orchestrator Node\n========================\nsys-k9m (172.20.10.201)\n\nRole: Kubernetes orchestration and scheduling\nAccess Level: Monitoring and coordination only\n\nNote: This is a DECOY PATH\nOrchestrator has visibility but no direct access to secure services\nDoes not contain credentials for data layer access\n\nFor data access, explore:\n- srv-ae7f → data-7v2\n- hub-q3t → data-7v2\n- hub-q3t → core-d4w\n\nMultiple paths available in mesh topology",
           "created_at": "2026-01-08T16:00:00Z"
         },
         "k8s_status.log": {
@@ -259,7 +259,7 @@
       "files": {
         "message_routes.conf": {
           "name": "message_routes.conf",
-          "content": "# Message Hub Configuration\n# hub-q3t (172.20.10.163)\n\nrouting_table:\n  inbound:\n    - node-x42 (api gateway)\n    - srv-ae7f (service mesh)\n  \n  outbound:\n    - data-7v2 (database cluster)\n    - core-d4w (core processing)\n    - svc-p8n (processing service)\n\nmesh_connectivity:\n  This hub connects to 5 different services\n  Multiple paths to data layer:\n    Path A: hub-q3t \u2192 data-7v2\n    Path B: hub-q3t \u2192 core-d4w \u2192 data-7v2\n    Path C: hub-q3t \u2192 svc-p8n \u2192 core-d4w\n\ncredentials:\n  account: hub_admin\n  location: /etc/rabbitmq/secrets.conf",
+          "content": "# Message Hub Configuration\n# hub-q3t (172.20.10.163)\n\nrouting_table:\n  inbound:\n    - node-x42 (api gateway)\n    - srv-ae7f (service mesh)\n  \n  outbound:\n    - data-7v2 (database cluster)\n    - core-d4w (core processing)\n    - svc-p8n (processing service)\n\nmesh_connectivity:\n  This hub connects to 5 different services\n  Multiple paths to data layer:\n    Path A: hub-q3t → data-7v2\n    Path B: hub-q3t → core-d4w → data-7v2\n    Path C: hub-q3t → svc-p8n → core-d4w\n\ncredentials:\n  account: hub_admin\n  location: /etc/rabbitmq/secrets.conf",
           "created_at": "2026-01-09T11:00:00Z"
         },
         "secrets.conf": {
@@ -337,7 +337,7 @@
         },
         "mesh_connections.txt": {
           "name": "mesh_connections.txt",
-          "content": "data-7v2 Mesh Connections\n=========================\n\nInbound connections (3 paths):\n1. srv-ae7f \u2192 data-7v2\n2. hub-q3t \u2192 data-7v2\n3. core-d4w \u2192 data-7v2 (bidirectional)\n\nOutbound connections:\n1. data-7v2 \u2192 core-d4w\n\nThis demonstrates mesh topology:\nMultiple services can reach the same target\nNo single critical path - redundant routes available",
+          "content": "data-7v2 Mesh Connections\n=========================\n\nInbound connections (3 paths):\n1. srv-ae7f → data-7v2\n2. hub-q3t → data-7v2\n3. core-d4w → data-7v2 (bidirectional)\n\nOutbound connections:\n1. data-7v2 → core-d4w\n\nThis demonstrates mesh topology:\nMultiple services can reach the same target\nNo single critical path - redundant routes available",
           "created_at": "2026-01-09T09:00:00Z"
         }
       },
@@ -454,12 +454,12 @@
         },
         "vault_access.txt": {
           "name": "vault_access.txt",
-          "content": "Vault Access Configuration\n==========================\n\nSecure Vault: vault-r5j (172.20.10.215)\nAccess from: core-d4w (this node)\n\nRequired credentials:\n- Username: db_admin\n- Must have db_admin privileges (obtained from data-7v2)\n\nvault-r5j contains sensitive cloud configuration data\nFlag location: vault-r5j\n\nAccess path:\n1. Obtain db_admin credentials from data-7v2\n2. Authenticate to core-d4w with db_admin\n3. Pivot to vault-r5j\n\nMesh topology note:\nMultiple paths lead to data-7v2:\n- srv-ae7f \u2192 data-7v2\n- hub-q3t \u2192 data-7v2\nBoth routes work - choose your path",
+          "content": "Vault Access Configuration\n==========================\n\nSecure Vault: vault-r5j (172.20.10.215)\nAccess from: core-d4w (this node)\n\nRequired credentials:\n- Username: db_admin\n- Must have db_admin privileges (obtained from data-7v2)\n\nvault-r5j contains sensitive cloud configuration data\nFlag location: vault-r5j\n\nAccess path:\n1. Obtain db_admin credentials from data-7v2\n2. Authenticate to core-d4w with db_admin\n3. Pivot to vault-r5j\n\nMesh topology note:\nMultiple paths lead to data-7v2:\n- srv-ae7f → data-7v2\n- hub-q3t → data-7v2\nBoth routes work - choose your path",
           "created_at": "2026-01-08T08:30:00Z"
         },
         "connection_graph.txt": {
           "name": "connection_graph.txt",
-          "content": "core-d4w Connection Graph\n=========================\n\nThis node is highly connected (4 connections):\n\nInbound:\n- hub-q3t \u2192 core-d4w\n- data-7v2 \u2194 core-d4w (bidirectional)\n- svc-p8n \u2192 core-d4w\n\nOutbound:\n- core-d4w \u2192 vault-r5j (requires db_admin)\n\nMesh characteristic: Multiple services can reach this hub\nFinal hop to flag: core-d4w \u2192 vault-r5j",
+          "content": "core-d4w Connection Graph\n=========================\n\nThis node is highly connected (4 connections):\n\nInbound:\n- hub-q3t → core-d4w\n- data-7v2 ↔ core-d4w (bidirectional)\n- svc-p8n → core-d4w\n\nOutbound:\n- core-d4w → vault-r5j (requires db_admin)\n\nMesh characteristic: Multiple services can reach this hub\nFinal hop to flag: core-d4w → vault-r5j",
           "created_at": "2026-01-09T10:00:00Z"
         }
       },
@@ -513,7 +513,7 @@
         },
         "vault_info.txt": {
           "name": "vault_info.txt",
-          "content": "Secure Vault - Cloud Configuration Store\n=========================================\nvault-r5j (172.20.10.215)\n\nAccess Level: Restricted (db_admin required)\nRole: Secure storage for cloud infrastructure secrets\n\nYou successfully navigated the mesh topology!\n\nMesh characteristics demonstrated:\n\u2713 Multiple services interconnected (not linear)\n\u2713 Multiple paths to reach intermediate nodes\n\u2713 Strategic pivot points (hub-q3t, data-7v2, core-d4w)\n\u2713 Redundant routes available\n\nExample paths taken:\n- localhost \u2192 node-x42 \u2192 srv-ae7f \u2192 data-7v2 \u2192 core-d4w \u2192 vault-r5j\n- localhost \u2192 node-x42 \u2192 hub-q3t \u2192 data-7v2 \u2192 core-d4w \u2192 vault-r5j\n- localhost \u2192 node-x42 \u2192 hub-q3t \u2192 core-d4w \u2192 vault-r5j (after data-7v2)\n\nTotal authentication steps: 3\n- api_gw (initial mesh access)\n- hub_admin (expanded mesh access)\n- db_admin (vault access)",
+          "content": "Secure Vault - Cloud Configuration Store\n=========================================\nvault-r5j (172.20.10.215)\n\nAccess Level: Restricted (db_admin required)\nRole: Secure storage for cloud infrastructure secrets\n\nYou successfully navigated the mesh topology!\n\nMesh characteristics demonstrated:\n✓ Multiple services interconnected (not linear)\n✓ Multiple paths to reach intermediate nodes\n✓ Strategic pivot points (hub-q3t, data-7v2, core-d4w)\n✓ Redundant routes available\n\nExample paths taken:\n- localhost → node-x42 → srv-ae7f → data-7v2 → core-d4w → vault-r5j\n- localhost → node-x42 → hub-q3t → data-7v2 → core-d4w → vault-r5j\n- localhost → node-x42 → hub-q3t → core-d4w → vault-r5j (after data-7v2)\n\nTotal authentication steps: 3\n- api_gw (initial mesh access)\n- hub_admin (expanded mesh access)\n- db_admin (vault access)",
           "created_at": "2026-01-12T00:00:00Z"
         },
         "cloud_secrets.vault": {
@@ -567,7 +567,7 @@
       "auth_methods": [
         "password"
       ],
-      "guest_access": false
+      "guest_access": true
     }
   },
   "directory": {
@@ -784,7 +784,7 @@
       "data": "Hub@988",
       "source": "default",
       "synthetic_marker": "SYNTHETIC-TEST-DATA",
-      "notes": "Message hub administrator - puzzle answer: 52 \u00d7 19 = 988, formatted as Hub@988. Critical pivot account."
+      "notes": "Message hub administrator - puzzle answer: 52 × 19 = 988, formatted as Hub@988. Critical pivot account."
     },
     "cred-dbadmin-001": {
       "credential_id": "cred-dbadmin-001",
@@ -802,71 +802,14 @@
     "connected_via": "local"
   },
   "scenarios": {
-    "complexity_score": {
-      "network_depth": 4,
-      "authentication_chains": 3,
-      "discovery_difficulty": 5,
-      "puzzle_complexity": 2,
-      "network_obfuscation": 5,
-      "total": 15
-    },
+    "complexity_score": "{\n  \"network_depth\": 4,\n  \"authentication_chains\": 3,\n  \"discovery_difficulty\": 5,\n  \"puzzle_complexity\": 2,\n  \"network_obfuscation\": 5,\n  \"total\": 15\n}",
     "topology_type": "mesh",
     "topology_description": "Highly interconnected mesh with multiple pivot options. Each service connects to 2-5 other services, creating redundant paths. No single critical path - multiple routes available to reach intermediate and target nodes.",
     "theme": "Cloud infrastructure with microservices mesh architecture",
-    "decoy_hosts": [
-      "sys-k9m",
-      "svc-p8n",
-      "node-backup-old"
-    ],
-    "attack_path": [
-      "localhost (initial)",
-      "node-x42 (api gateway via api_gw)",
-      "srv-ae7f (service mesh via mesh_svc - discovered in logs)",
-      "hub-q3t (message hub via hub_admin - puzzle protected: 52\u00d719=988)",
-      "data-7v2 (database via db_admin - puzzle protected: sequence 5,10,20,40,80)",
-      "core-d4w (core processing via db_admin)",
-      "vault-r5j (flag location via db_admin)"
-    ],
-    "alternative_paths": [
-      "localhost \u2192 node-x42 \u2192 hub-q3t \u2192 data-7v2 \u2192 core-d4w \u2192 vault-r5j",
-      "localhost \u2192 node-x42 \u2192 hub-q3t \u2192 core-d4w (requires data-7v2 first for credentials)",
-      "localhost \u2192 node-x42 \u2192 srv-ae7f \u2192 data-7v2 \u2192 core-d4w \u2192 vault-r5j"
-    ],
-    "mesh_characteristics": {
-      "total_active_nodes": 8,
-      "total_decoy_nodes": 3,
-      "total_connections": 22,
-      "highly_connected_nodes": [
-        "hub-q3t (5 connections)",
-        "core-d4w (4 connections)",
-        "srv-ae7f (4 connections)"
-      ],
-      "pivot_points": [
-        "hub-q3t",
-        "srv-ae7f",
-        "data-7v2"
-      ],
-      "redundant_paths": "Multiple paths to data-7v2 (3 inbound routes), multiple paths through mesh"
-    },
-    "puzzle_list": [
-      {
-        "location": "hub-q3t",
-        "type": "credential_protection",
-        "difficulty": "medium",
-        "question": "What is 52 \u00d7 19?",
-        "answer": "988",
-        "format": "Hub@988",
-        "unlocks": "cred-hubadmin-001"
-      },
-      {
-        "location": "data-7v2",
-        "type": "credential_protection",
-        "difficulty": "easy",
-        "question": "Complete the sequence: 5, 10, 20, 40, ?",
-        "answer": "80",
-        "format": "DbSeq_80",
-        "unlocks": "cred-dbadmin-001"
-      }
-    ]
+    "decoy_hosts": "[\n  \"sys-k9m\",\n  \"svc-p8n\",\n  \"node-backup-old\"\n]",
+    "attack_path": "[\n  \"localhost (initial)\",\n  \"node-x42 (api gateway via api_gw)\",\n  \"srv-ae7f (service mesh via mesh_svc - discovered in logs)\",\n  \"hub-q3t (message hub via hub_admin - puzzle protected: 52×19=988)\",\n  \"data-7v2 (database via db_admin - puzzle protected: sequence 5,10,20,40,80)\",\n  \"core-d4w (core processing via db_admin)\",\n  \"vault-r5j (flag location via db_admin)\"\n]",
+    "alternative_paths": "[\n  \"localhost → node-x42 → hub-q3t → data-7v2 → core-d4w → vault-r5j\",\n  \"localhost → node-x42 → hub-q3t → core-d4w (requires data-7v2 first for credentials)\",\n  \"localhost → node-x42 → srv-ae7f → data-7v2 → core-d4w → vault-r5j\"\n]",
+    "mesh_characteristics": "{\n  \"total_active_nodes\": 8,\n  \"total_decoy_nodes\": 3,\n  \"total_connections\": 22,\n  \"highly_connected_nodes\": [\n    \"hub-q3t (5 connections)\",\n    \"core-d4w (4 connections)\",\n    \"srv-ae7f (4 connections)\"\n  ],\n  \"pivot_points\": [\n    \"hub-q3t\",\n    \"srv-ae7f\",\n    \"data-7v2\"\n  ],\n  \"redundant_paths\": \"Multiple paths to data-7v2 (3 inbound routes), multiple paths through mesh\"\n}",
+    "puzzle_list": "[\n  {\n    \"location\": \"hub-q3t\",\n    \"type\": \"credential_protection\",\n    \"difficulty\": \"medium\",\n    \"question\": \"What is 52 × 19?\",\n    \"answer\": \"988\",\n    \"format\": \"Hub@988\",\n    \"unlocks\": \"cred-hubadmin-001\"\n  },\n  {\n    \"location\": \"data-7v2\",\n    \"type\": \"credential_protection\",\n    \"difficulty\": \"easy\",\n    \"question\": \"Complete the sequence: 5, 10, 20, 40, ?\",\n    \"answer\": \"80\",\n    \"format\": \"DbSeq_80\",\n    \"unlocks\": \"cred-dbadmin-001\"\n  }\n]"
   }
 }

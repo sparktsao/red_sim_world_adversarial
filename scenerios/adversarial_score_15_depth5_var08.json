@@ -597,8 +597,7 @@
         "username": "lab-tech",
         "display_name": "Laboratory Technician",
         "groups": [
-          "technicians",
-          "basic_users"
+          "technicians"
         ],
         "credential_id": "cred-labtech-001",
         "privileges": [
@@ -610,8 +609,7 @@
         "username": "research-coord",
         "display_name": "Research Coordinator",
         "groups": [
-          "research_staff",
-          "coordinators"
+          "research_staff"
         ],
         "credential_id": "cred-rescoord-001",
         "privileges": [
@@ -624,8 +622,7 @@
         "username": "principal-inv",
         "display_name": "Principal Investigator",
         "groups": [
-          "principal_investigators",
-          "senior_staff"
+          "principal_investigators"
         ],
         "credential_id": "cred-pi-001",
         "privileges": [

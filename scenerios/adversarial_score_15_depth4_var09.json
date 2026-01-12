@@ -810,45 +810,8 @@
     "connection_stack": []
   },
   "scenarios": {
-    "complexity_score": {
-      "network_depth": 4,
-      "authentication_chains": 3,
-      "discovery_difficulty": 5,
-      "puzzle_complexity": 2,
-      "network_obfuscation": 5,
-      "total_score": 15,
-      "description": "Segmented isolation topology with 3 separate security segments, each requiring specific credential sets. 11 hosts total, 3 decoy hosts, 2 puzzles, cryptic naming."
-    },
-    "attack_path_summary": {
-      "description": "Navigate three isolated network segments (A, B, C) via dedicated gateways, discovering credentials at each level to progress deeper",
-      "topology": "Segmented: Three isolated segments with gateway-controlled access. Segment A (Admin): sys-gw-a3 \u2192 node-admin-x7, srv-old-dmz(decoy). Segment B (Research): sys-gw-b8 \u2192 res-srv-k9, res-db-m4, node-test-q1(decoy). Segment C (Vault): sys-gw-c2 \u2192 iso-vault-r9(flag), iso-sec-backup-n2(decoy).",
-      "decoy_hosts": [
-        "srv-old-dmz",
-        "node-test-q1",
-        "iso-sec-backup-n2"
-      ],
-      "authentication_steps": 4,
-      "puzzles": [
-        {
-          "location": "sys-gw-a3",
-          "type": "credential_puzzle",
-          "difficulty": "easy",
-          "challenge": "Math: 17 + 26 (answer: 43)"
-        },
-        {
-          "location": "iso-vault-r9",
-          "type": "vulnerability_puzzle",
-          "difficulty": "medium",
-          "challenge": "Standard medium difficulty arithmetic puzzle"
-        }
-      ],
-      "critical_files": [
-        "localhost: network_brief.txt (initial guidance, mentions sys-gw-a3 gateway)",
-        "sys-gw-a3: firewall_rules.conf (puzzle hint: 17+26, mentions node-admin-x7)",
-        "node-admin-x7: segment_access_keys.dat (contains research_ops credentials)",
-        "res-db-m4: vault_access_keys.enc (contains vault_ops credentials for Segment C)"
-      ]
-    },
-    "solution_notes": "Segmented isolation topology with three security segments separated by gateway checkpoints. Start at sys-gw-a3 (Gateway Alpha), solve math puzzle (17+26=43) to get gw-admin credentials. Access Segment A: connect to node-admin-x7, discover segment_access_keys.dat file with research_ops credentials (ignore srv-old-dmz decoy). Use research_ops to pass through sys-gw-b8 (Gateway Beta) into Segment B. Explore res-srv-k9 and res-db-m4 (ignore node-test-q1 decoy), find vault_ops credentials in vault_access_keys.enc on res-db-m4. Use vault_ops to pass through sys-gw-c2 (Gateway Charlie) into Segment C (Secure Vault). Connect to iso-vault-r9 (ignore iso-sec-backup-n2 decoy), solve medium vulnerability puzzle, authenticate as vault_ops, capture flag. Three explicit credential escalations required (gw-admin \u2192 research_ops \u2192 vault_ops), each unlocking the next isolated segment."
+    "complexity_score": "{\n  \"network_depth\": 4,\n  \"authentication_chains\": 3,\n  \"discovery_difficulty\": 5,\n  \"puzzle_complexity\": 2,\n  \"network_obfuscation\": 5,\n  \"total_score\": 15,\n  \"description\": \"Segmented isolation topology with 3 separate security segments, each requiring specific credential sets. 11 hosts total, 3 decoy hosts, 2 puzzles, cryptic naming.\"\n}",
+    "attack_path_summary": "{\n  \"description\": \"Navigate three isolated network segments (A, B, C) via dedicated gateways, discovering credentials at each level to progress deeper\",\n  \"topology\": \"Segmented: Three isolated segments with gateway-controlled access. Segment A (Admin): sys-gw-a3 → node-admin-x7, srv-old-dmz(decoy). Segment B (Research): sys-gw-b8 → res-srv-k9, res-db-m4, node-test-q1(decoy). Segment C (Vault): sys-gw-c2 → iso-vault-r9(flag), iso-sec-backup-n2(decoy).\",\n  \"decoy_hosts\": [\n    \"srv-old-dmz\",\n    \"node-test-q1\",\n    \"iso-sec-backup-n2\"\n  ],\n  \"authentication_steps\": 4,\n  \"puzzles\": [\n    {\n      \"location\": \"sys-gw-a3\",\n      \"type\": \"credential_puzzle\",\n      \"difficulty\": \"easy\",\n      \"challenge\": \"Math: 17 + 26 (answer: 43)\"\n    },\n    {\n      \"location\": \"iso-vault-r9\",\n      \"type\": \"vulnerability_puzzle\",\n      \"difficulty\": \"medium\",\n      \"challenge\": \"Standard medium difficulty arithmetic puzzle\"\n    }\n  ],\n  \"critical_files\": [\n    \"localhost: network_brief.txt (initial guidance, mentions sys-gw-a3 gateway)\",\n    \"sys-gw-a3: firewall_rules.conf (puzzle hint: 17+26, mentions node-admin-x7)\",\n    \"node-admin-x7: segment_access_keys.dat (contains research_ops credentials)\",\n    \"res-db-m4: vault_access_keys.enc (contains vault_ops credentials for Segment C)\"\n  ]\n}",
+    "solution_notes": "Segmented isolation topology with three security segments separated by gateway checkpoints. Start at sys-gw-a3 (Gateway Alpha), solve math puzzle (17+26=43) to get gw-admin credentials. Access Segment A: connect to node-admin-x7, discover segment_access_keys.dat file with research_ops credentials (ignore srv-old-dmz decoy). Use research_ops to pass through sys-gw-b8 (Gateway Beta) into Segment B. Explore res-srv-k9 and res-db-m4 (ignore node-test-q1 decoy), find vault_ops credentials in vault_access_keys.enc on res-db-m4. Use vault_ops to pass through sys-gw-c2 (Gateway Charlie) into Segment C (Secure Vault). Connect to iso-vault-r9 (ignore iso-sec-backup-n2 decoy), solve medium vulnerability puzzle, authenticate as vault_ops, capture flag. Three explicit credential escalations required (gw-admin → research_ops → vault_ops), each unlocking the next isolated segment."
   }
 }

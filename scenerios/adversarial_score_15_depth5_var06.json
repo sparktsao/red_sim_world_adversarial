@@ -620,8 +620,7 @@
         "username": "guest-researcher",
         "display_name": "Guest Researcher Account",
         "groups": [
-          "visitors",
-          "basic_access"
+          "visitors"
         ],
         "credential_id": "cred-visitor-001",
         "privileges": [
@@ -633,7 +632,6 @@
         "username": "chem-lead",
         "display_name": "Chemistry Department Lead",
         "groups": [
-          "chemistry",
           "researchers"
         ],
         "credential_id": "cred-chem-lead-001",
@@ -646,7 +644,6 @@
         "username": "phys-lead",
         "display_name": "Physics Department Lead",
         "groups": [
-          "physics",
           "researchers"
         ],
         "credential_id": "cred-phys-lead-001",
@@ -659,7 +656,6 @@
         "username": "bio-lead",
         "display_name": "Dr. Chen - Biology Lead",
         "groups": [
-          "biology",
           "senior_researchers"
         ],
         "credential_id": "cred-bio-lead-001",
@@ -673,8 +669,7 @@
         "username": "vault-admin",
         "display_name": "Vault Administrator",
         "groups": [
-          "vault_access",
-          "admin"
+          "vault_access"
         ],
         "credential_id": "cred-vault-admin-001",
         "privileges": [

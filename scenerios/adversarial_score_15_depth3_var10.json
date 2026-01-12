@@ -165,7 +165,9 @@
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": [],
+      "reachable_from": [
+        "backup-legacy"
+      ],
       "exposed_credentials": [],
       "files": {
         "pacs_readme.txt": {
@@ -212,7 +214,9 @@
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": [],
+      "reachable_from": [
+        "backup-legacy"
+      ],
       "exposed_credentials": [],
       "files": {
         "hub_manifest.txt": {
@@ -248,7 +252,9 @@
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": [],
+      "reachable_from": [
+        "backup-legacy"
+      ],
       "exposed_credentials": [],
       "files": {
         "flag": {
@@ -258,7 +264,7 @@
         },
         "vault_contents.txt": {
           "name": "vault_contents.txt",
-          "content": "Patient Records Vault - FINAL TARGET\n=====================================\nSecurity Classification: HIPAA PROTECTED\nAccess Level: Medical Records Administrator Only\n\nVault Contents:\n- Electronic health records (EHR)\n- Patient demographics and history\n- Treatment plans and outcomes\n- Billing and insurance information\n\nAsymmetric Topology Challenge Complete!\n========================================\nLeft Path: med-kiosk (dead end decoy)\nRight Path: dev-x9m2 \u2192 srv-img42 \u2192 hub-c1f8 \u2192 records-vault\n\nYou successfully navigated:\n- 3 authentication steps\n- 2 puzzles (credential discovery)\n- Complex right-side path\n- Avoided left-side decoy\n\nCongratulations on completing the asymmetric network challenge!"
+          "content": "Patient Records Vault - FINAL TARGET\n=====================================\nSecurity Classification: HIPAA PROTECTED\nAccess Level: Medical Records Administrator Only\n\nVault Contents:\n- Electronic health records (EHR)\n- Patient demographics and history\n- Treatment plans and outcomes\n- Billing and insurance information\n\nAsymmetric Topology Challenge Complete!\n========================================\nLeft Path: med-kiosk (dead end decoy)\nRight Path: dev-x9m2 → srv-img42 → hub-c1f8 → records-vault\n\nYou successfully navigated:\n- 3 authentication steps\n- 2 puzzles (credential discovery)\n- Complex right-side path\n- Avoided left-side decoy\n\nCongratulations on completing the asymmetric network challenge!"
         }
       },
       "auth_required": true,
@@ -325,8 +331,7 @@
         "username": "device-tech",
         "display_name": "Medical Device Technician",
         "groups": [
-          "device_maintenance",
-          "technical_staff"
+          "device_maintenance"
         ],
         "credential_id": "cred-device-tech-001",
         "privileges": [
@@ -354,8 +359,7 @@
         "username": "medical-records-admin",
         "display_name": "Medical Records Administrator",
         "groups": [
-          "records_admin",
-          "administrators"
+          "records_admin"
         ],
         "credential_id": "cred-records-admin-001",
         "privileges": [

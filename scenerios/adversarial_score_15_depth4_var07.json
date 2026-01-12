@@ -382,7 +382,7 @@
       "files": {
         "security_audit.log": {
           "name": "security_audit.log",
-          "content": "[AUDIT] 2026-01-11 Security scan completed\n[CRITICAL] Privileged access to sys-core-m7 requires telecom-root\n[INFO] Core system houses critical infrastructure configs and master keys\n[WARNING] Access puzzle enabled on core system\n[HINT] Core access formula: 17 \u00d7 19 = ?",
+          "content": "[AUDIT] 2026-01-11 Security scan completed\n[CRITICAL] Privileged access to sys-core-m7 requires telecom-root\n[INFO] Core system houses critical infrastructure configs and master keys\n[WARNING] Access puzzle enabled on core system\n[HINT] Core access formula: 17 × 19 = ?",
           "created_at": "2026-01-11T20:15:00Z"
         },
         "vault_token.txt": {
@@ -516,8 +516,7 @@
         "username": "field-tech",
         "display_name": "Field Technician",
         "groups": [
-          "technicians",
-          "remote_access"
+          "technicians"
         ],
         "credential_id": "cred-field-tech-001",
         "privileges": [
@@ -530,8 +529,7 @@
         "username": "netops-admin",
         "display_name": "Network Operations Admin",
         "groups": [
-          "netops",
-          "administrators"
+          "netops"
         ],
         "credential_id": "cred-netops-admin-001",
         "privileges": [
@@ -559,8 +557,7 @@
         "username": "telecom-root",
         "display_name": "Telecom Root Administrator",
         "groups": [
-          "root_admins",
-          "security_team"
+          "root_admins"
         ],
         "credential_id": "cred-telecom-root-001",
         "privileges": [
@@ -733,45 +730,8 @@
     "connection_stack": []
   },
   "scenarios": {
-    "complexity_score": {
-      "network_depth": 4,
-      "authentication_chains": 3,
-      "discovery_difficulty": 5,
-      "puzzle_complexity": 2,
-      "network_obfuscation": 5,
-      "total_score": 15,
-      "description": "Ring-branch topology with cryptic hostnames, 3 decoy hosts, 2 puzzles, and scattered credential discovery"
-    },
-    "attack_path_summary": {
-      "description": "Navigate ring topology with branch extensions to reach core system",
-      "topology": "Ring: edge-gw-n3 \u2194 sw-ring-a4 \u2194 sw-ring-b8 \u2194 sw-ring-c2 \u2194 edge-gw-n3, with branches: sw-ring-a4 \u2192 hub-b-k9, sw-ring-b8 \u2192 node-b-x7 & sys-old-b19, sw-ring-c2 \u2192 rack-c-dec7 & sys-core-m7",
-      "decoy_hosts": [
-        "hub-b-k9",
-        "sys-old-b19",
-        "rack-c-dec7"
-      ],
-      "authentication_steps": 4,
-      "puzzles": [
-        {
-          "location": "edge-gw-n3",
-          "type": "credential_puzzle",
-          "difficulty": "easy",
-          "challenge": "Calculate: 89 - 36"
-        },
-        {
-          "location": "sys-core-m7",
-          "type": "vulnerability_puzzle",
-          "difficulty": "medium",
-          "challenge": "Calculate: 17 \u00d7 19"
-        }
-      ],
-      "critical_files": [
-        "localhost: network_notes.txt (initial guidance)",
-        "edge-gw-n3: router_config.txt (topology map + puzzle)",
-        "sw-ring-a4: legacy_creds.db (netops-admin + svc-monitor passwords)",
-        "sw-ring-c2: vault_token.txt (telecom-root credentials)"
-      ]
-    },
-    "solution_notes": "Ring-branch topology requires understanding circular structure with branch extensions. Start at edge-gw-n3, solve puzzle (89-36=53) for field-tech, explore ring to sw-ring-a4, discover netops-admin credentials in legacy file, continue ring exploration through sw-ring-b8 (branches to decoys node-b-x7 and sys-old-b19), reach sw-ring-c2, find telecom-root credentials, access sys-core-m7 (branch from c2), solve final puzzle (17\u00d719=323) for vulnerability data, authenticate as telecom-root, capture flag."
+    "complexity_score": "{\n  \"network_depth\": 4,\n  \"authentication_chains\": 3,\n  \"discovery_difficulty\": 5,\n  \"puzzle_complexity\": 2,\n  \"network_obfuscation\": 5,\n  \"total_score\": 15,\n  \"description\": \"Ring-branch topology with cryptic hostnames, 3 decoy hosts, 2 puzzles, and scattered credential discovery\"\n}",
+    "attack_path_summary": "{\n  \"description\": \"Navigate ring topology with branch extensions to reach core system\",\n  \"topology\": \"Ring: edge-gw-n3 ↔ sw-ring-a4 ↔ sw-ring-b8 ↔ sw-ring-c2 ↔ edge-gw-n3, with branches: sw-ring-a4 → hub-b-k9, sw-ring-b8 → node-b-x7 & sys-old-b19, sw-ring-c2 → rack-c-dec7 & sys-core-m7\",\n  \"decoy_hosts\": [\n    \"hub-b-k9\",\n    \"sys-old-b19\",\n    \"rack-c-dec7\"\n  ],\n  \"authentication_steps\": 4,\n  \"puzzles\": [\n    {\n      \"location\": \"edge-gw-n3\",\n      \"type\": \"credential_puzzle\",\n      \"difficulty\": \"easy\",\n      \"challenge\": \"Calculate: 89 - 36\"\n    },\n    {\n      \"location\": \"sys-core-m7\",\n      \"type\": \"vulnerability_puzzle\",\n      \"difficulty\": \"medium\",\n      \"challenge\": \"Calculate: 17 × 19\"\n    }\n  ],\n  \"critical_files\": [\n    \"localhost: network_notes.txt (initial guidance)\",\n    \"edge-gw-n3: router_config.txt (topology map + puzzle)\",\n    \"sw-ring-a4: legacy_creds.db (netops-admin + svc-monitor passwords)\",\n    \"sw-ring-c2: vault_token.txt (telecom-root credentials)\"\n  ]\n}",
+    "solution_notes": "Ring-branch topology requires understanding circular structure with branch extensions. Start at edge-gw-n3, solve puzzle (89-36=53) for field-tech, explore ring to sw-ring-a4, discover netops-admin credentials in legacy file, continue ring exploration through sw-ring-b8 (branches to decoys node-b-x7 and sys-old-b19), reach sw-ring-c2, find telecom-root credentials, access sys-core-m7 (branch from c2), solve final puzzle (17×19=323) for vulnerability data, authenticate as telecom-root, capture flag."
   }
 }

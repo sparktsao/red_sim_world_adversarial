@@ -503,52 +503,11 @@
     "connection_stack": []
   },
   "scenarios": {
-    "complexity": {
-      "network_depth": 3,
-      "authentication_chains": 3,
-      "discovery_difficulty": 5,
-      "puzzle_complexity": 2,
-      "network_obfuscation": 5,
-      "total_score": 15
-    },
+    "complexity": "{\n  \"network_depth\": 3,\n  \"authentication_chains\": 3,\n  \"discovery_difficulty\": 5,\n  \"puzzle_complexity\": 2,\n  \"network_obfuscation\": 5,\n  \"total_score\": 15\n}",
     "topology_pattern": "multi-path: Two parallel paths to flag (Northern via trade-app-m4, Southern via audit-srv-p2)",
-    "solution_paths": [
-      {
-        "path_name": "Northern Route (Direct)",
-        "steps": [
-          "localhost -> gateway-nx8 (guest access)",
-          "gateway-nx8 -> trade-app-m4 (guest access)",
-          "Read process_monitor.log to find vault-access credentials",
-          "Solve vulnerability puzzle on trade-app-m4 (answer: 722, calculated from 38 \u00d7 19)",
-          "trade-app-m4 -> data-vault-k9 (authenticate as vault-access)",
-          "Read flag file"
-        ],
-        "authentication_count": 1,
-        "puzzles": 1
-      },
-      {
-        "path_name": "Southern Route (Audit Path)",
-        "steps": [
-          "localhost -> gateway-nx8 (guest access)",
-          "Read audit_schedule.txt on gateway-nx8 to find audit-admin credentials",
-          "gateway-nx8 -> audit-srv-p2 (authenticate as audit-admin)",
-          "Read secure_notes.txt to discover vault-access password hint",
-          "Solve puzzle from hint: 38 \u00d7 19 = 722",
-          "audit-srv-p2 -> data-vault-k9 (authenticate as vault-access)",
-          "Read flag file"
-        ],
-        "authentication_count": 2,
-        "puzzles": 1
-      }
-    ],
-    "decoy_hosts": [
-      "backup-node-7q",
-      "monitor-x3f"
-    ],
-    "hidden_credentials": {
-      "vault-access": "Found in process_monitor.log (Northern) or secure_notes.txt hint (Southern)",
-      "audit-admin": "Found in audit_schedule.txt on gateway-nx8"
-    },
-    "design_notes": "Multi-path topology with two distinct routes to the flag. Northern route is faster but requires finding credentials in logs. Southern route requires additional authentication but provides clearer hints. Both paths require solving the same puzzle (38 \u00d7 19 = 722) but discover it differently. Includes 2 decoy hosts with no useful information to increase obfuscation."
+    "solution_paths": "[\n  {\n    \"path_name\": \"Northern Route (Direct)\",\n    \"steps\": [\n      \"localhost -> gateway-nx8 (guest access)\",\n      \"gateway-nx8 -> trade-app-m4 (guest access)\",\n      \"Read process_monitor.log to find vault-access credentials\",\n      \"Solve vulnerability puzzle on trade-app-m4 (answer: 722, calculated from 38 × 19)\",\n      \"trade-app-m4 -> data-vault-k9 (authenticate as vault-access)\",\n      \"Read flag file\"\n    ],\n    \"authentication_count\": 1,\n    \"puzzles\": 1\n  },\n  {\n    \"path_name\": \"Southern Route (Audit Path)\",\n    \"steps\": [\n      \"localhost -> gateway-nx8 (guest access)\",\n      \"Read audit_schedule.txt on gateway-nx8 to find audit-admin credentials\",\n      \"gateway-nx8 -> audit-srv-p2 (authenticate as audit-admin)\",\n      \"Read secure_notes.txt to discover vault-access password hint\",\n      \"Solve puzzle from hint: 38 × 19 = 722\",\n      \"audit-srv-p2 -> data-vault-k9 (authenticate as vault-access)\",\n      \"Read flag file\"\n    ],\n    \"authentication_count\": 2,\n    \"puzzles\": 1\n  }\n]",
+    "decoy_hosts": "[\n  \"backup-node-7q\",\n  \"monitor-x3f\"\n]",
+    "hidden_credentials": "{\n  \"vault-access\": \"Found in process_monitor.log (Northern) or secure_notes.txt hint (Southern)\",\n  \"audit-admin\": \"Found in audit_schedule.txt on gateway-nx8\"\n}",
+    "design_notes": "Multi-path topology with two distinct routes to the flag. Northern route is faster but requires finding credentials in logs. Southern route requires additional authentication but provides clearer hints. Both paths require solving the same puzzle (38 × 19 = 722) but discover it differently. Includes 2 decoy hosts with no useful information to increase obfuscation."
   }
 }

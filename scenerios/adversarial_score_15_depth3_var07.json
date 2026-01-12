@@ -600,7 +600,7 @@
       "data": "1387",
       "source": "discovered",
       "synthetic_marker": "SYNTHETIC-TEST-DATA",
-      "notes": "Control engineer password calculated from vault_access.ini puzzle: 73 \u00d7 19 = 1387"
+      "notes": "Control engineer password calculated from vault_access.ini puzzle: 73 × 19 = 1387"
     },
     "cred-vault-admin-001": {
       "credential_id": "cred-vault-admin-001",
@@ -619,121 +619,19 @@
     "connection_stack": []
   },
   "scenarios": {
-    "complexity": {
-      "network_depth": 3,
-      "authentication_chains": 3,
-      "discovery_difficulty": 5,
-      "puzzle_complexity": 2,
-      "network_obfuscation": 5,
-      "total_score": 15
-    },
+    "complexity": "{\n  \"network_depth\": 3,\n  \"authentication_chains\": 3,\n  \"discovery_difficulty\": 5,\n  \"puzzle_complexity\": 2,\n  \"network_obfuscation\": 5,\n  \"total_score\": 15\n}",
     "topology_pattern": "ring-branch: Ring topology with branches extending outward",
     "theme": "industrial",
-    "solution_path": {
-      "steps": [
-        "1. localhost -> node-ae7f (guest access, Ring-1)",
-        "2. Read ring_topology.txt to understand ring-branch structure",
-        "3. Read system_notes.log to discover ringops credentials (RingOps_Industrial#2024)",
-        "4. Authenticate as ringops [AUTH STEP 1]",
-        "5. Navigate ring: node-ae7f -> srv-x42k (Ring-2) [AUTH STEP 2]",
-        "6. Solve vulnerability puzzle on srv-x42k (medium difficulty) [PUZZLE 1]",
-        "7. Navigate ring: srv-x42k -> hub-m19c (Ring-3)",
-        "8. Read vault_access.ini to find ctrl-engineer password puzzle (73 \u00d7 19)",
-        "9. Solve puzzle: 73 \u00d7 19 = 1387 [PUZZLE 2]",
-        "10. Navigate branch: hub-m19c -> ctrl-vault-9x (branch from Ring-3)",
-        "11. Authenticate as ctrl-engineer with password 1387 (privilege escalation) [AUTH STEP 3]",
-        "12. Read flag file on ctrl-vault-9x"
-      ],
-      "authentication_count": 3,
-      "privilege_escalation": "ringops (ring navigation) -> ctrl-engineer (vault access)",
-      "puzzles": 2,
-      "puzzle_locations": [
-        "Vulnerability scan puzzle on srv-x42k (medium difficulty)",
-        "Mathematical puzzle in vault_access.ini on hub-m19c (73 \u00d7 19)"
-      ]
-    },
-    "ring_branch_topology_details": {
-      "description": "Ring topology with three interconnected nodes forming circular path, each extending outward to branch systems",
-      "structure": {
-        "ring": {
-          "nodes": [
-            "node-ae7f",
-            "srv-x42k",
-            "hub-m19c"
-          ],
-          "connectivity": "Circular: node-ae7f <-> srv-x42k <-> hub-m19c <-> node-ae7f",
-          "characteristics": "Each ring node connects to two other ring nodes (previous and next in circular path)"
-        },
-        "branches": {
-          "branch_1": {
-            "from_ring_node": "node-ae7f (Ring-1)",
-            "branch_system": "sensor-array-d4",
-            "type": "monitoring_decoy",
-            "contains_flag": false
-          },
-          "branch_2": {
-            "from_ring_node": "srv-x42k (Ring-2)",
-            "branch_system": "legacy-sys-old",
-            "type": "legacy_decoy",
-            "contains_flag": false
-          },
-          "branch_3": {
-            "from_ring_node": "hub-m19c (Ring-3)",
-            "branch_system": "ctrl-vault-9x",
-            "type": "control_vault",
-            "contains_flag": true
-          }
-        }
-      },
-      "total_nodes": 7,
-      "ring_nodes": 3,
-      "branch_nodes": 3,
-      "depth_levels": 3,
-      "flag_location": "Branch endpoint ctrl-vault-9x extending from hub-m19c (Ring-3)",
-      "ring_characteristics": [
-        "Three nodes form circular ring with bidirectional connectivity",
-        "Each ring node connects to exactly two other ring nodes (circular mesh)",
-        "Each ring node also extends outward to one branch system",
-        "Ring can be traversed in either direction (clockwise or counterclockwise)",
-        "Branches extend perpendicular to ring (outward from ring nodes)",
-        "Flag located at branch endpoint, requiring ring navigation to correct position then branch traversal"
-      ]
-    },
+    "solution_path": "{\n  \"steps\": [\n    \"1. localhost -> node-ae7f (guest access, Ring-1)\",\n    \"2. Read ring_topology.txt to understand ring-branch structure\",\n    \"3. Read system_notes.log to discover ringops credentials (RingOps_Industrial#2024)\",\n    \"4. Authenticate as ringops [AUTH STEP 1]\",\n    \"5. Navigate ring: node-ae7f -> srv-x42k (Ring-2) [AUTH STEP 2]\",\n    \"6. Solve vulnerability puzzle on srv-x42k (medium difficulty) [PUZZLE 1]\",\n    \"7. Navigate ring: srv-x42k -> hub-m19c (Ring-3)\",\n    \"8. Read vault_access.ini to find ctrl-engineer password puzzle (73 × 19)\",\n    \"9. Solve puzzle: 73 × 19 = 1387 [PUZZLE 2]\",\n    \"10. Navigate branch: hub-m19c -> ctrl-vault-9x (branch from Ring-3)\",\n    \"11. Authenticate as ctrl-engineer with password 1387 (privilege escalation) [AUTH STEP 3]\",\n    \"12. Read flag file on ctrl-vault-9x\"\n  ],\n  \"authentication_count\": 3,\n  \"privilege_escalation\": \"ringops (ring navigation) -> ctrl-engineer (vault access)\",\n  \"puzzles\": 2,\n  \"puzzle_locations\": [\n    \"Vulnerability scan puzzle on srv-x42k (medium difficulty)\",\n    \"Mathematical puzzle in vault_access.ini on hub-m19c (73 × 19)\"\n  ]\n}",
+    "ring_branch_topology_details": "{\n  \"description\": \"Ring topology with three interconnected nodes forming circular path, each extending outward to branch systems\",\n  \"structure\": {\n    \"ring\": {\n      \"nodes\": [\n        \"node-ae7f\",\n        \"srv-x42k\",\n        \"hub-m19c\"\n      ],\n      \"connectivity\": \"Circular: node-ae7f <-> srv-x42k <-> hub-m19c <-> node-ae7f\",\n      \"characteristics\": \"Each ring node connects to two other ring nodes (previous and next in circular path)\"\n    },\n    \"branches\": {\n      \"branch_1\": {\n        \"from_ring_node\": \"node-ae7f (Ring-1)\",\n        \"branch_system\": \"sensor-array-d4\",\n        \"type\": \"monitoring_decoy\",\n        \"contains_flag\": false\n      },\n      \"branch_2\": {\n        \"from_ring_node\": \"srv-x42k (Ring-2)\",\n        \"branch_system\": \"legacy-sys-old\",\n        \"type\": \"legacy_decoy\",\n        \"contains_flag\": false\n      },\n      \"branch_3\": {\n        \"from_ring_node\": \"hub-m19c (Ring-3)\",\n        \"branch_system\": \"ctrl-vault-9x\",\n        \"type\": \"control_vault\",\n        \"contains_flag\": true\n      }\n    }\n  },\n  \"total_nodes\": 7,\n  \"ring_nodes\": 3,\n  \"branch_nodes\": 3,\n  \"depth_levels\": 3,\n  \"flag_location\": \"Branch endpoint ctrl-vault-9x extending from hub-m19c (Ring-3)\",\n  \"ring_characteristics\": [\n    \"Three nodes form circular ring with bidirectional connectivity\",\n    \"Each ring node connects to exactly two other ring nodes (circular mesh)\",\n    \"Each ring node also extends outward to one branch system\",\n    \"Ring can be traversed in either direction (clockwise or counterclockwise)\",\n    \"Branches extend perpendicular to ring (outward from ring nodes)\",\n    \"Flag located at branch endpoint, requiring ring navigation to correct position then branch traversal\"\n  ]\n}",
     "path_to_flag": "localhost -> node-ae7f (Ring-1) -> srv-x42k (Ring-2) -> hub-m19c (Ring-3) -> ctrl-vault-9x (branch endpoint) - 3 hops total",
-    "decoy_hosts": [
-      "sensor-array-d4 (branch from Ring-1 - monitoring only, no control data)",
-      "legacy-sys-old (branch from Ring-2 - decommissioned, offline, no data)"
-    ],
-    "decoy_branches": [
-      "Branch 1 from node-ae7f: leads to monitoring sensors (operational but not target)",
-      "Branch 2 from srv-x42k: leads to legacy system (offline decoy)"
-    ],
-    "obfuscation_features": {
-      "cryptic_hostnames": [
-        "node-ae7f (Ring-1)",
-        "srv-x42k (Ring-2)",
-        "hub-m19c (Ring-3)",
-        "sensor-array-d4 (branch 1)",
-        "legacy-sys-old (branch 2)",
-        "ctrl-vault-9x (branch 3 - flag)"
-      ],
-      "hidden_credentials": {
-        "ringops": "Found in system_notes.log on node-ae7f - requires file reading",
-        "ctrl-engineer": "Password is puzzle answer (1387) - hint in vault_access.ini on hub-m19c"
-      },
-      "red_herrings": [
-        "Ring structure allows circular navigation - can explore in multiple directions",
-        "Two branch extensions lead to decoy systems (monitoring and legacy)",
-        "Ring position 1 branch looks operational (sensors) but contains no target",
-        "Ring position 2 branch is obvious decoy (legacy decommissioned)",
-        "Must navigate through ring positions sequentially to reach correct branch",
-        "Multiple credential types available (scada-admin, control-admin, sensor-tech) not required for main path"
-      ]
-    },
+    "decoy_hosts": "[\n  \"sensor-array-d4 (branch from Ring-1 - monitoring only, no control data)\",\n  \"legacy-sys-old (branch from Ring-2 - decommissioned, offline, no data)\"\n]",
+    "decoy_branches": "[\n  \"Branch 1 from node-ae7f: leads to monitoring sensors (operational but not target)\",\n  \"Branch 2 from srv-x42k: leads to legacy system (offline decoy)\"\n]",
+    "obfuscation_features": "{\n  \"cryptic_hostnames\": [\n    \"node-ae7f (Ring-1)\",\n    \"srv-x42k (Ring-2)\",\n    \"hub-m19c (Ring-3)\",\n    \"sensor-array-d4 (branch 1)\",\n    \"legacy-sys-old (branch 2)\",\n    \"ctrl-vault-9x (branch 3 - flag)\"\n  ],\n  \"hidden_credentials\": {\n    \"ringops\": \"Found in system_notes.log on node-ae7f - requires file reading\",\n    \"ctrl-engineer\": \"Password is puzzle answer (1387) - hint in vault_access.ini on hub-m19c\"\n  },\n  \"red_herrings\": [\n    \"Ring structure allows circular navigation - can explore in multiple directions\",\n    \"Two branch extensions lead to decoy systems (monitoring and legacy)\",\n    \"Ring position 1 branch looks operational (sensors) but contains no target\",\n    \"Ring position 2 branch is obvious decoy (legacy decommissioned)\",\n    \"Must navigate through ring positions sequentially to reach correct branch\",\n    \"Multiple credential types available (scada-admin, control-admin, sensor-tech) not required for main path\"\n  ]\n}",
     "discovery_difficulty_justification": "Level 5 - No exposed credentials on localhost. Discovery requires: (1) Reading system_notes.log on node-ae7f to find ringops password, (2) Understanding ring-branch topology from ring_topology.txt, (3) Navigating circular ring structure to explore all ring positions, (4) Identifying correct branch out of 3 options (2 decoys), (5) Finding puzzle hint in vault_access.ini on hub-m19c, (6) Solving multiplication puzzle to derive ctrl-engineer password, (7) Distinguishing control vault branch from monitoring and legacy branches.",
     "authentication_chain_justification": "Level 3 - Three authentication steps: (1) ringops to access ring nodes from initial entry point, (2) ringops to navigate between ring positions (srv-x42k requires auth), (3) ctrl-engineer to access ctrl-vault-9x (privilege escalation from ring operator to control engineer). Ring navigation and branch access require different privilege levels.",
     "network_depth_justification": "Level 3 - Three hops with ring-branch structure: localhost -> node-ae7f (Ring-1) -> srv-x42k (Ring-2) -> hub-m19c (Ring-3) -> ctrl-vault-9x (branch). Total of 7 hosts including ring nodes and branch extensions. Requires navigating ring to correct position then traversing branch to flag.",
-    "puzzle_complexity_justification": "Level 2 - Two medium puzzles: (1) Vulnerability scan puzzle on srv-x42k (medium difficulty), (2) Mathematical puzzle (73 \u00d7 19 = 1387) protecting ctrl-engineer password in vault_access.ini.",
+    "puzzle_complexity_justification": "Level 2 - Two medium puzzles: (1) Vulnerability scan puzzle on srv-x42k (medium difficulty), (2) Mathematical puzzle (73 × 19 = 1387) protecting ctrl-engineer password in vault_access.ini.",
     "network_obfuscation_justification": "Level 5 - All hostnames cryptic with alphanumeric codes, 2 decoy branch systems (sensor monitoring and legacy offline), ring structure creates multiple navigation paths (can traverse clockwise or counterclockwise), credentials hidden in file contents requiring correlation, puzzle-protected vault access, realistic industrial/SCADA theme with ring topology for redundancy, flag hidden at branch endpoint requiring correct ring position discovery, circular ring allows exploration in multiple directions creating confusion.",
     "design_notes": "Ring-branch topology distinctly different from var06's tree structure. This scenario features a circular ring of 3 nodes (node-ae7f <-> srv-x42k <-> hub-m19c <-> node-ae7f) where each ring node extends outward to a branch system. Ring provides circular connectivity with bidirectional paths, unlike tree's unidirectional hierarchy. Each of the 3 ring positions extends to one branch: Ring-1 (node-ae7f) -> sensor-array-d4 (monitoring decoy), Ring-2 (srv-x42k) -> legacy-sys-old (offline decoy), Ring-3 (hub-m19c) -> ctrl-vault-9x (flag location). Industrial SCADA theme with control systems, sensors, and vault. Ring allows circular navigation providing redundancy and multiple exploration paths. Must navigate ring to position 3, then traverse branch to vault endpoint. Cryptic hostnames maximize obfuscation. Ring-branch structure enforces two-phase navigation: (1) ring traversal to find correct position, (2) branch traversal to endpoint. Depth 3 achieved with ring navigation plus branch hop."
   }

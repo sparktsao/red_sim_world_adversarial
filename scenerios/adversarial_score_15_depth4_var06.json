@@ -669,23 +669,11 @@
   },
   "scenarios": {
     "description": "Cloud infrastructure with tree topology - gateway branches to application tier, which branches to data tier (db + cache), converging at admin portal leaf node",
-    "complexity_score": {
-      "network_depth": 4,
-      "authentication_chains": 3,
-      "discovery_difficulty": 5,
-      "puzzle_complexity": 2,
-      "network_obfuscation": 5,
-      "total": 15
-    },
+    "complexity_score": "{\n  \"network_depth\": 4,\n  \"authentication_chains\": 3,\n  \"discovery_difficulty\": 5,\n  \"puzzle_complexity\": 2,\n  \"network_obfuscation\": 5,\n  \"total\": 15\n}",
     "solution_path": "localhost -> srv-ae7f (puzzle: 23*17=391) -> node-x42 (puzzle for svc creds) -> db-core-1a OR cache-m8b3 -> node-f7a9 (flag)",
     "topology": "tree:Branching tree structure with flag at a leaf",
-    "decoy_hosts": [
-      "sys-backup-old",
-      "monitor-3x",
-      "storage-bk",
-      "log-agg-2"
-    ],
+    "decoy_hosts": "[\n  \"sys-backup-old\",\n  \"monitor-3x\",\n  \"storage-bk\",\n  \"log-agg-2\"\n]",
     "theme": "cloud",
-    "variation": 6
+    "variation": "6"
   }
 }

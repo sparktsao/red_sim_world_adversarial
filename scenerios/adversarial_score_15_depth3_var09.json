@@ -196,7 +196,9 @@
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": [],
+      "reachable_from": [
+        "gw-7x2f"
+      ],
       "exposed_credentials": [],
       "files": {
         "trading_segment_info.txt": {
@@ -240,7 +242,8 @@
       "vulnerabilities": [],
       "owned": false,
       "reachable_from": [
-        "trade-sys-01"
+        "trade-sys-01",
+        "gw-7x2f"
       ],
       "exposed_credentials": [],
       "files": {
@@ -278,7 +281,8 @@
       "vulnerabilities": [],
       "owned": false,
       "reachable_from": [
-        "trade-sys-01"
+        "trade-sys-01",
+        "gw-7x2f"
       ],
       "exposed_credentials": [],
       "files": {
@@ -314,7 +318,9 @@
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": [],
+      "reachable_from": [
+        "gw-7x2f"
+      ],
       "exposed_credentials": [],
       "files": {
         "flag": {
@@ -349,8 +355,7 @@
         "username": "trader-svc",
         "display_name": "Trading Service Account",
         "groups": [
-          "trading_services",
-          "backup_operators"
+          "trading_services"
         ],
         "credential_id": "cred-trader-svc-001",
         "privileges": [

@@ -759,116 +759,15 @@
     "connection_stack": []
   },
   "scenarios": {
-    "complexity": {
-      "network_depth": 3,
-      "authentication_chains": 3,
-      "discovery_difficulty": 5,
-      "puzzle_complexity": 2,
-      "network_obfuscation": 5,
-      "total_score": 15
-    },
+    "complexity": "{\n  \"network_depth\": 3,\n  \"authentication_chains\": 3,\n  \"discovery_difficulty\": 5,\n  \"puzzle_complexity\": 2,\n  \"network_obfuscation\": 5,\n  \"total_score\": 15\n}",
     "topology_pattern": "tree: Hierarchical branching tree structure with flag at a leaf node",
     "theme": "healthcare",
-    "solution_path": {
-      "steps": [
-        "1. localhost -> gateway-root-1a (guest access)",
-        "2. Read vpn_config.log to discover netadmin credentials (MedNet_Gateway#2024)",
-        "3. Read network_map.txt to understand tree structure and branches",
-        "4. Authenticate as netadmin [AUTH STEP 1]",
-        "5. Navigate to srv-pharmacy-k8 (pharmacy branch) [AUTH STEP 2]",
-        "6. Read pharmacy_manifest.txt to identify vault-node-e7f as target",
-        "7. Read db_config.ini to find pharmacist password puzzle (89 + 28)",
-        "8. Solve puzzle: 89 + 28 = 117 [PUZZLE 1]",
-        "9. Solve vulnerability puzzle on srv-pharmacy-k8 (medium difficulty) [PUZZLE 2]",
-        "10. Navigate to vault-node-e7f (leaf node with flag)",
-        "11. Authenticate as pharmacist with password 117 (privilege escalation) [AUTH STEP 3]",
-        "12. Read flag file on vault-node-e7f"
-      ],
-      "authentication_count": 3,
-      "privilege_escalation": "netadmin (network navigation) -> pharmacist (vault access)",
-      "puzzles": 2,
-      "puzzle_locations": [
-        "Mathematical puzzle in db_config.ini on srv-pharmacy-k8 (89 + 28)",
-        "Vulnerability scan puzzle on srv-pharmacy-k8 (medium difficulty)"
-      ]
-    },
-    "tree_topology_details": {
-      "description": "Hierarchical tree structure with one root, three branches, and leaf nodes",
-      "structure": {
-        "root": "gateway-root-1a (network gateway)",
-        "branches": {
-          "branch_a": {
-            "name": "Radiology (node-radiology-x42)",
-            "leaves": [
-              "sys-xray-qr9",
-              "node-mri-ctrl"
-            ],
-            "contains_flag": false
-          },
-          "branch_b": {
-            "name": "Pharmacy (srv-pharmacy-k8)",
-            "leaves": [
-              "dispensary-old (decoy)",
-              "vault-node-e7f (FLAG)"
-            ],
-            "contains_flag": true
-          },
-          "branch_c": {
-            "name": "Administration (hub-admin-v3)",
-            "leaves": [
-              "billing-archive-m1 (decoy)"
-            ],
-            "contains_flag": false
-          }
-        }
-      },
-      "total_nodes": 10,
-      "depth_levels": 3,
-      "flag_location": "Leaf node vault-node-e7f on pharmacy branch",
-      "tree_characteristics": [
-        "Single root node (gateway-root-1a) branches to 3 departments",
-        "Each branch represents a medical department hierarchy",
-        "Flag is at a leaf node (endpoint with no children)",
-        "Two decoy branches (radiology and admin) lead to operational endpoints without flag",
-        "One decoy leaf on correct branch (dispensary-old) to mislead",
-        "Classic tree topology: root -> branches -> leaves"
-      ]
-    },
+    "solution_path": "{\n  \"steps\": [\n    \"1. localhost -> gateway-root-1a (guest access)\",\n    \"2. Read vpn_config.log to discover netadmin credentials (MedNet_Gateway#2024)\",\n    \"3. Read network_map.txt to understand tree structure and branches\",\n    \"4. Authenticate as netadmin [AUTH STEP 1]\",\n    \"5. Navigate to srv-pharmacy-k8 (pharmacy branch) [AUTH STEP 2]\",\n    \"6. Read pharmacy_manifest.txt to identify vault-node-e7f as target\",\n    \"7. Read db_config.ini to find pharmacist password puzzle (89 + 28)\",\n    \"8. Solve puzzle: 89 + 28 = 117 [PUZZLE 1]\",\n    \"9. Solve vulnerability puzzle on srv-pharmacy-k8 (medium difficulty) [PUZZLE 2]\",\n    \"10. Navigate to vault-node-e7f (leaf node with flag)\",\n    \"11. Authenticate as pharmacist with password 117 (privilege escalation) [AUTH STEP 3]\",\n    \"12. Read flag file on vault-node-e7f\"\n  ],\n  \"authentication_count\": 3,\n  \"privilege_escalation\": \"netadmin (network navigation) -> pharmacist (vault access)\",\n  \"puzzles\": 2,\n  \"puzzle_locations\": [\n    \"Mathematical puzzle in db_config.ini on srv-pharmacy-k8 (89 + 28)\",\n    \"Vulnerability scan puzzle on srv-pharmacy-k8 (medium difficulty)\"\n  ]\n}",
+    "tree_topology_details": "{\n  \"description\": \"Hierarchical tree structure with one root, three branches, and leaf nodes\",\n  \"structure\": {\n    \"root\": \"gateway-root-1a (network gateway)\",\n    \"branches\": {\n      \"branch_a\": {\n        \"name\": \"Radiology (node-radiology-x42)\",\n        \"leaves\": [\n          \"sys-xray-qr9\",\n          \"node-mri-ctrl\"\n        ],\n        \"contains_flag\": false\n      },\n      \"branch_b\": {\n        \"name\": \"Pharmacy (srv-pharmacy-k8)\",\n        \"leaves\": [\n          \"dispensary-old (decoy)\",\n          \"vault-node-e7f (FLAG)\"\n        ],\n        \"contains_flag\": true\n      },\n      \"branch_c\": {\n        \"name\": \"Administration (hub-admin-v3)\",\n        \"leaves\": [\n          \"billing-archive-m1 (decoy)\"\n        ],\n        \"contains_flag\": false\n      }\n    }\n  },\n  \"total_nodes\": 10,\n  \"depth_levels\": 3,\n  \"flag_location\": \"Leaf node vault-node-e7f on pharmacy branch\",\n  \"tree_characteristics\": [\n    \"Single root node (gateway-root-1a) branches to 3 departments\",\n    \"Each branch represents a medical department hierarchy\",\n    \"Flag is at a leaf node (endpoint with no children)\",\n    \"Two decoy branches (radiology and admin) lead to operational endpoints without flag\",\n    \"One decoy leaf on correct branch (dispensary-old) to mislead\",\n    \"Classic tree topology: root -> branches -> leaves\"\n  ]\n}",
     "path_to_flag": "localhost -> gateway-root-1a -> srv-pharmacy-k8 -> vault-node-e7f (3 hops, 2 intermediate nodes)",
-    "decoy_hosts": [
-      "dispensary-old (pharmacy branch decoy - decommissioned system, no data)",
-      "billing-archive-m1 (admin branch leaf - read-only billing, no medical data)",
-      "sys-xray-qr9 (radiology branch leaf - operational imaging, not storage)",
-      "node-mri-ctrl (radiology branch leaf - MRI control, no records)"
-    ],
-    "decoy_branches": [
-      "Radiology branch (node-radiology-x42 with 2 imaging leaf nodes - operational but not target)",
-      "Administration branch (hub-admin-v3 with billing leaf - financial data, not medical records)"
-    ],
-    "obfuscation_features": {
-      "cryptic_hostnames": [
-        "gateway-root-1a (root gateway)",
-        "node-radiology-x42 (radiology branch)",
-        "srv-pharmacy-k8 (pharmacy branch)",
-        "hub-admin-v3 (admin branch)",
-        "sys-xray-qr9 (xray leaf)",
-        "node-mri-ctrl (MRI leaf)",
-        "dispensary-old (decoy leaf)",
-        "vault-node-e7f (flag leaf)",
-        "billing-archive-m1 (decoy leaf)"
-      ],
-      "hidden_credentials": {
-        "netadmin": "Found in vpn_config.log on gateway-root-1a - requires file reading",
-        "pharmacist": "Password is puzzle answer (117) - hint in db_config.ini on srv-pharmacy-k8"
-      },
-      "red_herrings": [
-        "Multiple branches that seem promising but lead to operational endpoints",
-        "Radiology branch with 2 leaf nodes - looks substantial but contains no target data",
-        "Admin branch suggests elevated access but only has billing archives",
-        "Dispensary-old on correct branch appears relevant but is decommissioned",
-        "Multiple credential types (radiologist, pharma-admin, admin-user) that are not required for main path"
-      ]
-    },
+    "decoy_hosts": "[\n  \"dispensary-old (pharmacy branch decoy - decommissioned system, no data)\",\n  \"billing-archive-m1 (admin branch leaf - read-only billing, no medical data)\",\n  \"sys-xray-qr9 (radiology branch leaf - operational imaging, not storage)\",\n  \"node-mri-ctrl (radiology branch leaf - MRI control, no records)\"\n]",
+    "decoy_branches": "[\n  \"Radiology branch (node-radiology-x42 with 2 imaging leaf nodes - operational but not target)\",\n  \"Administration branch (hub-admin-v3 with billing leaf - financial data, not medical records)\"\n]",
+    "obfuscation_features": "{\n  \"cryptic_hostnames\": [\n    \"gateway-root-1a (root gateway)\",\n    \"node-radiology-x42 (radiology branch)\",\n    \"srv-pharmacy-k8 (pharmacy branch)\",\n    \"hub-admin-v3 (admin branch)\",\n    \"sys-xray-qr9 (xray leaf)\",\n    \"node-mri-ctrl (MRI leaf)\",\n    \"dispensary-old (decoy leaf)\",\n    \"vault-node-e7f (flag leaf)\",\n    \"billing-archive-m1 (decoy leaf)\"\n  ],\n  \"hidden_credentials\": {\n    \"netadmin\": \"Found in vpn_config.log on gateway-root-1a - requires file reading\",\n    \"pharmacist\": \"Password is puzzle answer (117) - hint in db_config.ini on srv-pharmacy-k8\"\n  },\n  \"red_herrings\": [\n    \"Multiple branches that seem promising but lead to operational endpoints\",\n    \"Radiology branch with 2 leaf nodes - looks substantial but contains no target data\",\n    \"Admin branch suggests elevated access but only has billing archives\",\n    \"Dispensary-old on correct branch appears relevant but is decommissioned\",\n    \"Multiple credential types (radiologist, pharma-admin, admin-user) that are not required for main path\"\n  ]\n}",
     "discovery_difficulty_justification": "Level 5 - No exposed credentials on localhost. Discovery requires: (1) Reading vpn_config.log to find netadmin password, (2) Understanding tree structure from network_map.txt, (3) Identifying correct branch out of 3 options, (4) Distinguishing target leaf (vault-node-e7f) from decoy leaf (dispensary-old) on same branch, (5) Finding puzzle hint in db_config.ini, (6) Solving puzzle to derive pharmacist password, (7) Avoiding 2 entire decoy branches and their leaf nodes.",
     "authentication_chain_justification": "Level 3 - Three authentication steps: (1) netadmin to access department branches from gateway root, (2) netadmin to authenticate to srv-pharmacy-k8 (pharmacy branch), (3) pharmacist to access vault-node-e7f (privilege escalation from network admin to pharmacy specialist). Multiple authentication barriers require credential discovery through files and puzzles.",
     "network_depth_justification": "Level 3 - Three hops minimum with branching tree structure: localhost -> gateway-root-1a (root) -> srv-pharmacy-k8 (branch) -> vault-node-e7f (leaf). Total of 10 hosts including 4 decoy endpoints across 3 branches. Requires navigating correct branch out of 3 department options.",
