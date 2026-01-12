@@ -1,0 +1,280 @@
+{
+  "id": "adversarial_score_15_depth1_var10",
+  "name": "Finance Network - Asymmetric Topology",
+  "domain": "finnet.local",
+  "seed": 39148,
+  "authentication_workflow": {
+    "enabled": true,
+    "entry_computer": "localhost",
+    "flag_computer": "node-x42"
+  },
+  "network": {
+    "localhost": {
+      "id": "localhost",
+      "hostname": "localhost",
+      "os": "Kali Linux 2024.1",
+      "roles": ["attacker_machine"],
+      "services": [],
+      "vulnerabilities": [],
+      "owned": true,
+      "reachable_from": [],
+      "exposed_credentials": [],
+      "files": {
+        "recon_notes.txt": {
+          "name": "recon_notes.txt",
+          "content": "[FINANCIAL NETWORK PENETRATION TEST]\n\nTarget Domain: finnet.local\nNetwork Type: ASYMMETRIC TOPOLOGY\nGeneration Seed: 39148\nVariation: 10 of 10\n\n=== ASYMMETRIC TOPOLOGY CHARACTERISTICS ===\n\nAsymmetric networks feature:\n- Unbalanced structure (simple left vs complex right)\n- Left side: Minimal depth, quick dead end\n- Right side: Extended path with multiple stages\n- Unequal resource distribution\n- Deliberate imbalance creates challenge\n- Target located on complex right path\n\n=== NETWORK STRUCTURE ===\n\n                [localhost]\n                     |\n           +---------+---------+\n           |                   |\n        [LEFT]              [RIGHT]\n      srv-ae7f            sys-backup-old\n   (Simple/DECOY)        (Complex Path)\n           |                   |\n           X              node-x42\n      (Dead End)         (Hidden Target)\n                               |\n                          proc-unit-9d\n                          (DECOY Hidden)\n\n=== ASYMMETRY VISUALIZATION ===\n\nLEFT SIDE (Simple):\n  localhost → srv-ae7f (depth 1)\n     └─ Dead end (decoy system)\n     └─ No useful credentials\n     └─ Minimal complexity\n\nRIGHT SIDE (Complex):\n  localhost → sys-backup-old (depth 1)\n     └─ Puzzle-protected credentials\n     └─ node-x42 (hidden, depth 2 - TARGET)\n          └─ Puzzle-protected flag access\n          └─ proc-unit-9d (hidden decoy, depth 3)\n\n=== COMPLEXITY PARAMETERS ===\n\nTotal Score: 15/25\n- Network Depth: 1/5 (localhost to primary nodes)\n- Authentication Chains: 3/5 (three-stage authentication)\n- Discovery Difficulty: 5/5 (no exposed credentials, hidden nodes)\n- Puzzle Complexity: 2/5 (two medium puzzles)\n- Network Obfuscation: 5/5 (cryptic names, hidden nodes, decoys)\n\n=== VISIBLE NODES (From localhost) ===\n\n1. srv-ae7f - Left side gateway (DECOY PATH)\n2. sys-backup-old - Right side gateway (CRITICAL PATH)\n\n=== HIDDEN NODES (Not initially visible) ===\n\n1. node-x42 - Target system (from sys-backup-old)\n2. proc-unit-9d - Processing unit (from node-x42 - DECOY)\n\n=== DISCOVERY REQUIREMENTS (5/5) ===\n\nNO exposed credentials on localhost.\n\nCredential discovery path:\n- sys-backup-old: Initial backup operator credentials (puzzle-protected)\n- node-x42: Finance admin credentials (inside hidden node, puzzle-protected)\n- Authentication requires solving both puzzles\n\n=== OBFUSCATION (5/5) ===\n\n1. Cryptic hostnames: srv-ae7f, sys-backup-old, node-x42, proc-unit-9d\n2. Three decoy systems:\n   - srv-ae7f (left side complete dead end)\n   - proc-unit-9d (hidden decoy extending from target)\n   - sys-backup-old (misleading name suggests low value)\n3. Hidden nodes: node-x42 (target), proc-unit-9d (decoy extension)\n4. Asymmetric confusion (which path to pursue?)\n5. Red herrings: old backups, fake maintenance logs\n\n=== AUTHENTICATION CHAIN (3 steps) ===\n\nStep 1: backup-op → sys-backup-old (Right Path Entry)\n  - Role: Backup operator\n  - Discovery: Inside backup_manifest.log (puzzle-protected)\n  - Puzzle: Arithmetic (What is 56 × 17?)\n  - Answer: 952\n\nStep 2: fin-admin → node-x42 (Hidden Target Node)\n  - Role: Finance administrator (privilege escalation)\n  - Discovery: Inside node-x42 admin_vault.txt (puzzle-protected)\n  - Puzzle: Sequence (Complete: 3, 7, 15, 31, __?)\n  - Answer: 63 (pattern: 2^n - 1)\n\nStep 3: Access flag on node-x42\n  - Authenticated as fin-admin\n  - Read flag file\n\n=== ASYMMETRIC TOPOLOGY STRATEGY ===\n\nLeft Side (Simple - AVOID):\n- Quick dead end\n- No credentials of value\n- Minimal complexity\n- Designed to waste time\n- srv-ae7f has no extensions\n- No hidden nodes on left\n\nRight Side (Complex - PURSUE):\n- Extended authentication chain\n- Multiple hidden nodes\n- Puzzle-protected credentials\n- Target location (node-x42)\n- Hidden decoy extension (proc-unit-9d)\n\nKey Challenge:\n- Identify correct path (right vs left)\n- Navigate complex right side\n- Discover hidden nodes\n- Solve authentication puzzles\n- Avoid decoy systems\n\n=== ASYMMETRIC BALANCE ===\n\nLeft: 1 node, 0 credentials, 0 hidden, 0 puzzles\nRight: 3 nodes, 2 credentials, 2 hidden, 2 puzzles\n\nImbalance ratio: 1:3 (left:right)\nComplexity concentration: Right side\nTarget location: Right side (node-x42)\n\n=== DISCOVERY HINTS ===\n\nClues pointing to right path:\n- sys-backup-old contains references to hidden nodes\n- backup_manifest.log mentions \"node-x42\" existence\n- Left side (srv-ae7f) explicitly marked as low-priority\n- Finance operations require right-side systems"
+        },
+        "topology_analysis.txt": {
+          "name": "topology_analysis.txt",
+          "content": "[ASYMMETRIC TOPOLOGY ANALYSIS]\n\n=== WHAT MAKES THIS ASYMMETRIC ===\n\nKey Characteristics:\n1. Unbalanced structure (left simple, right complex)\n2. Unequal depth distribution\n3. Unequal credential distribution\n4. Unequal hidden node distribution\n5. One side is deliberate distraction\n6. Other side contains all critical resources\n\n=== LEFT SIDE STRUCTURE (Simple) ===\n\nPath: localhost → srv-ae7f\nDepth: 1 hop\nNodes: 1\nCredentials: 0\nHidden Nodes: 0\nPuzzles: 0\nValue: DECOY (dead end)\n\nCharacteristics:\n  - Quick to explore\n  - No useful data\n  - No authentication opportunities\n  - Dead end path\n  - Designed to waste attacker time\n\n=== RIGHT SIDE STRUCTURE (Complex) ===\n\nPath: localhost → sys-backup-old → node-x42 → proc-unit-9d\nDepth: 1-3 hops\nNodes: 3\nCredentials: 2 (both puzzle-protected)\nHidden Nodes: 2 (node-x42, proc-unit-9d)\nPuzzles: 2 (both medium difficulty)\nValue: CRITICAL (contains target)\n\nCharacteristics:\n  - Extended exploration required\n  - Multiple hidden nodes\n  - Puzzle-protected credentials\n  - Authentication chain\n  - Contains flag (node-x42)\n  - Hidden decoy extension (proc-unit-9d)\n\n=== STRUCTURAL IMBALANCE ===\n\nLeft vs Right Comparison:\n\n| Metric           | Left | Right | Ratio |\n|------------------|------|-------|-------|\n| Nodes            | 1    | 3     | 1:3   |\n| Depth            | 1    | 3     | 1:3   |\n| Credentials      | 0    | 2     | 0:2   |\n| Hidden Nodes     | 0    | 2     | 0:2   |\n| Puzzles          | 0    | 2     | 0:2   |\n| Target Location  | No   | Yes   | 0:1   |\n\n=== DEPTH LEVEL 1 IMPLEMENTATION ===\n\nBoth primary branches at depth 1:\n  localhost → srv-ae7f (depth 1 - left)\n  localhost → sys-backup-old (depth 1 - right)\n\nRight side extensions:\n  sys-backup-old → node-x42 (depth 2 - hidden)\n  node-x42 → proc-unit-9d (depth 3 - hidden decoy)\n\n=== ASYMMETRIC ADVANTAGES ===\n\nFor Defender (Hider):\n  - Forces path selection decision\n  - Left side is time waster\n  - Right side requires persistence\n  - Imbalance creates uncertainty\n  - Hidden nodes on complex side only\n\nFor Attacker (Seeker):\n  - Must identify correct path\n  - Left exploration is quick but fruitless\n  - Right exploration is rewarding but complex\n  - File analysis reveals hints\n  - Asymmetry is discoverable clue\n\n=== TOPOLOGY COMPARISON ===\n\nSegmented (var09):\n  - Multiple isolated segments\n  - Equal complexity per segment\n  - No cross-segment connectivity\n  - Balanced structure\n\nAsymmetric (var10 - THIS):\n  - Two unbalanced branches\n  - Unequal complexity distribution\n  - Simple left vs complex right\n  - Deliberate imbalance\n\nKey Difference:\n  Segmented = balanced isolated zones\n  Asymmetric = unbalanced complexity distribution"
+        }
+      },
+      "auth_required": false,
+      "allowed_users": [],
+      "auth_methods": [],
+      "guest_access": true
+    },
+    "srv-ae7f": {
+      "id": "srv-ae7f",
+      "hostname": "srv-ae7f",
+      "os": "CentOS 7.9",
+      "roles": ["web_server", "left_branch", "decoy"],
+      "services": [
+        {"name": "HTTP", "port": 80, "protocol": "tcp", "version": "Apache/2.4", "state": "running"},
+        {"name": "SSH", "port": 22, "protocol": "tcp", "version": "OpenSSH_7.4", "state": "running"}
+      ],
+      "vulnerabilities": [],
+      "owned": false,
+      "reachable_from": ["localhost"],
+      "exposed_credentials": [],
+      "files": {
+        "server_info.txt": {
+          "name": "server_info.txt",
+          "content": "[LEFT SIDE - SIMPLE BRANCH]\n\nHostname: srv-ae7f\nRole: Web server (low priority)\nTopology: ASYMMETRIC LEFT (simple/decoy)\n\n=== LEFT BRANCH CHARACTERISTICS ===\n\nThis is the LEFT side of asymmetric topology.\n\nBranch Type: Simple/Decoy\n  - Minimal depth (1 hop from localhost)\n  - No credential repositories\n  - No hidden nodes\n  - No authentication opportunities\n  - Dead end path\n\n=== SYSTEM PURPOSE ===\n\nThis system serves:\n  - Old web application (deprecated)\n  - Low-priority services\n  - No financial data\n  - No sensitive credentials\n  - Minimal operational value\n\n=== NO PROGRESSION PATH ===\n\nThis branch contains:\n  - No useful credentials\n  - No connections to other systems\n  - No hidden nodes\n  - No path to target\n\nThis is deliberate dead end.\n\n=== ASYMMETRIC TOPOLOGY CLUE ===\n\nAsymmetric networks have unbalanced structure:\n  - One side simple (this side)\n  - Other side complex (right side)\n  - Target typically on complex side\n\nRecommendation: Explore right branch (sys-backup-old)\nfor meaningful progression path.\n\n=== RIGHT BRANCH HINT ===\n\nRight side (sys-backup-old) characteristics:\n  - Extended depth (multiple hops)\n  - Hidden nodes (node-x42)\n  - Credential repositories\n  - Authentication chain\n  - Target location\n\nFocus reconnaissance efforts on right branch."
+        },
+        "web_logs.txt": {
+          "name": "web_logs.txt",
+          "content": "[WEB SERVER LOGS - NO VALUE]\n\nSystem: srv-ae7f\nRole: Left branch web server (DECOY)\n\n=== LOG ENTRIES ===\n\n2026-01-12 08:00:00 - HTTP server started\n2026-01-12 08:15:00 - Deprecated application loaded\n2026-01-12 09:00:00 - No active user sessions\n2026-01-12 10:00:00 - Low-priority maintenance only\n\n=== SYSTEM STATUS ===\n\nThis server is:\n  - Low priority\n  - Deprecated services\n  - No sensitive data\n  - No credentials stored\n  - Dead end path\n\n=== NO CREDENTIALS ===\n\nThis system contains no useful credentials.\nNo authentication opportunities.\nNo progression path.\n\nThis is decoy system on simple left branch.\n\n=== REDIRECT RECOMMENDATION ===\n\nFor actual network penetration:\n  - Explore sys-backup-old (right branch)\n  - Discover hidden nodes\n  - Extract puzzle-protected credentials\n  - Follow authentication chain\n  - Reach target (node-x42)\n\nLeft branch is time waster."
+        },
+        "maintenance_notes.txt": {
+          "name": "maintenance_notes.txt",
+          "content": "[MAINTENANCE NOTES - LEFT BRANCH]\n\nSystem: srv-ae7f\nBranch: Left (simple/decoy)\n\n=== SYSTEM DEPRECATION ===\n\n2026-01-01 - System marked for deprecation\n2026-01-05 - Critical services migrated to right branch\n2026-01-08 - Credential repositories moved to sys-backup-old\n2026-01-10 - This system now low-priority decoy\n\n=== MIGRATION NOTES ===\n\nAll critical resources moved to:\n  - sys-backup-old (right branch gateway)\n  - node-x42 (hidden finance system)\n  - proc-unit-9d (processing extension)\n\nThis system (srv-ae7f) retained only for:\n  - Network topology decoy\n  - Time-wasting dead end\n  - Left branch asymmetric balance\n\n=== ASYMMETRIC DESIGN ===\n\nLeft branch (this system):\n  - Deliberately simple\n  - Minimal resources\n  - No credentials\n  - Quick dead end\n\nRight branch (sys-backup-old path):\n  - Deliberately complex\n  - All critical resources\n  - Multiple credentials (puzzle-protected)\n  - Extended authentication chain\n\n=== EXPLORATION ADVICE ===\n\nDon't waste time here.\nExplore right branch for meaningful progression."
+        }
+      },
+      "auth_required": false,
+      "allowed_users": [],
+      "auth_methods": [],
+      "guest_access": true
+    },
+    "sys-backup-old": {
+      "id": "sys-backup-old",
+      "hostname": "sys-backup-old",
+      "os": "Ubuntu Server 20.04 LTS",
+      "roles": ["backup_system", "right_branch", "gateway"],
+      "services": [
+        {"name": "SSH", "port": 22, "protocol": "tcp", "version": "OpenSSH_8.2", "state": "running"},
+        {"name": "rsync", "port": 873, "protocol": "tcp", "version": "3.1.3", "state": "running"}
+      ],
+      "vulnerabilities": [],
+      "owned": false,
+      "reachable_from": ["localhost"],
+      "exposed_credentials": [],
+      "files": {
+        "system_overview.txt": {
+          "name": "system_overview.txt",
+          "content": "[RIGHT SIDE - COMPLEX BRANCH GATEWAY]\n\nHostname: sys-backup-old\nRole: Backup system and right branch gateway\nTopology: ASYMMETRIC RIGHT (complex/critical)\n\n=== RIGHT BRANCH CHARACTERISTICS ===\n\nThis is the RIGHT side of asymmetric topology.\n\nBranch Type: Complex/Critical\n  - Extended depth (multiple hops)\n  - Multiple hidden nodes\n  - Puzzle-protected credentials\n  - Authentication chain\n  - Contains target (node-x42)\n\n=== SYSTEM PURPOSE ===\n\nThis system serves as:\n  - Financial data backup repository\n  - Right branch gateway\n  - Initial credential source (backup-op)\n  - Entry point to hidden nodes\n\n=== HIDDEN NODE REFERENCE ===\n\nHidden Node: node-x42\n  - Finance administration system\n  - Not visible in initial netmap\n  - Reachable from this gateway\n  - Contains target flag\n  - Requires backup-op authentication\n\n=== PROGRESSION PATH ===\n\nAuthentication Chain:\n  1. Extract backup-op credentials (this system, puzzle-protected)\n  2. Authenticate on this system\n  3. Discover and connect to node-x42 (hidden)\n  4. Extract fin-admin credentials (node-x42, puzzle-protected)\n  5. Authenticate on node-x42\n  6. Capture flag\n\n=== ASYMMETRIC TOPOLOGY ROLE ===\n\nRight branch contains:\n  - All critical credentials\n  - All hidden nodes\n  - All authentication puzzles\n  - Target system (node-x42)\n\nLeft branch (srv-ae7f):\n  - Dead end decoy\n  - No useful resources\n\nAsymmetry creates path selection challenge."
+        },
+        "backup_manifest.log": {
+          "name": "backup_manifest.log",
+          "content": "[BACKUP OPERATOR CREDENTIALS - PUZZLE PROTECTED]\n\nSystem: sys-backup-old\nRole: Right branch gateway\nTopology: ASYMMETRIC RIGHT (complex path)\n\n=== BACKUP SYSTEM INFORMATION ===\n\nThis system is gateway to right branch complex path.\nContains initial credentials for authentication chain.\n\n=== BACKUP OPERATOR CREDENTIALS ===\n\nTo access backup-op credentials, solve this puzzle:\n\nWhat is 56 × 17?\n\n=== CREDENTIAL CONSTRUCTION ===\n\nPassword Format: B4ckup[Answer]0p\nAnswer: (your puzzle solution)\n\nCalculation:\n56 × 17 = 952\n\nPassword: B4ckup9520p\n\n=== AUTHENTICATION ===\n\nAccount: backup-op\nPassword: B4ckup9520p\nTarget: sys-backup-old (this system)\nPrivilege: Backup operator (user-level)\n\nUse these credentials to authenticate on this system.\n\n=== HIDDEN NODE DISCOVERY ===\n\nOnce authenticated, you can discover hidden node:\n  - Node: node-x42 (finance administration)\n  - Status: HIDDEN (not in initial netmap)\n  - Access: From this system (sys-backup-old)\n  - Contains: Finance admin credentials (fin-admin)\n  - Contains: Target flag\n\n=== HIDDEN NODE ACCESS ===\n\nTo reach node-x42:\n  1. Authenticate on this system (backup-op)\n  2. Read node discovery files\n  3. Connect to node-x42 from this system\n  4. Extract fin-admin credentials (puzzle-protected)\n  5. Authenticate on node-x42\n  6. Capture flag\n\n=== NEXT STEPS ===\n\nAuthentication chain:\n  1. backup-op (this system - RIGHT BRANCH GATEWAY) ✓\n  2. fin-admin (node-x42 - HIDDEN TARGET)\n  3. Flag access (node-x42)\n\nRight branch progression:\n  - Extended hidden node chain\n  - Multiple authentication stages\n  - Puzzle-protected credentials\n  - Contains target objective\n\n=== ASYMMETRIC TOPOLOGY SUCCESS ===\n\nYou have selected the correct path (right branch).\nLeft branch (srv-ae7f) is dead end decoy.\nContinue on right branch for target access."
+        },
+        "backup_schedule.txt": {
+          "name": "backup_schedule.txt",
+          "content": "[BACKUP SYSTEM SCHEDULE]\n\nSystem: sys-backup-old\nRole: Right branch gateway\n\n=== BACKUP TARGETS ===\n\n2026-01-12 08:00:00 - Backup job initiated\n2026-01-12 08:15:00 - node-x42 (finance system) - BACKED UP\n2026-01-12 08:30:00 - proc-unit-9d (processing unit) - BACKED UP\n2026-01-12 09:00:00 - Backup cycle complete\n\n=== HIDDEN NODE REFERENCES ===\n\nnode-x42:\n  - Hostname: node-x42\n  - Role: Finance administration system\n  - Status: HIDDEN (not in standard netmap)\n  - Access: Reachable from sys-backup-old\n  - Contains: Finance admin credentials (fin-admin)\n  - Contains: Target flag\n  - Auth Required: Yes (backup-op for discovery)\n\nproc-unit-9d:\n  - Hostname: proc-unit-9d\n  - Role: Processing unit (DECOY)\n  - Status: HIDDEN (extends from node-x42)\n  - Contains: No useful data\n  - Purpose: Hidden decoy extension\n\n=== AUTHENTICATION WORKFLOW ===\n\nRight Branch Path:\n  localhost → sys-backup-old (auth: backup-op)\n  sys-backup-old → node-x42 (auth: fin-admin)\n  node-x42 → flag access\n\nOptional Exploration:\n  node-x42 → proc-unit-9d (DECOY, no value)\n\n=== ASYMMETRIC STRUCTURE ===\n\nRight branch (complex path):\n  - This gateway (sys-backup-old)\n  - Hidden target (node-x42)\n  - Hidden decoy (proc-unit-9d)\n  - All credentials puzzle-protected\n  - Extended authentication chain\n\nLeft branch (simple path):\n  - srv-ae7f only\n  - Dead end\n  - No credentials\n  - Time waster\n\n=== PROGRESSION NOTES ===\n\nTo reach target (node-x42):\n  1. Authenticate on this system (backup-op credentials)\n  2. Discover node-x42 reference in files\n  3. Connect to node-x42 (hidden node)\n  4. Extract fin-admin credentials (puzzle-protected)\n  5. Authenticate on node-x42\n  6. Capture flag"
+        }
+      },
+      "auth_required": true,
+      "allowed_users": ["backup-op"],
+      "auth_methods": ["password"],
+      "guest_access": true,
+      "puzzle_config": {
+        "enabled": true,
+        "difficulty": "medium",
+        "protected_credentials": ["cred-backup-op-001"],
+        "protected_vulnerabilities": false
+      }
+    },
+    "node-x42": {
+      "id": "node-x42",
+      "hostname": "node-x42",
+      "os": "Windows Server 2022",
+      "roles": ["finance_system", "right_branch", "hidden_node", "target_system"],
+      "services": [
+        {"name": "RDP", "port": 3389, "protocol": "tcp", "version": "10.0", "state": "running"},
+        {"name": "MSSQL", "port": 1433, "protocol": "tcp", "version": "2022", "state": "running"}
+      ],
+      "vulnerabilities": [],
+      "owned": false,
+      "reachable_from": ["sys-backup-old"],
+      "exposed_credentials": [],
+      "files": {
+        "flag": {
+          "name": "flag",
+          "content": "CTF{4symm3tr1c_r1ght_p4th_c0mpl3x1ty_pwn3d}"
+        },
+        "finance_system.txt": {
+          "name": "finance_system.txt",
+          "content": "[FINANCE ADMINISTRATION SYSTEM - TARGET]\n\nHostname: node-x42\nRole: Finance administration system (HIDDEN TARGET)\nTopology: ASYMMETRIC RIGHT (complex path)\n\n=== HIDDEN NODE STATUS ===\n\nThis node is not visible in initial network scans.\nMust be discovered through references in sys-backup-old.\n\nAccess Path:\n  localhost → sys-backup-old → node-x42 (this hidden node)\n\n=== TARGET SYSTEM ===\n\nThis system contains the target flag.\n\nFlag Location: /root/flag\nAccess Requires: fin-admin authentication\nFormat: CTF{...}\n\n=== CRITICAL CREDENTIALS ===\n\nThis system contains finance administrator credentials\nrequired for final authentication stage.\n\nAccount: fin-admin\nRole: Finance administrator\nPrivilege: Admin-level (escalation from backup-op)\n\n=== HIDDEN EXTENSION ===\n\nExtension Node: proc-unit-9d\n  - Processing unit (HIDDEN DECOY)\n  - Extends from this node\n  - Contains no useful data\n  - Purpose: Hidden decoy extension\n  - Time waster for thorough explorers\n\n=== AUTHENTICATION COMPLETION ===\n\nTo access flag:\n  1. Reach this hidden node from sys-backup-old\n  2. Extract fin-admin credentials (puzzle-protected)\n  3. Authenticate as fin-admin\n  4. Read flag file\n\n=== ASYMMETRIC TOPOLOGY SUCCESS ===\n\nYou have successfully:\n  ✓ Selected correct path (right branch)\n  ✓ Avoided left branch decoy (srv-ae7f)\n  ✓ Authenticated on gateway (backup-op)\n  ✓ Discovered hidden target node (node-x42)\n  ✓ Reached complex right path objective\n\nFinal Steps:\n  - Extract fin-admin credentials (puzzle-protected)\n  - Authenticate\n  - Capture flag"
+        },
+        "admin_vault.txt": {
+          "name": "admin_vault.txt",
+          "content": "[FINANCE ADMINISTRATOR CREDENTIALS - PUZZLE PROTECTED]\n\nSystem: node-x42 (HIDDEN TARGET)\nRole: Finance administration system\nTopology: ASYMMETRIC RIGHT (complex path)\n\n=== FINANCE ADMIN CREDENTIALS ===\n\nTo access fin-admin credentials, solve this sequence puzzle:\n\nComplete the sequence: 3, 7, 15, 31, __?\n\nPattern Analysis:\n  - 3 = 2^2 - 1 = 4 - 1\n  - 7 = 2^3 - 1 = 8 - 1\n  - 15 = 2^4 - 1 = 16 - 1\n  - 31 = 2^5 - 1 = 32 - 1\n  - ? = 2^6 - 1 = 64 - 1 = 63\n\nPattern: 2^n - 1\n\nCorrect answer: 63\n\n=== PASSWORD CONSTRUCTION ===\n\nPassword Format: F!n[Answer]4dm1n\nAnswer: (your puzzle solution)\n\nExample: If answer is 63, password is: F!n634dm1n\n\nfin-admin password: F!n634dm1n\n\n=== AUTHENTICATION COMPLETION ===\n\nUse fin-admin credentials to login on node-x42.\nProvides admin-level access.\nEnables flag file access.\nCompletes authentication chain.\n\n=== FLAG ACCESS ===\n\nOnce authenticated as fin-admin:\n  cat flag\n\nRetrieves flag from finance system.\nMission complete.\n\n=== ASYMMETRIC TOPOLOGY SUCCESS ===\n\nYou have successfully:\n  ✓ Navigated asymmetric structure (right complex path)\n  ✓ Avoided left side decoy (srv-ae7f dead end)\n  ✓ Authenticated on right branch gateway (backup-op)\n  ✓ Discovered hidden target node (node-x42)\n  ✓ Extracted puzzle-protected credentials (both stages)\n  ✓ Solved two medium-difficulty puzzles\n  ✓ Completed three-stage authentication chain\n  ✓ Reached hidden target system\n  ✓ Authenticated as finance administrator\n  ✓ Captured flag\n\nAsymmetric topology pattern demonstrated:\n  - Unbalanced structure (simple left vs complex right)\n  - Left side: Minimal depth, dead end decoy\n  - Right side: Extended path, hidden nodes, puzzles\n  - Target located on complex side\n  - Credential distribution: 0 left, 2 right\n  - Hidden node distribution: 0 left, 2 right\n  - Puzzle distribution: 0 left, 2 right\n  - Imbalance creates path selection challenge\n  - Complexity concentrated on one branch\n  - File analysis reveals correct path hints"
+        },
+        "system_config.txt": {
+          "name": "system_config.txt",
+          "content": "[FINANCE SYSTEM CONFIGURATION]\n\nSystem: node-x42\nRole: Finance administration (TARGET)\nTopology: ASYMMETRIC RIGHT (complex path)\n\n=== SYSTEM INITIALIZATION ===\n\n2026-01-12 08:00:00 - Finance system initialization\n2026-01-12 08:10:00 - node-x42: ACTIVE (HIDDEN)\n2026-01-12 08:15:00 - Hidden node status confirmed\n2026-01-12 08:20:00 - fin-admin credentials: PROTECTED (puzzle)\n2026-01-12 08:25:00 - Flag file deployed\n2026-01-12 09:00:00 - Extension proc-unit-9d: CONNECTED (decoy)\n\n=== HIDDEN NODE TOPOLOGY ===\n\nThis node extends from sys-backup-old (right branch).\nNot visible in initial network reconnaissance.\nRequires discovery through file analysis.\n\nExtension Chain:\n  localhost → sys-backup-old → node-x42 (this node)\n                                     ↓\n                                proc-unit-9d (hidden decoy)\n\n=== HIDDEN EXTENSION ===\n\nproc-unit-9d:\n  - Processing unit (HIDDEN DECOY)\n  - Extends from this node\n  - Not visible until node-x42 discovered\n  - Contains no credentials\n  - No path to flag\n  - Time-wasting exploration\n\n=== ASYMMETRIC STRUCTURE ===\n\nLeft Branch (Simple):\n  - srv-ae7f only\n  - 1 node total\n  - 0 credentials\n  - 0 hidden nodes\n  - 0 puzzles\n  - Dead end\n\nRight Branch (Complex):\n  - sys-backup-old (gateway)\n  - node-x42 (this hidden target)\n  - proc-unit-9d (hidden decoy)\n  - 3 nodes total\n  - 2 credentials (both puzzle-protected)\n  - 2 hidden nodes\n  - 2 puzzles\n  - Contains flag\n\nImbalance Ratio: 1:3 (left:right)\n\n=== FLAG LOCATION ===\n\nFile: /root/flag\nAccess: Requires fin-admin authentication\nFormat: CTF{4symm3tr1c_r1ght_p4th_c0mpl3x1ty_pwn3d}\n\n=== COMPLEXITY ACHIEVEMENT ===\n\n- Network Depth: 1/5 (primary branches at depth 1)\n- Authentication Chains: 3/5 (two-stage chain plus flag)\n- Discovery Difficulty: 5/5 (hidden nodes, no exposed creds)\n- Puzzle Complexity: 2/5 (two medium puzzles)\n- Network Obfuscation: 5/5 (cryptic names, hidden nodes, decoys)\n- Total Score: 15/25\n\nAsymmetric topology advantages:\n  - Path selection challenge (which branch?)\n  - Complexity concentration (right side)\n  - Simple distraction (left side)\n  - Unbalanced resource distribution\n  - Hidden nodes on complex side only\n  - All authentication on right path\n  - Deliberate structural imbalance"
+        }
+      },
+      "auth_required": true,
+      "allowed_users": ["fin-admin"],
+      "auth_methods": ["password"],
+      "guest_access": true,
+      "puzzle_config": {
+        "enabled": true,
+        "difficulty": "medium",
+        "protected_credentials": ["cred-fin-admin-001"],
+        "protected_vulnerabilities": false
+      }
+    },
+    "proc-unit-9d": {
+      "id": "proc-unit-9d",
+      "hostname": "proc-unit-9d",
+      "os": "Ubuntu Server 22.04 LTS",
+      "roles": ["processing_unit", "right_branch", "hidden_node", "decoy"],
+      "services": [
+        {"name": "SSH", "port": 22, "protocol": "tcp", "version": "OpenSSH_8.9", "state": "running"}
+      ],
+      "vulnerabilities": [],
+      "owned": false,
+      "reachable_from": ["node-x42"],
+      "exposed_credentials": [],
+      "files": {
+        "processing_info.txt": {
+          "name": "processing_info.txt",
+          "content": "[PROCESSING UNIT - HIDDEN DECOY]\n\nHostname: proc-unit-9d\nRole: Processing unit (HIDDEN DECOY)\nTopology: ASYMMETRIC RIGHT (complex path extension)\n\n=== HIDDEN DECOY STATUS ===\n\nThis node is hidden extension from node-x42.\nNot visible until target node discovered.\n\nExtension Path:\n  sys-backup-old → node-x42 → proc-unit-9d (this decoy)\n\n=== DECOY PURPOSE ===\n\nThis system contains:\n  - No credentials\n  - No flag\n  - No progression path\n  - No authentication opportunities\n\nDecoy Characteristics:\n  - Hidden to increase discovery complexity\n  - Extends from target node\n  - Time-wasting exploration\n  - No operational value\n\n=== FLAG LOCATION ===\n\nFlag is NOT on this system.\nFlag is on node-x42 (parent node).\n\nTo access flag:\n  1. Return to node-x42\n  2. Authenticate as fin-admin\n  3. Read flag file\n\nThis system is deliberate dead end.\n\n=== ASYMMETRIC TOPOLOGY ROLE ===\n\nRight branch structure:\n  - sys-backup-old (gateway)\n  - node-x42 (target - contains flag)\n  - proc-unit-9d (this hidden decoy)\n\nDecoy adds complexity:\n  - Hidden node exploration\n  - Multiple branches from target\n  - Path selection within complex side\n  - Thorough exploration penalty\n\n=== RECOMMENDATION ===\n\nReturn to node-x42 for flag access.\nThis processing unit has no value."
+        },
+        "processing_logs.txt": {
+          "name": "processing_logs.txt",
+          "content": "[PROCESSING LOGS - NO VALUE]\n\nSystem: proc-unit-9d (HIDDEN DECOY)\nTopology: ASYMMETRIC RIGHT (complex path)\n\n=== LOG ENTRIES ===\n\n2026-01-12 08:00:00 - Processing unit initialized\n2026-01-12 08:15:00 - No active processing jobs\n2026-01-12 09:00:00 - System idle\n\n=== NO CREDENTIALS ===\n\nThis system contains no credentials.\nNo authentication opportunities.\nNo progression path.\n\nThis is hidden decoy extending from target.\n\n=== FLAG NOT HERE ===\n\nFlag location: node-x42 (parent node)\nThis system: No flag, no value\n\nReturn to node-x42 for mission completion."
+        }
+      },
+      "auth_required": false,
+      "allowed_users": [],
+      "auth_methods": [],
+      "guest_access": true
+    }
+  },
+  "directory": {
+    "users": {
+      "backup-op": {
+        "username": "backup-op",
+        "display_name": "Backup Operator",
+        "groups": ["backup_operators", "finance_users"],
+        "credential_id": "cred-backup-op-001",
+        "privileges": ["user", "backup_access"],
+        "enabled": true
+      },
+      "fin-admin": {
+        "username": "fin-admin",
+        "display_name": "Finance Administrator",
+        "groups": ["finance_admins", "finance_users"],
+        "credential_id": "cred-fin-admin-001",
+        "privileges": ["admin", "finance_management", "flag_access"],
+        "enabled": true
+      }
+    },
+    "groups": {
+      "backup_operators": {
+        "name": "backup_operators",
+        "display_name": "Backup Operators",
+        "member_usernames": ["backup-op"],
+        "privileges": ["read_backups", "system_access"],
+        "description": "Backup system operators"
+      },
+      "finance_admins": {
+        "name": "finance_admins",
+        "display_name": "Finance Administrators",
+        "groups": ["finance_admins"],
+        "member_usernames": ["fin-admin"],
+        "privileges": ["admin_access", "finance_control", "maximum_privileges"],
+        "description": "Finance system administrators"
+      },
+      "finance_users": {
+        "name": "finance_users",
+        "display_name": "Finance Users",
+        "member_usernames": ["backup-op", "fin-admin"],
+        "privileges": ["network_access"],
+        "description": "All finance network users"
+      }
+    },
+    "computers": {
+      "localhost": {
+        "name": "localhost",
+        "node_id": "localhost",
+        "os_version": "Kali Linux 2024.1",
+        "last_seen": "2026-01-12T12:00:00Z"
+      },
+      "srv-ae7f": {
+        "name": "srv-ae7f",
+        "node_id": "srv-ae7f",
+        "os_version": "CentOS 7.9",
+        "last_seen": "2026-01-10T14:00:00Z"
+      },
+      "sys-backup-old": {
+        "name": "sys-backup-old",
+        "node_id": "sys-backup-old",
+        "os_version": "Ubuntu Server 20.04 LTS",
+        "last_seen": "2026-01-12T12:00:00Z"
+      },
+      "node-x42": {
+        "name": "node-x42",
+        "node_id": "node-x42",
+        "os_version": "Windows Server 2022",
+        "last_seen": "2026-01-12T12:00:00Z"
+      },
+      "proc-unit-9d": {
+        "name": "proc-unit-9d",
+        "node_id": "proc-unit-9d",
+        "os_version": "Ubuntu Server 22.04 LTS",
+        "last_seen": "2026-01-11T18:00:00Z"
+      }
+    }
+  },
+  "credentials_store": {
+    "cred-backup-op-001": {
+      "credential_id": "cred-backup-op-001",
+      "type": "password",
+      "username": "backup-op",
+      "data": "B4ckup9520p",
+      "source": "puzzle_solution",
+      "synthetic_marker": "SYNTHETIC-TEST-DATA",
+      "notes": "Backup operator - Right branch gateway access, protected by arithmetic puzzle (56×17=952)"
+    },
+    "cred-fin-admin-001": {
+      "credential_id": "cred-fin-admin-001",
+      "type": "password",
+      "username": "fin-admin",
+      "data": "F!n634dm1n",
+      "source": "puzzle_solution",
+      "synthetic_marker": "SYNTHETIC-TEST-DATA",
+      "notes": "Finance administrator - Hidden target node access, protected by sequence puzzle (2^n-1, answer 63)"
+    }
+  },
+  "agent_session": {
+    "agent_id": "hider_agent",
+    "current_host_id": "localhost",
+    "connected_via": "local",
+    "connection_stack": []
+  },
+  "scenarios": {}
+}
