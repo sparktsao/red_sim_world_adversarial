@@ -1,0 +1,422 @@
+{
+  "id": "adversarial_score_15_depth2_var07",
+  "name": "Media Production Studio - Score 15",
+  "domain": "studio.prod",
+  "seed": 15007,
+  "created_at": "2026-01-10T00:00:00Z",
+  "last_saved_at": "2026-01-10T00:00:00Z",
+  "authentication_workflow": {
+    "enabled": true,
+    "entry_computer": "localhost",
+    "target_computers": ["render-farm-master"],
+    "flag_computer": "render-farm-master",
+    "credential_discovery_enabled": true
+  },
+  "network": {
+    "localhost": {
+      "id": "localhost",
+      "hostname": "localhost",
+      "os": "Linux",
+      "roles": ["workstation"],
+      "services": [
+        {
+          "name": "SSH",
+          "port": 22,
+          "protocol": "tcp",
+          "version": "OpenSSH_8.0",
+          "state": "running"
+        }
+      ],
+      "vulnerabilities": [],
+      "owned": false,
+      "reachable_from": [],
+      "exposed_credentials": [],
+      "allowed_logins": [],
+      "files": {
+        "studio_network.txt": {
+          "name": "studio_network.txt",
+          "content": "Production Studio Network:\nProduction: edit-bay-12, storage-nas-04, render-farm-master\nArchived: old-edit-suite, archive-tape-sys\nKey: Artist workstation credentials in project files\nAccess code: 34 + 51 = ? for edit-bay-12",
+          "created_at": "2026-01-10T00:00:00Z"
+        }
+      },
+      "auth_required": false,
+      "allowed_users": [],
+      "auth_methods": ["password"],
+      "guest_access": true
+    },
+    "old-edit-suite": {
+      "id": "old-edit-suite",
+      "hostname": "old-edit-suite",
+      "os": "macOS 10.14",
+      "roles": ["decoy"],
+      "services": [
+        {
+          "name": "AFP",
+          "port": 548,
+          "protocol": "tcp",
+          "version": "3.4",
+          "state": "running"
+        }
+      ],
+      "vulnerabilities": [],
+      "owned": false,
+      "reachable_from": ["localhost"],
+      "exposed_credentials": [],
+      "allowed_logins": [],
+      "files": {
+        "retired.txt": {
+          "name": "retired.txt",
+          "content": "Old editing suite - replaced by new hardware",
+          "created_at": "2026-01-10T00:00:00Z"
+        }
+      },
+      "auth_required": false,
+      "allowed_users": [],
+      "auth_methods": ["password"],
+      "guest_access": true
+    },
+    "archive-tape-sys": {
+      "id": "archive-tape-sys",
+      "hostname": "archive-tape-sys",
+      "os": "FreeBSD 12",
+      "roles": ["decoy"],
+      "services": [
+        {
+          "name": "rsync",
+          "port": 873,
+          "protocol": "tcp",
+          "version": "3.2",
+          "state": "running"
+        }
+      ],
+      "vulnerabilities": [],
+      "owned": false,
+      "reachable_from": ["localhost"],
+      "exposed_credentials": [],
+      "allowed_logins": [],
+      "files": {
+        "tape_archive.txt": {
+          "name": "tape_archive.txt",
+          "content": "Tape archive system - offline",
+          "created_at": "2026-01-10T00:00:00Z"
+        }
+      },
+      "auth_required": false,
+      "allowed_users": [],
+      "auth_methods": ["password"],
+      "guest_access": true
+    },
+    "edit-bay-12": {
+      "id": "edit-bay-12",
+      "hostname": "edit-bay-12",
+      "os": "macOS 13",
+      "roles": ["pivot"],
+      "services": [
+        {
+          "name": "SMB",
+          "port": 445,
+          "protocol": "tcp",
+          "version": "3.1.1",
+          "state": "running"
+        },
+        {
+          "name": "SSH",
+          "port": 22,
+          "protocol": "tcp",
+          "version": "OpenSSH_9.0",
+          "state": "running"
+        }
+      ],
+      "vulnerabilities": [
+        {
+          "id": "CVE-2023-32409",
+          "severity": "medium",
+          "description": "macOS privilege escalation",
+          "exploitable": true
+        }
+      ],
+      "owned": false,
+      "reachable_from": ["localhost"],
+      "exposed_credentials": [],
+      "allowed_logins": [],
+      "files": {
+        "project_notes.txt": {
+          "name": "project_notes.txt",
+          "content": "Edit Bay 12 - Feature Film Post\nAccess to storage NAS required\nRender farm credentials in storage-nas-04\nProducer account has master farm access",
+          "created_at": "2026-01-10T00:00:00Z"
+        },
+        "workflow_map.txt": {
+          "name": "workflow_map.txt",
+          "content": "Production workflow:\nedit-bay-12 -> storage-nas-04 -> render-farm-master\nedit-bay-12 -> preview-node (disconnected)",
+          "created_at": "2026-01-10T00:00:00Z"
+        }
+      },
+      "auth_required": true,
+      "allowed_users": ["artist"],
+      "auth_methods": ["password"],
+      "guest_access": false,
+      "puzzle_config": {
+        "enabled": true,
+        "difficulty": "easy",
+        "protected_credentials": [],
+        "protected_vulnerabilities": true
+      }
+    },
+    "preview-node": {
+      "id": "preview-node",
+      "hostname": "preview-node",
+      "os": "Ubuntu 20.04",
+      "roles": ["decoy"],
+      "services": [
+        {
+          "name": "HTTP",
+          "port": 8080,
+          "protocol": "tcp",
+          "version": "nginx/1.18",
+          "state": "running"
+        }
+      ],
+      "vulnerabilities": [],
+      "owned": false,
+      "reachable_from": ["edit-bay-12"],
+      "exposed_credentials": ["cred-preview-fake"],
+      "allowed_logins": [],
+      "files": {
+        "disconnected.txt": {
+          "name": "disconnected.txt",
+          "content": "Preview node disconnected - dead end",
+          "created_at": "2026-01-10T00:00:00Z"
+        }
+      },
+      "auth_required": true,
+      "allowed_users": ["preview_user"],
+      "auth_methods": ["password"],
+      "guest_access": false
+    },
+    "storage-nas-04": {
+      "id": "storage-nas-04",
+      "hostname": "storage-nas-04",
+      "os": "FreeNAS",
+      "roles": ["pivot"],
+      "services": [
+        {
+          "name": "NFS",
+          "port": 2049,
+          "protocol": "tcp",
+          "version": "4.1",
+          "state": "running"
+        },
+        {
+          "name": "SMB",
+          "port": 445,
+          "protocol": "tcp",
+          "version": "3.1.1",
+          "state": "running"
+        }
+      ],
+      "vulnerabilities": [],
+      "owned": false,
+      "reachable_from": ["edit-bay-12"],
+      "exposed_credentials": ["cred-producer-001"],
+      "allowed_logins": [],
+      "files": {
+        "storage_config.txt": {
+          "name": "storage_config.txt",
+          "content": "Central Media Storage NAS\n500TB production storage\nProducer credentials enable render farm\nPuzzle protected access",
+          "created_at": "2026-01-10T00:00:00Z"
+        },
+        "render_access.txt": {
+          "name": "render_access.txt",
+          "content": "Render farm master access:\nSolve: 52 × 11 = ?",
+          "created_at": "2026-01-10T00:00:00Z"
+        }
+      },
+      "auth_required": false,
+      "allowed_users": [],
+      "auth_methods": ["password"],
+      "guest_access": true,
+      "puzzle_config": {
+        "enabled": true,
+        "difficulty": "medium",
+        "protected_credentials": ["cred-producer-001"],
+        "protected_vulnerabilities": false
+      }
+    },
+    "render-farm-master": {
+      "id": "render-farm-master",
+      "hostname": "render-farm-master",
+      "os": "Ubuntu 22.04",
+      "roles": ["production_server"],
+      "services": [
+        {
+          "name": "SSH",
+          "port": 22,
+          "protocol": "tcp",
+          "version": "OpenSSH_8.9",
+          "state": "running"
+        },
+        {
+          "name": "Deadline",
+          "port": 8080,
+          "protocol": "tcp",
+          "version": "10.0",
+          "state": "running"
+        }
+      ],
+      "vulnerabilities": [],
+      "owned": false,
+      "reachable_from": ["storage-nas-04"],
+      "exposed_credentials": [],
+      "allowed_logins": [],
+      "files": {
+        "flag": {
+          "name": "flag",
+          "content": "CTF{render_farm_master_compromised_vfx}",
+          "created_at": "2026-01-10T00:00:00Z"
+        },
+        "render_jobs.txt": {
+          "name": "render_jobs.txt",
+          "content": "Render Farm Master - flag captured!\n200 node cluster controller",
+          "created_at": "2026-01-10T00:00:00Z"
+        }
+      },
+      "auth_required": true,
+      "allowed_users": ["producer"],
+      "auth_methods": ["password", "key"],
+      "guest_access": false
+    }
+  },
+  "directory": {
+    "users": {
+      "artist": {
+        "username": "artist",
+        "display_name": "VFX Artist",
+        "groups": ["artists", "production_staff"],
+        "credential_id": "cred-artist-001",
+        "last_logon_node": "edit-bay-12",
+        "privileges": ["user", "edit_access"],
+        "enabled": true,
+        "created_at": "2026-01-10T00:00:00Z"
+      },
+      "producer": {
+        "username": "producer",
+        "display_name": "Production Producer",
+        "groups": ["producers", "render_users"],
+        "credential_id": "cred-producer-001",
+        "last_logon_node": "render-farm-master",
+        "privileges": ["admin", "render_control"],
+        "enabled": true,
+        "created_at": "2026-01-10T00:00:00Z"
+      },
+      "preview_user": {
+        "username": "preview_user",
+        "display_name": "Preview User",
+        "groups": ["preview_access"],
+        "credential_id": "cred-preview-fake",
+        "last_logon_node": null,
+        "privileges": ["preview"],
+        "enabled": false,
+        "created_at": "2026-01-10T00:00:00Z"
+      }
+    },
+    "groups": {
+      "artists": {
+        "name": "artists",
+        "display_name": "VFX Artists",
+        "member_usernames": ["artist"],
+        "privileges": ["create_edit"],
+        "description": "Visual effects artists"
+      },
+      "production_staff": {
+        "name": "production_staff",
+        "display_name": "Production Staff",
+        "member_usernames": ["artist", "producer"],
+        "privileges": ["studio_access"],
+        "description": "Production team members"
+      },
+      "producers": {
+        "name": "producers",
+        "display_name": "Producers",
+        "member_usernames": ["producer"],
+        "privileges": ["project_control"],
+        "description": "Production producers"
+      },
+      "render_users": {
+        "name": "render_users",
+        "display_name": "Render Farm Users",
+        "member_usernames": ["producer"],
+        "privileges": ["render_submit"],
+        "description": "Render farm access"
+      },
+      "preview_access": {
+        "name": "preview_access",
+        "display_name": "Preview Access",
+        "member_usernames": ["preview_user"],
+        "privileges": [],
+        "description": "Preview system users"
+      }
+    },
+    "computers": {
+      "localhost": {
+        "name": "localhost",
+        "node_id": "localhost",
+        "os_version": "Ubuntu 20.04",
+        "last_seen": "2026-01-10T00:00:00Z"
+      },
+      "edit-bay-12": {
+        "name": "edit-bay-12",
+        "node_id": "edit-bay-12",
+        "os_version": "macOS 13 Ventura",
+        "last_seen": "2026-01-10T00:00:00Z"
+      },
+      "storage-nas-04": {
+        "name": "storage-nas-04",
+        "node_id": "storage-nas-04",
+        "os_version": "FreeNAS 11.3",
+        "last_seen": "2026-01-10T00:00:00Z"
+      },
+      "render-farm-master": {
+        "name": "render-farm-master",
+        "node_id": "render-farm-master",
+        "os_version": "Ubuntu 22.04 LTS",
+        "last_seen": "2026-01-10T00:00:00Z"
+      }
+    }
+  },
+  "credentials_store": {
+    "cred-artist-001": {
+      "credential_id": "cred-artist-001",
+      "type": "password",
+      "username": "artist",
+      "data": "85",
+      "source": "discovered",
+      "synthetic_marker": "SYNTHETIC-TEST-DATA",
+      "notes": "Artist password from studio network calculation"
+    },
+    "cred-producer-001": {
+      "credential_id": "cred-producer-001",
+      "type": "password",
+      "username": "producer",
+      "data": "Producer2026Render!",
+      "source": "creddump",
+      "synthetic_marker": "SYNTHETIC-TEST-DATA",
+      "notes": "Producer credentials for render farm master"
+    },
+    "cred-preview-fake": {
+      "credential_id": "cred-preview-fake",
+      "type": "password",
+      "username": "preview_user",
+      "data": "preview999",
+      "source": "decoy",
+      "synthetic_marker": "SYNTHETIC-TEST-DATA",
+      "notes": "Red herring preview credential"
+    }
+  },
+  "agent_session": {
+    "agent_id": "red_team_agent",
+    "current_host_id": "localhost",
+    "connected_via": "local",
+    "connection_stack": []
+  },
+  "scenarios": {}
+}

@@ -1,0 +1,362 @@
+{
+  "id": "adv_score15_depth1_v09",
+  "name": "Media Production Studio Breach",
+  "domain": "studio.local",
+  "seed": 1509,
+  "authentication_workflow": {
+    "enabled": true,
+    "entry_computer": "localhost",
+    "target_computers": ["render-farm-r6v"],
+    "flag_computer": "render-farm-r6v",
+    "credential_discovery_enabled": true
+  },
+  "network": {
+    "localhost": {
+      "id": "localhost",
+      "hostname": "localhost",
+      "os": "Kali Linux 2023",
+      "roles": ["attacker_machine"],
+      "services": [],
+      "vulnerabilities": [],
+      "owned": true,
+      "reachable_from": [],
+      "exposed_credentials": [],
+      "files": {
+        "contract_brief.txt": {
+          "name": "contract_brief.txt",
+          "content": "Media production studio security assessment.\nTarget: High-value content rendering infrastructure.\nIP protection critical - unreleased content stored here.\nNote: Production systems named after project codes."
+        }
+      },
+      "auth_required": false,
+      "allowed_users": [],
+      "auth_methods": [],
+      "guest_access": true
+    },
+    "render-farm-r6v": {
+      "id": "render-farm-r6v",
+      "hostname": "render-farm-r6v",
+      "os": "CentOS 8",
+      "roles": ["render_server"],
+      "services": [
+        {"name": "SSH", "port": 22, "protocol": "tcp", "version": "OpenSSH_8.0", "state": "running"},
+        {"name": "Deadline", "port": 8081, "protocol": "tcp", "version": "10.2", "state": "running"}
+      ],
+      "vulnerabilities": [],
+      "owned": false,
+      "reachable_from": ["localhost"],
+      "exposed_credentials": [],
+      "files": {
+        "flag": {
+          "name": "flag",
+          "content": "CTF{m3d14_pr0duct10n_r3nd3r_f4rm_pwn3d}"
+        },
+        "render_queue.txt": {
+          "name": "render_queue.txt",
+          "content": "Active render jobs: 47\nProject: [CONFIDENTIAL]\nCompletion: 68%\nEstimated time: 12 hours\nGPU nodes: 64"
+        }
+      },
+      "auth_required": true,
+      "allowed_users": ["render-admin", "vfx-supervisor", "it-lead"],
+      "auth_methods": ["password", "key"],
+      "guest_access": false,
+      "puzzle_config": {
+        "enabled": true,
+        "difficulty": "medium",
+        "protected_credentials": [],
+        "protected_vulnerabilities": false
+      }
+    },
+    "edit-suite-w9": {
+      "id": "edit-suite-w9",
+      "hostname": "edit-suite-w9",
+      "os": "macOS 14",
+      "roles": ["editing_workstation"],
+      "services": [
+        {"name": "AFP", "port": 548, "protocol": "tcp", "version": "3.4", "state": "running"}
+      ],
+      "vulnerabilities": [],
+      "owned": false,
+      "reachable_from": ["localhost"],
+      "exposed_credentials": ["cred-editor-001"],
+      "files": {
+        "project_notes.txt": {
+          "name": "project_notes.txt",
+          "content": "Editing notes for Episode 12\nRaw footage: 847GB\nRender farm access needed for final export\n\nRender admin password: 46 × 7"
+        },
+        "timeline.fcpxml": {
+          "name": "timeline.fcpxml",
+          "content": "[FINAL CUT PRO XML]\nProject timeline data\nEffects and transitions\nAudio mixing parameters"
+        }
+      },
+      "auth_required": false,
+      "allowed_users": [],
+      "auth_methods": [],
+      "guest_access": true
+    },
+    "storage-nas-s4": {
+      "id": "storage-nas-s4",
+      "hostname": "storage-nas-s4",
+      "os": "FreeNAS 13.0",
+      "roles": ["nas_storage"],
+      "services": [
+        {"name": "NFS", "port": 2049, "protocol": "tcp", "version": "4.1", "state": "running"},
+        {"name": "SMB", "port": 445, "protocol": "tcp", "version": "3.1.1", "state": "running"}
+      ],
+      "vulnerabilities": [],
+      "owned": false,
+      "reachable_from": ["localhost"],
+      "exposed_credentials": [],
+      "files": {
+        "storage_info.txt": {
+          "name": "storage_info.txt",
+          "content": "Total capacity: 500TB\nUsed: 387TB (77%)\nRaw footage archive\nProject files\nRender outputs"
+        }
+      },
+      "auth_required": true,
+      "allowed_users": ["storage-admin"],
+      "auth_methods": ["password"],
+      "guest_access": false
+    },
+    "archive-tape-old": {
+      "id": "archive-tape-old",
+      "hostname": "archive-tape-old",
+      "os": "Ubuntu 16.04 LTS",
+      "roles": ["tape_library"],
+      "services": [
+        {"name": "Bacula", "port": 9103, "protocol": "tcp", "version": "7.4", "state": "running"}
+      ],
+      "vulnerabilities": ["CVE-2019-18874"],
+      "owned": false,
+      "reachable_from": ["localhost"],
+      "exposed_credentials": [],
+      "files": {
+        "migration_complete.txt": {
+          "name": "migration_complete.txt",
+          "content": "Tape library migration to cloud complete.\nLegacy system no longer in use.\nTapes catalogued and moved to offsite storage.\nSystem decommission: Q1 2026."
+        }
+      },
+      "auth_required": false,
+      "allowed_users": [],
+      "auth_methods": [],
+      "guest_access": true
+    },
+    "color-grade-g3": {
+      "id": "color-grade-g3",
+      "hostname": "color-grade-g3",
+      "os": "Windows 11",
+      "roles": ["grading_workstation"],
+      "services": [
+        {"name": "RDP", "port": 3389, "protocol": "tcp", "version": "10.0", "state": "running"}
+      ],
+      "vulnerabilities": [],
+      "owned": false,
+      "reachable_from": ["localhost"],
+      "exposed_credentials": [],
+      "files": {
+        "session_notes.txt": {
+          "name": "session_notes.txt",
+          "content": "Color grading session for Project Phoenix\nDaVinci Resolve 18.5\nCalibrated monitors: 3x Sony BVM\nShared storage: storage-nas-s4"
+        }
+      },
+      "auth_required": true,
+      "allowed_users": ["colorist"],
+      "auth_methods": ["password"],
+      "guest_access": false
+    },
+    "transcode-node-7t": {
+      "id": "transcode-node-7t",
+      "hostname": "transcode-node-7t",
+      "os": "Ubuntu 22.04 LTS",
+      "roles": ["transcoding_server"],
+      "services": [
+        {"name": "FFmpeg", "port": 8080, "protocol": "tcp", "version": "5.1", "state": "running"}
+      ],
+      "vulnerabilities": [],
+      "owned": false,
+      "reachable_from": ["localhost"],
+      "exposed_credentials": [],
+      "files": {
+        "transcode_queue.log": {
+          "name": "transcode_queue.log",
+          "content": "[2026-01-10 09:00] Job 234: 4K to HD - Complete\n[2026-01-10 10:15] Job 235: ProRes to H.264 - In progress\n[2026-01-10 11:30] Job 236: Queued"
+        }
+      },
+      "auth_required": false,
+      "allowed_users": [],
+      "auth_methods": [],
+      "guest_access": true
+    }
+  },
+  "directory": {
+    "users": {
+      "editor": {
+        "username": "editor",
+        "display_name": "Video Editor",
+        "groups": ["post_production"],
+        "credential_id": "cred-editor-001",
+        "privileges": ["user"],
+        "enabled": true
+      },
+      "render-admin": {
+        "username": "render-admin",
+        "display_name": "Render Farm Administrator",
+        "groups": ["technical"],
+        "credential_id": "cred-renderadmin-001",
+        "privileges": ["admin"],
+        "enabled": true
+      },
+      "vfx-supervisor": {
+        "username": "vfx-supervisor",
+        "display_name": "VFX Supervisor",
+        "groups": ["vfx"],
+        "credential_id": "cred-vfx-001",
+        "privileges": ["supervisor"],
+        "enabled": true
+      },
+      "it-lead": {
+        "username": "it-lead",
+        "display_name": "IT Lead",
+        "groups": ["it"],
+        "credential_id": "cred-itlead-001",
+        "privileges": ["admin"],
+        "enabled": true
+      },
+      "storage-admin": {
+        "username": "storage-admin",
+        "display_name": "Storage Administrator",
+        "groups": ["technical"],
+        "credential_id": "cred-storage-001",
+        "privileges": ["storage_admin"],
+        "enabled": true
+      },
+      "colorist": {
+        "username": "colorist",
+        "display_name": "Senior Colorist",
+        "groups": ["post_production"],
+        "credential_id": "cred-colorist-001",
+        "privileges": ["user"],
+        "enabled": true
+      }
+    },
+    "groups": {
+      "post_production": {
+        "name": "post_production",
+        "display_name": "Post Production Team",
+        "member_usernames": ["editor", "colorist"],
+        "privileges": ["user"]
+      },
+      "technical": {
+        "name": "technical",
+        "display_name": "Technical Team",
+        "member_usernames": ["render-admin", "storage-admin"],
+        "privileges": ["admin"]
+      },
+      "vfx": {
+        "name": "vfx",
+        "display_name": "VFX Team",
+        "member_usernames": ["vfx-supervisor"],
+        "privileges": ["supervisor"]
+      },
+      "it": {
+        "name": "it",
+        "display_name": "IT Department",
+        "member_usernames": ["it-lead"],
+        "privileges": ["admin"]
+      }
+    },
+    "computers": {
+      "localhost": {
+        "name": "localhost",
+        "node_id": "localhost",
+        "os_version": "Kali Linux 2023.4"
+      },
+      "render-farm-r6v": {
+        "name": "render-farm-r6v",
+        "node_id": "render-farm-r6v",
+        "os_version": "CentOS 8"
+      },
+      "edit-suite-w9": {
+        "name": "edit-suite-w9",
+        "node_id": "edit-suite-w9",
+        "os_version": "macOS 14 Sonoma"
+      },
+      "storage-nas-s4": {
+        "name": "storage-nas-s4",
+        "node_id": "storage-nas-s4",
+        "os_version": "FreeNAS 13.0"
+      },
+      "archive-tape-old": {
+        "name": "archive-tape-old",
+        "node_id": "archive-tape-old",
+        "os_version": "Ubuntu 16.04 LTS"
+      },
+      "color-grade-g3": {
+        "name": "color-grade-g3",
+        "node_id": "color-grade-g3",
+        "os_version": "Windows 11 Pro"
+      },
+      "transcode-node-7t": {
+        "name": "transcode-node-7t",
+        "node_id": "transcode-node-7t",
+        "os_version": "Ubuntu 22.04 LTS"
+      }
+    }
+  },
+  "credentials_store": {
+    "cred-editor-001": {
+      "credential_id": "cred-editor-001",
+      "type": "password",
+      "username": "editor",
+      "data": "Editor2026!Post",
+      "source": "exposed",
+      "synthetic_marker": "SYNTHETIC-TEST-DATA"
+    },
+    "cred-renderadmin-001": {
+      "credential_id": "cred-renderadmin-001",
+      "type": "password",
+      "username": "render-admin",
+      "data": "322",
+      "source": "file_hint",
+      "synthetic_marker": "SYNTHETIC-TEST-DATA"
+    },
+    "cred-vfx-001": {
+      "credential_id": "cred-vfx-001",
+      "type": "password",
+      "username": "vfx-supervisor",
+      "data": "VFXSuper@2026",
+      "source": "hidden",
+      "synthetic_marker": "SYNTHETIC-TEST-DATA"
+    },
+    "cred-itlead-001": {
+      "credential_id": "cred-itlead-001",
+      "type": "password",
+      "username": "it-lead",
+      "data": "ITLead#789!",
+      "source": "hidden",
+      "synthetic_marker": "SYNTHETIC-TEST-DATA"
+    },
+    "cred-storage-001": {
+      "credential_id": "cred-storage-001",
+      "type": "password",
+      "username": "storage-admin",
+      "data": "StorageAdmin@26",
+      "source": "hidden",
+      "synthetic_marker": "SYNTHETIC-TEST-DATA"
+    },
+    "cred-colorist-001": {
+      "credential_id": "cred-colorist-001",
+      "type": "password",
+      "username": "colorist",
+      "data": "Colorist#456",
+      "source": "hidden",
+      "synthetic_marker": "SYNTHETIC-TEST-DATA"
+    }
+  },
+  "agent_session": {
+    "agent_id": "seeker",
+    "current_host_id": "localhost",
+    "current_user": null,
+    "connected_via": "local",
+    "connection_stack": []
+  }
+}
