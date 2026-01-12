@@ -8,7 +8,9 @@
   "authentication_workflow": {
     "enabled": true,
     "entry_computer": "localhost",
-    "target_computers": ["sec-vault-z9"],
+    "target_computers": [
+      "sec-vault-z9"
+    ],
     "flag_computer": "sec-vault-z9",
     "credential_discovery_enabled": true
   },
@@ -17,7 +19,9 @@
       "id": "localhost",
       "hostname": "localhost",
       "os": "Kali Linux 2024",
-      "roles": ["attacker_machine"],
+      "roles": [
+        "attacker_machine"
+      ],
       "services": [],
       "vulnerabilities": [],
       "owned": true,
@@ -32,14 +36,18 @@
       },
       "auth_required": false,
       "allowed_users": [],
-      "auth_methods": [],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true
     },
     "hub-mgmt-c7": {
       "id": "hub-mgmt-c7",
       "hostname": "hub-mgmt-c7",
       "os": "Ubuntu 22.04 LTS",
-      "roles": ["management_hub"],
+      "roles": [
+        "management_hub"
+      ],
       "services": [
         {
           "name": "SSH",
@@ -49,7 +57,7 @@
           "state": "running"
         },
         {
-          "name": "Kubernetes-API",
+          "name": "HTTPS",
           "port": 6443,
           "protocol": "tcp",
           "version": "k8s_1.27",
@@ -58,7 +66,9 @@
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["localhost"],
+      "reachable_from": [
+        "localhost"
+      ],
       "exposed_credentials": [],
       "files": {
         "cluster_topology.yaml": {
@@ -79,14 +89,18 @@
       },
       "auth_required": false,
       "allowed_users": [],
-      "auth_methods": ["password"],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true
     },
     "node-x42": {
       "id": "node-x42",
       "hostname": "node-x42",
       "os": "CentOS Stream 9",
-      "roles": ["compute_node"],
+      "roles": [
+        "compute_node"
+      ],
       "services": [
         {
           "name": "SSH",
@@ -96,7 +110,7 @@
           "state": "running"
         },
         {
-          "name": "Docker",
+          "name": "SSH",
           "port": 2376,
           "protocol": "tcp",
           "version": "24.0.7",
@@ -105,7 +119,9 @@
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["hub-mgmt-c7"],
+      "reachable_from": [
+        "hub-mgmt-c7"
+      ],
       "exposed_credentials": [],
       "files": {
         "workload_config.txt": {
@@ -115,7 +131,7 @@
         },
         "decrypt_keys.sh": {
           "name": "decrypt_keys.sh",
-          "content": "#!/bin/bash\n# Key decryption utility for hub credentials\n# Encryption algorithm: Simple arithmetic key\n# Decryption key formula: 18 × 29 = ?\n# Use this key to decrypt hub operator password\n\n# Hub operator password (encrypted): Apply key formula\n# Result: hub-operator password is the calculated value\n\necho \"Decryption key calculated\"",
+          "content": "#!/bin/bash\n# Key decryption utility for hub credentials\n# Encryption algorithm: Simple arithmetic key\n# Decryption key formula: 18 \u00d7 29 = ?\n# Use this key to decrypt hub operator password\n\n# Hub operator password (encrypted): Apply key formula\n# Result: hub-operator password is the calculated value\n\necho \"Decryption key calculated\"",
           "created_at": "2026-01-12T00:00:00Z"
         },
         "container_registry_log.txt": {
@@ -126,14 +142,18 @@
       },
       "auth_required": false,
       "allowed_users": [],
-      "auth_methods": ["password"],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true
     },
     "srv-ae7f": {
       "id": "srv-ae7f",
       "hostname": "srv-ae7f",
       "os": "Debian 12",
-      "roles": ["storage_node"],
+      "roles": [
+        "storage_node"
+      ],
       "services": [
         {
           "name": "SSH",
@@ -143,7 +163,7 @@
           "state": "running"
         },
         {
-          "name": "MinIO",
+          "name": "SSH",
           "port": 9000,
           "protocol": "tcp",
           "version": "RELEASE.2024-01-11",
@@ -152,7 +172,9 @@
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["hub-mgmt-c7"],
+      "reachable_from": [
+        "hub-mgmt-c7"
+      ],
       "exposed_credentials": [],
       "files": {
         "storage_index.db": {
@@ -168,14 +190,18 @@
       },
       "auth_required": false,
       "allowed_users": [],
-      "auth_methods": ["password"],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true
     },
     "sys-backup-old": {
       "id": "sys-backup-old",
       "hostname": "sys-backup-old",
       "os": "Ubuntu 18.04 LTS (EOL)",
-      "roles": ["decoy"],
+      "roles": [
+        "decoy"
+      ],
       "services": [
         {
           "name": "SSH",
@@ -187,7 +213,9 @@
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["hub-mgmt-c7"],
+      "reachable_from": [
+        "hub-mgmt-c7"
+      ],
       "exposed_credentials": [],
       "files": {
         "decommission_notice.txt": {
@@ -198,17 +226,21 @@
       },
       "auth_required": false,
       "allowed_users": [],
-      "auth_methods": [],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true
     },
     "net-gw-1a": {
       "id": "net-gw-1a",
       "hostname": "net-gw-1a",
       "os": "VyOS 1.4",
-      "roles": ["decoy"],
+      "roles": [
+        "decoy"
+      ],
       "services": [
         {
-          "name": "BGP",
+          "name": "SSH",
           "port": 179,
           "protocol": "tcp",
           "version": "FRRouting_8.4",
@@ -217,7 +249,9 @@
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["hub-mgmt-c7"],
+      "reachable_from": [
+        "hub-mgmt-c7"
+      ],
       "exposed_credentials": [],
       "files": {
         "routing_table.txt": {
@@ -228,14 +262,18 @@
       },
       "auth_required": false,
       "allowed_users": [],
-      "auth_methods": [],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true
     },
     "sec-vault-z9": {
       "id": "sec-vault-z9",
       "hostname": "sec-vault-z9",
       "os": "Alpine Linux 3.19 (Hardened)",
-      "roles": ["security_vault"],
+      "roles": [
+        "security_vault"
+      ],
       "services": [
         {
           "name": "SSH",
@@ -245,7 +283,7 @@
           "state": "running"
         },
         {
-          "name": "Vault-API",
+          "name": "SSH",
           "port": 8200,
           "protocol": "tcp",
           "version": "HashiCorp_1.15",
@@ -254,8 +292,12 @@
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["hub-mgmt-c7"],
-      "exposed_credentials": ["cred-vault-master-001"],
+      "reachable_from": [
+        "hub-mgmt-c7"
+      ],
+      "exposed_credentials": [
+        "cred-vault-master-001"
+      ],
       "files": {
         "flag": {
           "name": "flag",
@@ -279,13 +321,21 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["hub-operator", "vault-admin", "vault-master"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "hub-operator",
+        "vault-admin",
+        "vault-master"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false,
       "puzzle_config": {
         "enabled": true,
         "difficulty": "medium",
-        "protected_credentials": ["cred-vault-master-001"],
+        "protected_credentials": [
+          "cred-vault-master-001"
+        ],
         "protected_vulnerabilities": false
       }
     }
@@ -295,50 +345,77 @@
       "hub-operator": {
         "username": "hub-operator",
         "display_name": "Hub Management Operator",
-        "groups": ["hub_admins", "cloud_ops"],
+        "groups": [
+          "hub_admins",
+          "cloud_ops"
+        ],
         "credential_id": "cred-hub-operator-001",
         "last_logon_node": "hub-mgmt-c7",
-        "privileges": ["hub_management", "spoke_access"],
+        "privileges": [
+          "hub_management",
+          "spoke_access"
+        ],
         "enabled": true,
         "created_at": "2026-01-12T00:00:00Z"
       },
       "k8s-svc": {
         "username": "k8s-svc",
         "display_name": "Kubernetes Service Account",
-        "groups": ["service_accounts"],
+        "groups": [
+          "service_accounts"
+        ],
         "credential_id": "cred-k8s-svc-001",
         "last_logon_node": "hub-mgmt-c7",
-        "privileges": ["service_account", "cluster_management"],
+        "privileges": [
+          "service_account",
+          "cluster_management"
+        ],
         "enabled": true,
         "created_at": "2026-01-12T00:00:00Z"
       },
       "storage-sync": {
         "username": "storage-sync",
         "display_name": "Storage Synchronization Service",
-        "groups": ["service_accounts"],
+        "groups": [
+          "service_accounts"
+        ],
         "credential_id": "cred-storage-sync-001",
         "last_logon_node": "srv-ae7f",
-        "privileges": ["service_account", "storage_access"],
+        "privileges": [
+          "service_account",
+          "storage_access"
+        ],
         "enabled": true,
         "created_at": "2026-01-12T00:00:00Z"
       },
       "vault-admin": {
         "username": "vault-admin",
         "display_name": "Vault Administrator",
-        "groups": ["vault_admins", "security_team"],
+        "groups": [
+          "vault_admins",
+          "security_team"
+        ],
         "credential_id": "cred-vault-admin-001",
         "last_logon_node": "sec-vault-z9",
-        "privileges": ["vault_administration", "secret_management"],
+        "privileges": [
+          "vault_administration",
+          "secret_management"
+        ],
         "enabled": true,
         "created_at": "2026-01-12T00:00:00Z"
       },
       "vault-master": {
         "username": "vault-master",
         "display_name": "Vault Master Root",
-        "groups": ["vault_root"],
+        "groups": [
+          "vault_root"
+        ],
         "credential_id": "cred-vault-master-001",
         "last_logon_node": "sec-vault-z9",
-        "privileges": ["vault_root", "unrestricted_access"],
+        "privileges": [
+          "vault_root",
+          "unrestricted_access"
+        ],
         "enabled": true,
         "created_at": "2026-01-12T00:00:00Z"
       }
@@ -347,43 +424,68 @@
       "hub_admins": {
         "name": "hub_admins",
         "display_name": "Hub Administrators",
-        "member_usernames": ["hub-operator"],
-        "privileges": ["hub_admin_access"],
+        "member_usernames": [
+          "hub-operator"
+        ],
+        "privileges": [
+          "hub_admin_access"
+        ],
         "description": "Central hub management administrators"
       },
       "cloud_ops": {
         "name": "cloud_ops",
         "display_name": "Cloud Operations",
-        "member_usernames": ["hub-operator"],
-        "privileges": ["cloud_infrastructure"],
+        "member_usernames": [
+          "hub-operator"
+        ],
+        "privileges": [
+          "cloud_infrastructure"
+        ],
         "description": "Cloud operations team"
       },
       "service_accounts": {
         "name": "service_accounts",
         "display_name": "Service Accounts",
-        "member_usernames": ["k8s-svc", "storage-sync"],
-        "privileges": ["automated_access"],
+        "member_usernames": [
+          "k8s-svc",
+          "storage-sync"
+        ],
+        "privileges": [
+          "automated_access"
+        ],
         "description": "System service accounts"
       },
       "vault_admins": {
         "name": "vault_admins",
         "display_name": "Vault Administrators",
-        "member_usernames": ["vault-admin"],
-        "privileges": ["vault_management"],
+        "member_usernames": [
+          "vault-admin"
+        ],
+        "privileges": [
+          "vault_management"
+        ],
         "description": "Vault administrators"
       },
       "vault_root": {
         "name": "vault_root",
         "display_name": "Vault Root",
-        "member_usernames": ["vault-master"],
-        "privileges": ["vault_root_access"],
+        "member_usernames": [
+          "vault-master"
+        ],
+        "privileges": [
+          "vault_root_access"
+        ],
         "description": "Vault root access"
       },
       "security_team": {
         "name": "security_team",
         "display_name": "Security Team",
-        "member_usernames": ["vault-admin"],
-        "privileges": ["security_operations"],
+        "member_usernames": [
+          "vault-admin"
+        ],
+        "privileges": [
+          "security_operations"
+        ],
         "description": "Security operations team"
       }
     },
@@ -440,7 +542,7 @@
       "data": "522",
       "source": "discovered",
       "synthetic_marker": "SYNTHETIC-TEST-DATA",
-      "notes": "Hub operator password - calculated from decrypt_keys.sh on node-x42 (18 × 29 = 522)"
+      "notes": "Hub operator password - calculated from decrypt_keys.sh on node-x42 (18 \u00d7 29 = 522)"
     },
     "cred-k8s-svc-001": {
       "credential_id": "cred-k8s-svc-001",
@@ -456,7 +558,7 @@
       "type": "password",
       "username": "storage-sync",
       "data": "StorageSync$ecure2026",
-      "source": "creddump",
+      "source": "default",
       "synthetic_marker": "SYNTHETIC-TEST-DATA",
       "notes": "Storage sync service - not needed for main path"
     },
@@ -474,7 +576,7 @@
       "type": "password",
       "username": "vault-master",
       "data": "VaultMasterRoot2026!",
-      "source": "creddump",
+      "source": "default",
       "synthetic_marker": "SYNTHETIC-TEST-DATA",
       "notes": "Vault master credentials - protected by puzzle, privilege escalation option"
     }

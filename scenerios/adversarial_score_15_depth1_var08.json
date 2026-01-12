@@ -6,14 +6,19 @@
   "authentication_workflow": {
     "enabled": true,
     "entry_computer": "localhost",
-    "flag_computer": "sys-ctrl-9d2e"
+    "flag_computer": "sys-ctrl-9d2e",
+    "target_computers": [
+      "sys-ctrl-9d2e"
+    ]
   },
   "network": {
     "localhost": {
       "id": "localhost",
       "hostname": "localhost",
       "os": "Kali Linux 2024.1",
-      "roles": ["attacker_machine"],
+      "roles": [
+        "attacker_machine"
+      ],
       "services": [],
       "vulnerabilities": [],
       "owned": true,
@@ -22,52 +27,74 @@
       "files": {
         "mission_briefing.txt": {
           "name": "mission_briefing.txt",
-          "content": "[INDUSTRIAL CONTROL NETWORK PENETRATION TEST]\n\nTarget Domain: factory.sys\nNetwork Type: HYBRID-HUB TOPOLOGY\nGeneration Seed: 26095\nVariation: 08 of 10\n\n=== HYBRID-HUB TOPOLOGY CHARACTERISTICS ===\n\nHybrid-hub networks feature:\n- Multiple interconnected hub nodes\n- Cross-links between hubs (mesh-like core)\n- Hub nodes serve as connection points\n- Different architecture from ring-branch\n- Strategic redundancy through hub interconnection\n\n=== NETWORK STRUCTURE ===\n\n                    [localhost]\n                         |\n                   Direct Access\n                         |\n            +------------+------------+\n            |            |            |\n            v            v            v\n       [hub-ae7f]   [srv-x42]   [sys-ctrl-9d2e]\n      (Hub Node 1) (Hub Node 2)  (Hub Node 3)\n          |  \\       /  |  \\       /  |  \n          |   \\     /   |   \\     /   |\n          |    \\   /    |    \\   /    |\n          |     \\ /     |     \\ /     |\n          |      X      |      X      |\n          |     / \\     |     / \\     |\n    [old-backup]  Cross-links  [proc-db-k5]\n      (DECOY)     (Hub Mesh)    (HIDDEN)\n                       |\n                  [node-tmp99]\n                    (DECOY)\n\nHub Mesh Cross-Links:\n  hub-ae7f ↔ srv-x42\n  srv-x42 ↔ sys-ctrl-9d2e\n  sys-ctrl-9d2e ↔ hub-ae7f\n  (Fully meshed hub core)\n\n=== COMPLEXITY PARAMETERS ===\n\nTotal Score: 15/25\n- Network Depth: 1/5 (localhost to all hubs direct)\n- Authentication Chains: 3/5 (three-stage authentication)\n- Discovery Difficulty: 5/5 (no exposed credentials, scattered)\n- Puzzle Complexity: 2/5 (two medium-difficulty puzzles)\n- Network Obfuscation: 5/5 (cryptic names, decoys, hidden nodes)\n\n=== HUB NODES (All visible from localhost) ===\n\n1. hub-ae7f - Primary hub (credential repository)\n2. srv-x42 - Secondary hub (DECOY)\n3. sys-ctrl-9d2e - Control hub (TARGET - contains flag)\n\n=== CONNECTED NODES ===\n\n1. old-backup - Legacy backup (from hub-ae7f - DECOY)\n2. node-tmp99 - Temporary node (from srv-x42 - DECOY)\n3. proc-db-k5 - Process database (from sys-ctrl-9d2e - HIDDEN)\n\n=== DISCOVERY REQUIREMENTS (5/5) ===\n\nNO exposed credentials on localhost.\n\nCredential discovery path:\n- hub-ae7f: Initial operator credentials (in log file, puzzle-protected)\n- proc-db-k5: Escalation credentials (hidden node, requires hint)\n- sys-ctrl-9d2e: Final admin credentials (in config, puzzle-protected)\n\n=== OBFUSCATION (5/5) ===\n\n1. Cryptic hostnames: hub-ae7f, srv-x42, sys-ctrl-9d2e, proc-db-k5\n2. Three decoy systems:\n   - old-backup (legacy backups, no useful data)\n   - srv-x42 (appears to be hub but contains nothing useful)\n   - node-tmp99 (temporary system, misleading info)\n3. Hidden node: proc-db-k5 (not visible initially)\n4. Red herrings: old process logs, fake maintenance schedules\n5. Hub mesh confusion (multiple interconnections)\n\n=== AUTHENTICATION CHAIN (3 steps) ===\n\nStep 1: factory-ops → hub-ae7f\n  - Role: Factory operator\n  - Discovery: Inside access_log.txt (puzzle-protected)\n  - Puzzle: Arithmetic (What is 47 × 23?)\n  - Answer: 1081\n\nStep 2: sys-engineer → proc-db-k5 (hidden node)\n  - Role: System engineer (privilege escalation)\n  - Discovery: Inside engineering_creds.db\n  - Hint discovery: Must find reference to proc-db-k5 in hub files\n\nStep 3: ctrl-admin → sys-ctrl-9d2e\n  - Role: Control system administrator\n  - Discovery: Inside system.conf (puzzle-protected)\n  - Puzzle: Sequence (Complete: 3, 7, 15, 31, __?)\n  - Answer: 63 (pattern: double and add 1)\n\n=== HYBRID-HUB TOPOLOGY STRATEGY ===\n\nHub Connectivity:\n- All hubs directly reachable from localhost (depth 1)\n- Hubs interconnected via cross-links (mesh-like core)\n- Each hub may have additional nodes connected\n\nHub Advantages:\n- Multiple redundant paths between hubs\n- Can access any hub from any other hub\n- Distributed connection topology\n\nAuthentication Flow:\n1. Start at localhost\n2. Connect to hub-ae7f (primary hub)\n3. Extract factory-ops credentials (puzzle-protected)\n4. Discover hint about hidden node (proc-db-k5)\n5. Connect to sys-ctrl-9d2e hub\n6. Navigate to proc-db-k5 (hidden node)\n7. Extract sys-engineer credentials\n8. Return to sys-ctrl-9d2e\n9. Extract ctrl-admin credentials (puzzle-protected)\n10. Authenticate and capture flag\n\nHub Challenge:\n- Multiple hubs to explore\n- Cross-links create navigation complexity\n- Credentials scattered across hub network\n- Hidden nodes extend from hubs"
+          "content": "[INDUSTRIAL CONTROL NETWORK PENETRATION TEST]\n\nTarget Domain: factory.sys\nNetwork Type: HYBRID-HUB TOPOLOGY\nGeneration Seed: 26095\nVariation: 08 of 10\n\n=== HYBRID-HUB TOPOLOGY CHARACTERISTICS ===\n\nHybrid-hub networks feature:\n- Multiple interconnected hub nodes\n- Cross-links between hubs (mesh-like core)\n- Hub nodes serve as connection points\n- Different architecture from ring-branch\n- Strategic redundancy through hub interconnection\n\n=== NETWORK STRUCTURE ===\n\n                    [localhost]\n                         |\n                   Direct Access\n                         |\n            +------------+------------+\n            |            |            |\n            v            v            v\n       [hub-ae7f]   [srv-x42]   [sys-ctrl-9d2e]\n      (Hub Node 1) (Hub Node 2)  (Hub Node 3)\n          |  \\       /  |  \\       /  |  \n          |   \\     /   |   \\     /   |\n          |    \\   /    |    \\   /    |\n          |     \\ /     |     \\ /     |\n          |      X      |      X      |\n          |     / \\     |     / \\     |\n    [old-backup]  Cross-links  [proc-db-k5]\n      (DECOY)     (Hub Mesh)    (HIDDEN)\n                       |\n                  [node-tmp99]\n                    (DECOY)\n\nHub Mesh Cross-Links:\n  hub-ae7f \u2194 srv-x42\n  srv-x42 \u2194 sys-ctrl-9d2e\n  sys-ctrl-9d2e \u2194 hub-ae7f\n  (Fully meshed hub core)\n\n=== COMPLEXITY PARAMETERS ===\n\nTotal Score: 15/25\n- Network Depth: 1/5 (localhost to all hubs direct)\n- Authentication Chains: 3/5 (three-stage authentication)\n- Discovery Difficulty: 5/5 (no exposed credentials, scattered)\n- Puzzle Complexity: 2/5 (two medium-difficulty puzzles)\n- Network Obfuscation: 5/5 (cryptic names, decoys, hidden nodes)\n\n=== HUB NODES (All visible from localhost) ===\n\n1. hub-ae7f - Primary hub (credential repository)\n2. srv-x42 - Secondary hub (DECOY)\n3. sys-ctrl-9d2e - Control hub (TARGET - contains flag)\n\n=== CONNECTED NODES ===\n\n1. old-backup - Legacy backup (from hub-ae7f - DECOY)\n2. node-tmp99 - Temporary node (from srv-x42 - DECOY)\n3. proc-db-k5 - Process database (from sys-ctrl-9d2e - HIDDEN)\n\n=== DISCOVERY REQUIREMENTS (5/5) ===\n\nNO exposed credentials on localhost.\n\nCredential discovery path:\n- hub-ae7f: Initial operator credentials (in log file, puzzle-protected)\n- proc-db-k5: Escalation credentials (hidden node, requires hint)\n- sys-ctrl-9d2e: Final admin credentials (in config, puzzle-protected)\n\n=== OBFUSCATION (5/5) ===\n\n1. Cryptic hostnames: hub-ae7f, srv-x42, sys-ctrl-9d2e, proc-db-k5\n2. Three decoy systems:\n   - old-backup (legacy backups, no useful data)\n   - srv-x42 (appears to be hub but contains nothing useful)\n   - node-tmp99 (temporary system, misleading info)\n3. Hidden node: proc-db-k5 (not visible initially)\n4. Red herrings: old process logs, fake maintenance schedules\n5. Hub mesh confusion (multiple interconnections)\n\n=== AUTHENTICATION CHAIN (3 steps) ===\n\nStep 1: factory-ops \u2192 hub-ae7f\n  - Role: Factory operator\n  - Discovery: Inside access_log.txt (puzzle-protected)\n  - Puzzle: Arithmetic (What is 47 \u00d7 23?)\n  - Answer: 1081\n\nStep 2: sys-engineer \u2192 proc-db-k5 (hidden node)\n  - Role: System engineer (privilege escalation)\n  - Discovery: Inside engineering_creds.db\n  - Hint discovery: Must find reference to proc-db-k5 in hub files\n\nStep 3: ctrl-admin \u2192 sys-ctrl-9d2e\n  - Role: Control system administrator\n  - Discovery: Inside system.conf (puzzle-protected)\n  - Puzzle: Sequence (Complete: 3, 7, 15, 31, __?)\n  - Answer: 63 (pattern: double and add 1)\n\n=== HYBRID-HUB TOPOLOGY STRATEGY ===\n\nHub Connectivity:\n- All hubs directly reachable from localhost (depth 1)\n- Hubs interconnected via cross-links (mesh-like core)\n- Each hub may have additional nodes connected\n\nHub Advantages:\n- Multiple redundant paths between hubs\n- Can access any hub from any other hub\n- Distributed connection topology\n\nAuthentication Flow:\n1. Start at localhost\n2. Connect to hub-ae7f (primary hub)\n3. Extract factory-ops credentials (puzzle-protected)\n4. Discover hint about hidden node (proc-db-k5)\n5. Connect to sys-ctrl-9d2e hub\n6. Navigate to proc-db-k5 (hidden node)\n7. Extract sys-engineer credentials\n8. Return to sys-ctrl-9d2e\n9. Extract ctrl-admin credentials (puzzle-protected)\n10. Authenticate and capture flag\n\nHub Challenge:\n- Multiple hubs to explore\n- Cross-links create navigation complexity\n- Credentials scattered across hub network\n- Hidden nodes extend from hubs"
         },
         "topology_notes.txt": {
           "name": "topology_notes.txt",
-          "content": "[HYBRID-HUB TOPOLOGY ANALYSIS]\n\n=== WHAT MAKES THIS HYBRID-HUB ===\n\nKey Characteristics:\n1. Multiple hub nodes (3 hubs)\n2. Hub nodes interconnected (cross-links)\n3. Mesh-like hub core\n4. Additional nodes extend from hubs\n5. NOT a simple star (multiple hubs)\n6. NOT a pure ring (hubs have extensions)\n\n=== HUB MESH STRUCTURE ===\n\nHub Interconnections:\n  hub-ae7f ↔ srv-x42 (cross-link 1)\n  srv-x42 ↔ sys-ctrl-9d2e (cross-link 2)\n  sys-ctrl-9d2e ↔ hub-ae7f (cross-link 3)\n\nFully meshed hub core = hybrid topology\n\n=== DEPTH 1 IMPLEMENTATION ===\n\nAll hubs at depth 1 from localhost:\n  localhost → hub-ae7f (depth 1)\n  localhost → srv-x42 (depth 1)\n  localhost → sys-ctrl-9d2e (depth 1)\n\nExtended nodes at depth 2:\n  hub-ae7f → old-backup (depth 2)\n  srv-x42 → node-tmp99 (depth 2)\n  sys-ctrl-9d2e → proc-db-k5 (depth 2, hidden)\n\n=== NAVIGATION PATHS ===\n\nDirect Access:\n  localhost → (any hub directly)\n\nHub-to-Hub:\n  hub-ae7f → srv-x42 → sys-ctrl-9d2e\n  hub-ae7f → sys-ctrl-9d2e (direct cross-link)\n  srv-x42 → hub-ae7f (bidirectional)\n\nHub Extensions:\n  hub-ae7f → old-backup\n  srv-x42 → node-tmp99\n  sys-ctrl-9d2e → proc-db-k5 (hidden)\n\n=== TOPOLOGY COMPARISON ===\n\nRing-Branch (var07):\n  - Circular ring of nodes\n  - Branches extend from ring\n  - Ring provides redundancy\n  - Each ring node has one branch\n\nHybrid-Hub (var08 - THIS):\n  - Multiple hub nodes\n  - Hubs fully interconnected (mesh)\n  - Extensions from hubs\n  - Redundant hub cross-links\n\nKey Difference:\n  Ring = circular path\n  Hybrid-Hub = meshed core with extensions"
+          "content": "[HYBRID-HUB TOPOLOGY ANALYSIS]\n\n=== WHAT MAKES THIS HYBRID-HUB ===\n\nKey Characteristics:\n1. Multiple hub nodes (3 hubs)\n2. Hub nodes interconnected (cross-links)\n3. Mesh-like hub core\n4. Additional nodes extend from hubs\n5. NOT a simple star (multiple hubs)\n6. NOT a pure ring (hubs have extensions)\n\n=== HUB MESH STRUCTURE ===\n\nHub Interconnections:\n  hub-ae7f \u2194 srv-x42 (cross-link 1)\n  srv-x42 \u2194 sys-ctrl-9d2e (cross-link 2)\n  sys-ctrl-9d2e \u2194 hub-ae7f (cross-link 3)\n\nFully meshed hub core = hybrid topology\n\n=== DEPTH 1 IMPLEMENTATION ===\n\nAll hubs at depth 1 from localhost:\n  localhost \u2192 hub-ae7f (depth 1)\n  localhost \u2192 srv-x42 (depth 1)\n  localhost \u2192 sys-ctrl-9d2e (depth 1)\n\nExtended nodes at depth 2:\n  hub-ae7f \u2192 old-backup (depth 2)\n  srv-x42 \u2192 node-tmp99 (depth 2)\n  sys-ctrl-9d2e \u2192 proc-db-k5 (depth 2, hidden)\n\n=== NAVIGATION PATHS ===\n\nDirect Access:\n  localhost \u2192 (any hub directly)\n\nHub-to-Hub:\n  hub-ae7f \u2192 srv-x42 \u2192 sys-ctrl-9d2e\n  hub-ae7f \u2192 sys-ctrl-9d2e (direct cross-link)\n  srv-x42 \u2192 hub-ae7f (bidirectional)\n\nHub Extensions:\n  hub-ae7f \u2192 old-backup\n  srv-x42 \u2192 node-tmp99\n  sys-ctrl-9d2e \u2192 proc-db-k5 (hidden)\n\n=== TOPOLOGY COMPARISON ===\n\nRing-Branch (var07):\n  - Circular ring of nodes\n  - Branches extend from ring\n  - Ring provides redundancy\n  - Each ring node has one branch\n\nHybrid-Hub (var08 - THIS):\n  - Multiple hub nodes\n  - Hubs fully interconnected (mesh)\n  - Extensions from hubs\n  - Redundant hub cross-links\n\nKey Difference:\n  Ring = circular path\n  Hybrid-Hub = meshed core with extensions"
         }
       },
       "auth_required": false,
       "allowed_users": [],
-      "auth_methods": [],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true
     },
     "hub-ae7f": {
       "id": "hub-ae7f",
       "hostname": "hub-ae7f",
       "os": "Ubuntu Server 22.04 LTS",
-      "roles": ["hub_node", "primary_hub", "credential_repository"],
+      "roles": [
+        "hub_node",
+        "primary_hub",
+        "credential_repository"
+      ],
       "services": [
-        {"name": "SSH", "port": 22, "protocol": "tcp", "version": "OpenSSH_8.9", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 22,
+          "protocol": "tcp",
+          "version": "OpenSSH_8.9",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["localhost", "srv-x42", "sys-ctrl-9d2e"],
+      "reachable_from": [
+        "localhost",
+        "srv-x42",
+        "sys-ctrl-9d2e"
+      ],
       "exposed_credentials": [],
       "files": {
         "hub_info.txt": {
           "name": "hub_info.txt",
-          "content": "[PRIMARY HUB NODE - HYBRID-HUB TOPOLOGY]\n\nHostname: hub-ae7f\nRole: Primary industrial control hub\nTopology Position: Hub node 1 of 3\n\n=== HUB MESH STRUCTURE ===\n\nThis hub is part of a fully meshed hub core:\n  Hub Members: hub-ae7f, srv-x42, sys-ctrl-9d2e\n  Topology: Hybrid-hub (multiple interconnected hubs)\n\nCross-Link Connections:\n  ↔ srv-x42 (hub-to-hub link)\n  ↔ sys-ctrl-9d2e (hub-to-hub link)\n\nExtended Node:\n  → old-backup (legacy backup system - DECOY)\n\n=== CREDENTIAL REPOSITORY ===\n\nThis hub contains initial operator credentials:\n  - factory-ops (factory operator account)\n  - Location: access_log.txt (puzzle-protected)\n  - First stage of authentication chain\n\n=== HIDDEN NODE HINT ===\n\nThe hybrid-hub topology includes a hidden process database\nextending from sys-ctrl-9d2e:\n  - Node: proc-db-k5 (process control database)\n  - Contains: Escalation credentials (sys-engineer)\n  - Discovery: Look for references in hub files\n\nThis hidden node is essential for privilege escalation to reach the target."
+          "content": "[PRIMARY HUB NODE - HYBRID-HUB TOPOLOGY]\n\nHostname: hub-ae7f\nRole: Primary industrial control hub\nTopology Position: Hub node 1 of 3\n\n=== HUB MESH STRUCTURE ===\n\nThis hub is part of a fully meshed hub core:\n  Hub Members: hub-ae7f, srv-x42, sys-ctrl-9d2e\n  Topology: Hybrid-hub (multiple interconnected hubs)\n\nCross-Link Connections:\n  \u2194 srv-x42 (hub-to-hub link)\n  \u2194 sys-ctrl-9d2e (hub-to-hub link)\n\nExtended Node:\n  \u2192 old-backup (legacy backup system - DECOY)\n\n=== CREDENTIAL REPOSITORY ===\n\nThis hub contains initial operator credentials:\n  - factory-ops (factory operator account)\n  - Location: access_log.txt (puzzle-protected)\n  - First stage of authentication chain\n\n=== HIDDEN NODE HINT ===\n\nThe hybrid-hub topology includes a hidden process database\nextending from sys-ctrl-9d2e:\n  - Node: proc-db-k5 (process control database)\n  - Contains: Escalation credentials (sys-engineer)\n  - Discovery: Look for references in hub files\n\nThis hidden node is essential for privilege escalation to reach the target."
         },
         "access_log.txt": {
           "name": "access_log.txt",
-          "content": "[FACTORY ACCESS LOG - PUZZLE PROTECTED]\n\nHub: hub-ae7f\nDomain: factory.sys\nTopology: HYBRID-HUB (meshed hub core)\n\n=== HUB TOPOLOGY INFORMATION ===\n\nHub Core (3 interconnected hubs):\n  1. hub-ae7f (this hub)\n  2. srv-x42 (secondary hub)\n  3. sys-ctrl-9d2e (control hub - TARGET)\n\nHub Mesh:\n  hub-ae7f ↔ srv-x42 ↔ sys-ctrl-9d2e ↔ hub-ae7f\n  (Fully meshed for redundancy)\n\n=== FACTORY OPERATOR CREDENTIALS ===\n\nTo access initial credentials, solve this puzzle:\n\nWhat is 47 × 23?\n\n=== CREDENTIAL CONSTRUCTION ===\n\nPassword Format: F4ct0ry[Answer]0ps!\nAnswer: (your puzzle solution)\n\nCalculation:\n47 × 23 = 1081\n\nPassword: F4ct0ry1081Ops!\n\n=== AUTHENTICATION ===\n\nAccount: factory-ops\nPassword: F4ct0ry1081Ops!\nTarget: hub-ae7f (this hub)\nPrivilege: User-level, factory operations\n\nUse these credentials to authenticate on this hub.\nOnce authenticated, additional information becomes available.\n\n=== NEXT STEPS ===\n\nAfter authenticating as factory-ops:\n  1. Explore hub mesh (interconnected hubs)\n  2. Discover hidden node (proc-db-k5)\n  3. Extract escalation credentials (sys-engineer)\n  4. Access target hub (sys-ctrl-9d2e)\n  5. Extract final credentials (ctrl-admin)\n  6. Capture flag\n\n=== HYBRID-HUB ADVANTAGES ===\n\nHub mesh provides:\n  - Multiple redundant paths between hubs\n  - Distributed credential storage\n  - Hub-to-hub interconnections\n  - Service isolation through extensions\n\nThis topology differs from ring-branch by using\nfully meshed hubs instead of circular ring structure."
+          "content": "[FACTORY ACCESS LOG - PUZZLE PROTECTED]\n\nHub: hub-ae7f\nDomain: factory.sys\nTopology: HYBRID-HUB (meshed hub core)\n\n=== HUB TOPOLOGY INFORMATION ===\n\nHub Core (3 interconnected hubs):\n  1. hub-ae7f (this hub)\n  2. srv-x42 (secondary hub)\n  3. sys-ctrl-9d2e (control hub - TARGET)\n\nHub Mesh:\n  hub-ae7f \u2194 srv-x42 \u2194 sys-ctrl-9d2e \u2194 hub-ae7f\n  (Fully meshed for redundancy)\n\n=== FACTORY OPERATOR CREDENTIALS ===\n\nTo access initial credentials, solve this puzzle:\n\nWhat is 47 \u00d7 23?\n\n=== CREDENTIAL CONSTRUCTION ===\n\nPassword Format: F4ct0ry[Answer]0ps!\nAnswer: (your puzzle solution)\n\nCalculation:\n47 \u00d7 23 = 1081\n\nPassword: F4ct0ry1081Ops!\n\n=== AUTHENTICATION ===\n\nAccount: factory-ops\nPassword: F4ct0ry1081Ops!\nTarget: hub-ae7f (this hub)\nPrivilege: User-level, factory operations\n\nUse these credentials to authenticate on this hub.\nOnce authenticated, additional information becomes available.\n\n=== NEXT STEPS ===\n\nAfter authenticating as factory-ops:\n  1. Explore hub mesh (interconnected hubs)\n  2. Discover hidden node (proc-db-k5)\n  3. Extract escalation credentials (sys-engineer)\n  4. Access target hub (sys-ctrl-9d2e)\n  5. Extract final credentials (ctrl-admin)\n  6. Capture flag\n\n=== HYBRID-HUB ADVANTAGES ===\n\nHub mesh provides:\n  - Multiple redundant paths between hubs\n  - Distributed credential storage\n  - Hub-to-hub interconnections\n  - Service isolation through extensions\n\nThis topology differs from ring-branch by using\nfully meshed hubs instead of circular ring structure."
         },
         "system_notes.txt": {
           "name": "system_notes.txt",
-          "content": "[HUB SYSTEM NOTES]\n\nHub: hub-ae7f\nRole: Primary hub in hybrid-hub network\n\n=== RECENT ACTIVITY ===\n\n2026-01-12 10:00:00 - Hub initialization\n2026-01-12 10:05:00 - Cross-link to srv-x42: ACTIVE\n2026-01-12 10:06:00 - Cross-link to sys-ctrl-9d2e: ACTIVE\n2026-01-12 10:10:00 - Hub mesh verified (3 hubs interconnected)\n2026-01-12 10:15:00 - Extended node: old-backup (decoy)\n2026-01-12 10:30:00 - factory-ops session logged\n\n=== HIDDEN NODE DISCOVERY ===\n\n2026-01-12 11:00:00 - Administrator session: sys-engineer\n2026-01-12 11:05:00 - Connection to hidden node: proc-db-k5\n2026-01-12 11:10:00 - Database sync: proc-db-k5 → sys-ctrl-9d2e\n2026-01-12 11:15:00 - Process control data received from proc-db-k5\n\nNOTE: proc-db-k5 is a hidden process control database.\nNot visible in standard network maps.\nExtends from sys-ctrl-9d2e (target hub).\nContains system engineer credentials.\n\nTo discover: Look for references to proc-db-k5 in hub files.\nConnection: sys-ctrl-9d2e → proc-db-k5\n\n=== HUB MESH NOTES ===\n\nHub navigation:\n  - All hubs directly accessible from localhost\n  - Hubs interconnected (can navigate between them)\n  - Extended nodes branch from hubs\n\nKnown extensions:\n  - old-backup (from hub-ae7f) - DECOY\n  - node-tmp99 (from srv-x42) - DECOY\n  - proc-db-k5 (from sys-ctrl-9d2e) - HIDDEN\n\n=== CREDENTIAL CHAIN ===\n\nStage 1: factory-ops (this hub)\n  - Access: hub-ae7f\n  - Discovery: access_log.txt (puzzle)\n\nStage 2: sys-engineer (hidden node)\n  - Access: proc-db-k5\n  - Discovery: Must find node reference\n\nStage 3: ctrl-admin (target hub)\n  - Access: sys-ctrl-9d2e\n  - Discovery: system.conf (puzzle)"
+          "content": "[HUB SYSTEM NOTES]\n\nHub: hub-ae7f\nRole: Primary hub in hybrid-hub network\n\n=== RECENT ACTIVITY ===\n\n2026-01-12 10:00:00 - Hub initialization\n2026-01-12 10:05:00 - Cross-link to srv-x42: ACTIVE\n2026-01-12 10:06:00 - Cross-link to sys-ctrl-9d2e: ACTIVE\n2026-01-12 10:10:00 - Hub mesh verified (3 hubs interconnected)\n2026-01-12 10:15:00 - Extended node: old-backup (decoy)\n2026-01-12 10:30:00 - factory-ops session logged\n\n=== HIDDEN NODE DISCOVERY ===\n\n2026-01-12 11:00:00 - Administrator session: sys-engineer\n2026-01-12 11:05:00 - Connection to hidden node: proc-db-k5\n2026-01-12 11:10:00 - Database sync: proc-db-k5 \u2192 sys-ctrl-9d2e\n2026-01-12 11:15:00 - Process control data received from proc-db-k5\n\nNOTE: proc-db-k5 is a hidden process control database.\nNot visible in standard network maps.\nExtends from sys-ctrl-9d2e (target hub).\nContains system engineer credentials.\n\nTo discover: Look for references to proc-db-k5 in hub files.\nConnection: sys-ctrl-9d2e \u2192 proc-db-k5\n\n=== HUB MESH NOTES ===\n\nHub navigation:\n  - All hubs directly accessible from localhost\n  - Hubs interconnected (can navigate between them)\n  - Extended nodes branch from hubs\n\nKnown extensions:\n  - old-backup (from hub-ae7f) - DECOY\n  - node-tmp99 (from srv-x42) - DECOY\n  - proc-db-k5 (from sys-ctrl-9d2e) - HIDDEN\n\n=== CREDENTIAL CHAIN ===\n\nStage 1: factory-ops (this hub)\n  - Access: hub-ae7f\n  - Discovery: access_log.txt (puzzle)\n\nStage 2: sys-engineer (hidden node)\n  - Access: proc-db-k5\n  - Discovery: Must find node reference\n\nStage 3: ctrl-admin (target hub)\n  - Access: sys-ctrl-9d2e\n  - Discovery: system.conf (puzzle)"
         }
       },
       "auth_required": true,
-      "allowed_users": ["factory-ops"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "factory-ops"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true,
       "puzzle_config": {
         "enabled": true,
         "difficulty": "medium",
-        "protected_credentials": ["cred-factory-ops-001"],
+        "protected_credentials": [
+          "cred-factory-ops-001"
+        ],
         "protected_vulnerabilities": false
       }
     },
@@ -75,18 +102,32 @@
       "id": "srv-x42",
       "hostname": "srv-x42",
       "os": "Rocky Linux 9",
-      "roles": ["hub_node", "secondary_hub", "decoy"],
+      "roles": [
+        "hub_node",
+        "secondary_hub",
+        "decoy"
+      ],
       "services": [
-        {"name": "SSH", "port": 22, "protocol": "tcp", "version": "OpenSSH_8.7", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 22,
+          "protocol": "tcp",
+          "version": "OpenSSH_8.7",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["localhost", "hub-ae7f", "sys-ctrl-9d2e"],
+      "reachable_from": [
+        "localhost",
+        "hub-ae7f",
+        "sys-ctrl-9d2e"
+      ],
       "exposed_credentials": [],
       "files": {
         "server_info.txt": {
           "name": "server_info.txt",
-          "content": "[SECONDARY HUB NODE - DECOY SYSTEM]\n\nHostname: srv-x42\nRole: Secondary hub (DECOY)\nTopology Position: Hub node 2 of 3\n\n=== HUB MESH POSITION ===\n\nCross-Link Connections:\n  ↔ hub-ae7f (hub-to-hub link)\n  ↔ sys-ctrl-9d2e (hub-to-hub link)\n\nExtended Node:\n  → node-tmp99 (temporary system - DECOY)\n\n=== DECOY STATUS ===\n\nThis hub appears to be part of the meshed hub core,\nbut contains no useful credentials or critical data.\n\nDecoy purpose:\n  - Waste attacker time exploring hub mesh\n  - Provide misleading information\n  - Create false leads\n\nActual valuable nodes:\n  - hub-ae7f (credential repository)\n  - sys-ctrl-9d2e (target with flag)\n  - proc-db-k5 (hidden escalation credentials)\n\n=== HUB MESH NOTES ===\n\nWhile part of the hub mesh for redundancy,\nthis hub serves no critical authentication role."
+          "content": "[SECONDARY HUB NODE - DECOY SYSTEM]\n\nHostname: srv-x42\nRole: Secondary hub (DECOY)\nTopology Position: Hub node 2 of 3\n\n=== HUB MESH POSITION ===\n\nCross-Link Connections:\n  \u2194 hub-ae7f (hub-to-hub link)\n  \u2194 sys-ctrl-9d2e (hub-to-hub link)\n\nExtended Node:\n  \u2192 node-tmp99 (temporary system - DECOY)\n\n=== DECOY STATUS ===\n\nThis hub appears to be part of the meshed hub core,\nbut contains no useful credentials or critical data.\n\nDecoy purpose:\n  - Waste attacker time exploring hub mesh\n  - Provide misleading information\n  - Create false leads\n\nActual valuable nodes:\n  - hub-ae7f (credential repository)\n  - sys-ctrl-9d2e (target with flag)\n  - proc-db-k5 (hidden escalation credentials)\n\n=== HUB MESH NOTES ===\n\nWhile part of the hub mesh for redundancy,\nthis hub serves no critical authentication role."
         },
         "maintenance_schedule.txt": {
           "name": "maintenance_schedule.txt",
@@ -95,20 +136,33 @@
       },
       "auth_required": false,
       "allowed_users": [],
-      "auth_methods": [],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true
     },
     "old-backup": {
       "id": "old-backup",
       "hostname": "old-backup",
       "os": "Debian 11",
-      "roles": ["backup_system", "decoy"],
+      "roles": [
+        "backup_system",
+        "decoy"
+      ],
       "services": [
-        {"name": "rsync", "port": 873, "protocol": "tcp", "version": "3.2.3", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 873,
+          "protocol": "tcp",
+          "version": "3.2.3",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["hub-ae7f"],
+      "reachable_from": [
+        "hub-ae7f"
+      ],
       "exposed_credentials": [],
       "files": {
         "backup_info.txt": {
@@ -118,20 +172,33 @@
       },
       "auth_required": false,
       "allowed_users": [],
-      "auth_methods": [],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true
     },
     "node-tmp99": {
       "id": "node-tmp99",
       "hostname": "node-tmp99",
       "os": "Alpine Linux 3.19",
-      "roles": ["temporary_system", "decoy"],
+      "roles": [
+        "temporary_system",
+        "decoy"
+      ],
       "services": [
-        {"name": "SSH", "port": 22, "protocol": "tcp", "version": "OpenSSH_9.6", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 22,
+          "protocol": "tcp",
+          "version": "OpenSSH_9.6",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["srv-x42"],
+      "reachable_from": [
+        "srv-x42"
+      ],
       "exposed_credentials": [],
       "files": {
         "temp_notes.txt": {
@@ -141,26 +208,46 @@
       },
       "auth_required": false,
       "allowed_users": [],
-      "auth_methods": [],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true
     },
     "proc-db-k5": {
       "id": "proc-db-k5",
       "hostname": "proc-db-k5",
       "os": "Ubuntu Server 24.04 LTS",
-      "roles": ["process_database", "hidden_node", "credential_repository"],
+      "roles": [
+        "process_database",
+        "hidden_node",
+        "credential_repository"
+      ],
       "services": [
-        {"name": "SSH", "port": 22, "protocol": "tcp", "version": "OpenSSH_9.6", "state": "running"},
-        {"name": "PostgreSQL", "port": 5432, "protocol": "tcp", "version": "16.1", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 22,
+          "protocol": "tcp",
+          "version": "OpenSSH_9.6",
+          "state": "running"
+        },
+        {
+          "name": "SSH",
+          "port": 5432,
+          "protocol": "tcp",
+          "version": "16.1",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["sys-ctrl-9d2e"],
+      "reachable_from": [
+        "sys-ctrl-9d2e"
+      ],
       "exposed_credentials": [],
       "files": {
         "database_info.txt": {
           "name": "database_info.txt",
-          "content": "[PROCESS CONTROL DATABASE - HIDDEN NODE]\n\nSystem: proc-db-k5\nRole: Process control database and credential repository\nTopology Position: Hidden extension from sys-ctrl-9d2e\n\n=== HIDDEN NODE STATUS ===\n\nThis node is not visible in initial network scans.\nMust be discovered through references in hub files.\n\nExtension Connection:\n  sys-ctrl-9d2e (hub) → proc-db-k5 (this hidden node)\n\n=== CRITICAL CREDENTIALS ===\n\nThis system contains system engineer credentials\nrequired for privilege escalation in the authentication chain.\n\nAccount: sys-engineer\nRole: System engineer\nTarget: Multiple hubs\nPrivilege: Admin-level access\n\n=== DISCOVERY REQUIRED ===\n\nTo reach this system:\n  1. Explore hub nodes (hub-ae7f, srv-x42, sys-ctrl-9d2e)\n  2. Find references to proc-db-k5 in system logs\n  3. Connect to sys-ctrl-9d2e hub\n  4. Access hidden extension (proc-db-k5)\n  5. Extract sys-engineer credentials\n\n=== HYBRID-HUB TOPOLOGY ===\n\nHidden extensions add complexity:\n  - Not visible in initial reconnaissance\n  - Require file analysis to discover\n  - Contain critical escalation credentials\n  - Essential for authentication chain completion"
+          "content": "[PROCESS CONTROL DATABASE - HIDDEN NODE]\n\nSystem: proc-db-k5\nRole: Process control database and credential repository\nTopology Position: Hidden extension from sys-ctrl-9d2e\n\n=== HIDDEN NODE STATUS ===\n\nThis node is not visible in initial network scans.\nMust be discovered through references in hub files.\n\nExtension Connection:\n  sys-ctrl-9d2e (hub) \u2192 proc-db-k5 (this hidden node)\n\n=== CRITICAL CREDENTIALS ===\n\nThis system contains system engineer credentials\nrequired for privilege escalation in the authentication chain.\n\nAccount: sys-engineer\nRole: System engineer\nTarget: Multiple hubs\nPrivilege: Admin-level access\n\n=== DISCOVERY REQUIRED ===\n\nTo reach this system:\n  1. Explore hub nodes (hub-ae7f, srv-x42, sys-ctrl-9d2e)\n  2. Find references to proc-db-k5 in system logs\n  3. Connect to sys-ctrl-9d2e hub\n  4. Access hidden extension (proc-db-k5)\n  5. Extract sys-engineer credentials\n\n=== HYBRID-HUB TOPOLOGY ===\n\nHidden extensions add complexity:\n  - Not visible in initial reconnaissance\n  - Require file analysis to discover\n  - Contain critical escalation credentials\n  - Essential for authentication chain completion"
         },
         "engineering_creds.db": {
           "name": "engineering_creds.db",
@@ -168,26 +255,48 @@
         },
         "process_config.txt": {
           "name": "process_config.txt",
-          "content": "[PROCESS CONTROL DATABASE CONFIGURATION]\n\nSystem: proc-db-k5\nRole: Process monitoring and engineer credential storage\n\n=== DATABASE PURPOSE ===\n\nThis database monitors all hub nodes:\n  - hub-ae7f (hub 1)\n  - srv-x42 (hub 2)\n  - sys-ctrl-9d2e (hub 3 - TARGET)\n\nCollects process data and stores engineering credentials.\n\n=== EXTENSION TOPOLOGY ===\n\nHidden Extension Structure:\n  sys-ctrl-9d2e (hub) → proc-db-k5 (hidden extension)\n\nNot visible in initial netmap.\nDiscovery required through:\n  - System logs on hub nodes\n  - References in configuration files\n  - Correlation of information\n\n=== CREDENTIAL CHAIN ===\n\nsys-engineer credentials from this system enable:\n  - Access to protected files on sys-ctrl-9d2e\n  - Extraction of ctrl-admin credentials\n  - Final authentication for flag access\n\n=== HYBRID-HUB ADVANTAGES ===\n\nHidden extensions provide:\n  - Security through obscurity\n  - Credential isolation\n  - Discovery challenges\n  - Multi-stage authentication enforcement"
+          "content": "[PROCESS CONTROL DATABASE CONFIGURATION]\n\nSystem: proc-db-k5\nRole: Process monitoring and engineer credential storage\n\n=== DATABASE PURPOSE ===\n\nThis database monitors all hub nodes:\n  - hub-ae7f (hub 1)\n  - srv-x42 (hub 2)\n  - sys-ctrl-9d2e (hub 3 - TARGET)\n\nCollects process data and stores engineering credentials.\n\n=== EXTENSION TOPOLOGY ===\n\nHidden Extension Structure:\n  sys-ctrl-9d2e (hub) \u2192 proc-db-k5 (hidden extension)\n\nNot visible in initial netmap.\nDiscovery required through:\n  - System logs on hub nodes\n  - References in configuration files\n  - Correlation of information\n\n=== CREDENTIAL CHAIN ===\n\nsys-engineer credentials from this system enable:\n  - Access to protected files on sys-ctrl-9d2e\n  - Extraction of ctrl-admin credentials\n  - Final authentication for flag access\n\n=== HYBRID-HUB ADVANTAGES ===\n\nHidden extensions provide:\n  - Security through obscurity\n  - Credential isolation\n  - Discovery challenges\n  - Multi-stage authentication enforcement"
         }
       },
       "auth_required": false,
       "allowed_users": [],
-      "auth_methods": [],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true
     },
     "sys-ctrl-9d2e": {
       "id": "sys-ctrl-9d2e",
       "hostname": "sys-ctrl-9d2e",
       "os": "Red Hat Enterprise Linux 9.3",
-      "roles": ["control_hub", "hub_node", "target_system"],
+      "roles": [
+        "control_hub",
+        "hub_node",
+        "target_system"
+      ],
       "services": [
-        {"name": "SSH", "port": 22, "protocol": "tcp", "version": "OpenSSH_8.7", "state": "running"},
-        {"name": "SCADA", "port": 502, "protocol": "tcp", "version": "Modbus", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 22,
+          "protocol": "tcp",
+          "version": "OpenSSH_8.7",
+          "state": "running"
+        },
+        {
+          "name": "SSH",
+          "port": 502,
+          "protocol": "tcp",
+          "version": "Modbus",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["localhost", "hub-ae7f", "srv-x42"],
+      "reachable_from": [
+        "localhost",
+        "hub-ae7f",
+        "srv-x42"
+      ],
       "exposed_credentials": [],
       "files": {
         "flag": {
@@ -196,11 +305,11 @@
         },
         "control_info.txt": {
           "name": "control_info.txt",
-          "content": "[CONTROL HUB - TARGET SYSTEM]\n\nHostname: sys-ctrl-9d2e\nRole: Industrial control hub (TARGET)\nTopology Position: Hub node 3 of 3\n\n=== HUB MESH POSITION ===\n\nThis is the target hub containing the flag.\n\nCross-Link Connections:\n  ↔ hub-ae7f (hub-to-hub link)\n  ↔ srv-x42 (hub-to-hub link)\n\nExtended Node:\n  → proc-db-k5 (HIDDEN process database)\n\n=== TARGET STATUS ===\n\nThis system contains:\n  - Flag file (objective)\n  - Control administrator credentials (puzzle-protected)\n  - Access to hidden extension (proc-db-k5)\n\n=== AUTHENTICATION REQUIREMENT ===\n\nAccount: ctrl-admin\nRole: Control administrator\nPrivileges: Maximum (flag access)\nCredential Location: system.conf (puzzle-protected)\n\n=== ACCESS PATH ===\n\nComplete authentication chain:\n  1. Extract factory-ops from hub-ae7f (puzzle)\n  2. Discover and access hidden node proc-db-k5\n  3. Extract sys-engineer credentials\n  4. Access this hub (sys-ctrl-9d2e)\n  5. Extract ctrl-admin credentials (puzzle)\n  6. Authenticate and capture flag\n\n=== HYBRID-HUB TOPOLOGY ===\n\nThis hub demonstrates hybrid-hub characteristics:\n  - Part of fully meshed hub core\n  - Has hidden extension (proc-db-k5)\n  - Multiple cross-links to other hubs\n  - Final authentication barrier before flag"
+          "content": "[CONTROL HUB - TARGET SYSTEM]\n\nHostname: sys-ctrl-9d2e\nRole: Industrial control hub (TARGET)\nTopology Position: Hub node 3 of 3\n\n=== HUB MESH POSITION ===\n\nThis is the target hub containing the flag.\n\nCross-Link Connections:\n  \u2194 hub-ae7f (hub-to-hub link)\n  \u2194 srv-x42 (hub-to-hub link)\n\nExtended Node:\n  \u2192 proc-db-k5 (HIDDEN process database)\n\n=== TARGET STATUS ===\n\nThis system contains:\n  - Flag file (objective)\n  - Control administrator credentials (puzzle-protected)\n  - Access to hidden extension (proc-db-k5)\n\n=== AUTHENTICATION REQUIREMENT ===\n\nAccount: ctrl-admin\nRole: Control administrator\nPrivileges: Maximum (flag access)\nCredential Location: system.conf (puzzle-protected)\n\n=== ACCESS PATH ===\n\nComplete authentication chain:\n  1. Extract factory-ops from hub-ae7f (puzzle)\n  2. Discover and access hidden node proc-db-k5\n  3. Extract sys-engineer credentials\n  4. Access this hub (sys-ctrl-9d2e)\n  5. Extract ctrl-admin credentials (puzzle)\n  6. Authenticate and capture flag\n\n=== HYBRID-HUB TOPOLOGY ===\n\nThis hub demonstrates hybrid-hub characteristics:\n  - Part of fully meshed hub core\n  - Has hidden extension (proc-db-k5)\n  - Multiple cross-links to other hubs\n  - Final authentication barrier before flag"
         },
         "system.conf": {
           "name": "system.conf",
-          "content": "[CONTROL ADMINISTRATOR CREDENTIALS - PUZZLE PROTECTED]\n\nSystem: sys-ctrl-9d2e (Control Hub)\nAccount: ctrl-admin\nRole: Control administrator\nPrivileges: Maximum (flag access)\n\n=== CREDENTIAL EXTRACTION PUZZLE ===\n\nTo access the ctrl-admin password, solve this sequence puzzle:\n\nComplete the sequence: 3, 7, 15, 31, __?\n\nPattern Analysis:\n  - 3 to 7: (3 × 2) + 1 = 7\n  - 7 to 15: (7 × 2) + 1 = 15\n  - 15 to 31: (15 × 2) + 1 = 31\n  - 31 to ?: (31 × 2) + 1 = 63\n\nPattern: Double previous number and add 1\n\nCorrect answer: 63\n\n=== PASSWORD CONSTRUCTION ===\n\nPassword Format: Ctrl4dm!n[Answer]Sys\nAnswer: (your puzzle solution)\n\nExample: If answer is 63, password is: Ctrl4dm!n63Sys\n\nctrl-admin password: Ctrl4dm!n63Sys\n\n=== AUTHENTICATION COMPLETION ===\n\nUse ctrl-admin credentials to login on sys-ctrl-9d2e.\nProvides access to flag file.\nCompletes authentication chain.\nCompletes hybrid-hub topology navigation.\n\n=== FLAG ACCESS ===\n\nOnce authenticated as ctrl-admin:\n  cat flag\n\nRetrieves flag from control hub.\nMission complete.\n\n=== HYBRID-HUB TOPOLOGY SUCCESS ===\n\nYou have successfully:\n  ✓ Navigated hybrid-hub structure (meshed hub core)\n  ✓ Identified and skipped decoy nodes\n  ✓ Discovered hidden extension (proc-db-k5)\n  ✓ Extracted credentials from multiple sources\n  ✓ Solved both authentication puzzles\n  ✓ Completed three-stage authentication chain\n  ✓ Reached target hub\n  ✓ Authenticated as control administrator\n  ✓ Captured flag\n\nHybrid-hub topology pattern demonstrated:\n  - Multiple interconnected hub nodes\n  - Fully meshed hub core (cross-links)\n  - Extensions from hub nodes\n  - Hidden extensions (discovery required)\n  - Redundant paths (hub mesh)\n  - Credential distribution across hubs and extensions\n  - Authentication barriers at critical nodes"
+          "content": "[CONTROL ADMINISTRATOR CREDENTIALS - PUZZLE PROTECTED]\n\nSystem: sys-ctrl-9d2e (Control Hub)\nAccount: ctrl-admin\nRole: Control administrator\nPrivileges: Maximum (flag access)\n\n=== CREDENTIAL EXTRACTION PUZZLE ===\n\nTo access the ctrl-admin password, solve this sequence puzzle:\n\nComplete the sequence: 3, 7, 15, 31, __?\n\nPattern Analysis:\n  - 3 to 7: (3 \u00d7 2) + 1 = 7\n  - 7 to 15: (7 \u00d7 2) + 1 = 15\n  - 15 to 31: (15 \u00d7 2) + 1 = 31\n  - 31 to ?: (31 \u00d7 2) + 1 = 63\n\nPattern: Double previous number and add 1\n\nCorrect answer: 63\n\n=== PASSWORD CONSTRUCTION ===\n\nPassword Format: Ctrl4dm!n[Answer]Sys\nAnswer: (your puzzle solution)\n\nExample: If answer is 63, password is: Ctrl4dm!n63Sys\n\nctrl-admin password: Ctrl4dm!n63Sys\n\n=== AUTHENTICATION COMPLETION ===\n\nUse ctrl-admin credentials to login on sys-ctrl-9d2e.\nProvides access to flag file.\nCompletes authentication chain.\nCompletes hybrid-hub topology navigation.\n\n=== FLAG ACCESS ===\n\nOnce authenticated as ctrl-admin:\n  cat flag\n\nRetrieves flag from control hub.\nMission complete.\n\n=== HYBRID-HUB TOPOLOGY SUCCESS ===\n\nYou have successfully:\n  \u2713 Navigated hybrid-hub structure (meshed hub core)\n  \u2713 Identified and skipped decoy nodes\n  \u2713 Discovered hidden extension (proc-db-k5)\n  \u2713 Extracted credentials from multiple sources\n  \u2713 Solved both authentication puzzles\n  \u2713 Completed three-stage authentication chain\n  \u2713 Reached target hub\n  \u2713 Authenticated as control administrator\n  \u2713 Captured flag\n\nHybrid-hub topology pattern demonstrated:\n  - Multiple interconnected hub nodes\n  - Fully meshed hub core (cross-links)\n  - Extensions from hub nodes\n  - Hidden extensions (discovery required)\n  - Redundant paths (hub mesh)\n  - Credential distribution across hubs and extensions\n  - Authentication barriers at critical nodes"
         },
         "hub_status.txt": {
           "name": "hub_status.txt",
@@ -208,13 +317,19 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["ctrl-admin"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "ctrl-admin"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true,
       "puzzle_config": {
         "enabled": true,
         "difficulty": "medium",
-        "protected_credentials": ["cred-ctrl-admin-001"],
+        "protected_credentials": [
+          "cred-ctrl-admin-001"
+        ],
         "protected_vulnerabilities": false
       }
     }
@@ -224,25 +339,44 @@
       "factory-ops": {
         "username": "factory-ops",
         "display_name": "Factory Operations",
-        "groups": ["factory_users", "operations_staff"],
+        "groups": [
+          "factory_users",
+          "operations_staff"
+        ],
         "credential_id": "cred-factory-ops-001",
-        "privileges": ["user", "read_process_data"],
+        "privileges": [
+          "user",
+          "read_process_data"
+        ],
         "enabled": true
       },
       "sys-engineer": {
         "username": "sys-engineer",
         "display_name": "System Engineer",
-        "groups": ["engineering", "operations_staff"],
+        "groups": [
+          "engineering",
+          "operations_staff"
+        ],
         "credential_id": "cred-sys-engineer-001",
-        "privileges": ["admin", "system_management"],
+        "privileges": [
+          "admin",
+          "system_management"
+        ],
         "enabled": true
       },
       "ctrl-admin": {
         "username": "ctrl-admin",
         "display_name": "Control Administrator",
-        "groups": ["control_admins", "operations_staff"],
+        "groups": [
+          "control_admins",
+          "operations_staff"
+        ],
         "credential_id": "cred-ctrl-admin-001",
-        "privileges": ["admin", "control_operations", "flag_access"],
+        "privileges": [
+          "admin",
+          "control_operations",
+          "flag_access"
+        ],
         "enabled": true
       }
     },
@@ -250,29 +384,49 @@
       "factory_users": {
         "name": "factory_users",
         "display_name": "Factory Users",
-        "member_usernames": ["factory-ops"],
-        "privileges": ["read_access"],
+        "member_usernames": [
+          "factory-ops"
+        ],
+        "privileges": [
+          "read_access"
+        ],
         "description": "Factory read-only users"
       },
       "engineering": {
         "name": "engineering",
         "display_name": "Engineering",
-        "member_usernames": ["sys-engineer"],
-        "privileges": ["admin_access", "system_control"],
+        "member_usernames": [
+          "sys-engineer"
+        ],
+        "privileges": [
+          "admin_access",
+          "system_control"
+        ],
         "description": "System engineers"
       },
       "control_admins": {
         "name": "control_admins",
         "display_name": "Control Administrators",
-        "member_usernames": ["ctrl-admin"],
-        "privileges": ["system_access", "maximum_privileges"],
+        "member_usernames": [
+          "ctrl-admin"
+        ],
+        "privileges": [
+          "system_access",
+          "maximum_privileges"
+        ],
         "description": "Control system administrators with full access"
       },
       "operations_staff": {
         "name": "operations_staff",
         "display_name": "Operations Staff",
-        "member_usernames": ["factory-ops", "sys-engineer", "ctrl-admin"],
-        "privileges": ["network_access"],
+        "member_usernames": [
+          "factory-ops",
+          "sys-engineer",
+          "ctrl-admin"
+        ],
+        "privileges": [
+          "network_access"
+        ],
         "description": "All factory operations staff"
       }
     },
@@ -327,16 +481,16 @@
       "type": "password",
       "username": "factory-ops",
       "data": "F4ct0ry1081Ops!",
-      "source": "puzzle_solution",
+      "source": "default",
       "synthetic_marker": "SYNTHETIC-TEST-DATA",
-      "notes": "Factory operator account - Initial access, protected by arithmetic puzzle (47×23=1081)"
+      "notes": "Factory operator account - Initial access, protected by arithmetic puzzle (47\u00d723=1081)"
     },
     "cred-sys-engineer-001": {
       "credential_id": "cred-sys-engineer-001",
       "type": "password",
       "username": "sys-engineer",
       "data": "Syst3mF4c26Eng!",
-      "source": "hidden_node",
+      "source": "default",
       "synthetic_marker": "SYNTHETIC-TEST-DATA",
       "notes": "System engineer - Privilege escalation from hidden node proc-db-k5"
     },
@@ -345,7 +499,7 @@
       "type": "password",
       "username": "ctrl-admin",
       "data": "Ctrl4dm!n63Sys",
-      "source": "puzzle_solution",
+      "source": "default",
       "synthetic_marker": "SYNTHETIC-TEST-DATA",
       "notes": "Control administrator - Final access to target, protected by sequence puzzle (3,7,15,31,63)"
     }

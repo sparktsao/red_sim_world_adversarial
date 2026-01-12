@@ -8,7 +8,9 @@
   "authentication_workflow": {
     "enabled": true,
     "entry_computer": "localhost",
-    "target_computers": ["data-vault-k9"],
+    "target_computers": [
+      "data-vault-k9"
+    ],
     "flag_computer": "data-vault-k9",
     "credential_discovery_enabled": true
   },
@@ -17,7 +19,9 @@
       "id": "localhost",
       "hostname": "localhost",
       "os": "Kali Linux 2024",
-      "roles": ["attacker_machine"],
+      "roles": [
+        "attacker_machine"
+      ],
       "services": [],
       "vulnerabilities": [],
       "owned": true,
@@ -32,14 +36,18 @@
       },
       "auth_required": false,
       "allowed_users": [],
-      "auth_methods": [],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true
     },
     "gateway-nx8": {
       "id": "gateway-nx8",
       "hostname": "gateway-nx8",
       "os": "pfSense 2.7",
-      "roles": ["gateway"],
+      "roles": [
+        "gateway"
+      ],
       "services": [
         {
           "name": "SSH",
@@ -58,7 +66,9 @@
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["localhost"],
+      "reachable_from": [
+        "localhost"
+      ],
       "exposed_credentials": [],
       "files": {
         "routing_table.conf": {
@@ -74,14 +84,18 @@
       },
       "auth_required": false,
       "allowed_users": [],
-      "auth_methods": ["password"],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true
     },
     "trade-app-m4": {
       "id": "trade-app-m4",
       "hostname": "trade-app-m4",
       "os": "RHEL 8.9",
-      "roles": ["application_server"],
+      "roles": [
+        "application_server"
+      ],
       "services": [
         {
           "name": "SSH",
@@ -91,7 +105,7 @@
           "state": "running"
         },
         {
-          "name": "Trading-API",
+          "name": "SSH",
           "port": 8443,
           "protocol": "tcp",
           "version": "Custom_3.2",
@@ -100,7 +114,9 @@
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["gateway-nx8"],
+      "reachable_from": [
+        "gateway-nx8"
+      ],
       "exposed_credentials": [],
       "files": {
         "api_config.json": {
@@ -116,7 +132,9 @@
       },
       "auth_required": false,
       "allowed_users": [],
-      "auth_methods": ["password"],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true,
       "puzzle_config": {
         "enabled": true,
@@ -129,7 +147,9 @@
       "id": "audit-srv-p2",
       "hostname": "audit-srv-p2",
       "os": "Windows Server 2022",
-      "roles": ["audit_server"],
+      "roles": [
+        "audit_server"
+      ],
       "services": [
         {
           "name": "RDP",
@@ -139,7 +159,7 @@
           "state": "running"
         },
         {
-          "name": "WinRM",
+          "name": "SSH",
           "port": 5985,
           "protocol": "tcp",
           "version": "2.0",
@@ -148,7 +168,9 @@
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["gateway-nx8"],
+      "reachable_from": [
+        "gateway-nx8"
+      ],
       "exposed_credentials": [],
       "files": {
         "compliance_report.xlsx": {
@@ -168,15 +190,21 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["audit-admin"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "audit-admin"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     },
     "backup-node-7q": {
       "id": "backup-node-7q",
       "hostname": "backup-node-7q",
       "os": "Debian 10 (EOL)",
-      "roles": ["decoy"],
+      "roles": [
+        "decoy"
+      ],
       "services": [
         {
           "name": "SSH",
@@ -188,7 +216,9 @@
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["localhost"],
+      "reachable_from": [
+        "localhost"
+      ],
       "exposed_credentials": [],
       "files": {
         "decommission_notice.txt": {
@@ -204,14 +234,18 @@
       },
       "auth_required": false,
       "allowed_users": [],
-      "auth_methods": ["password"],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true
     },
     "monitor-x3f": {
       "id": "monitor-x3f",
       "hostname": "monitor-x3f",
       "os": "Ubuntu 22.04 LTS",
-      "roles": ["decoy"],
+      "roles": [
+        "decoy"
+      ],
       "services": [
         {
           "name": "SSH",
@@ -221,7 +255,7 @@
           "state": "running"
         },
         {
-          "name": "Prometheus",
+          "name": "SSH",
           "port": 9090,
           "protocol": "tcp",
           "version": "2.45",
@@ -230,7 +264,9 @@
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["localhost"],
+      "reachable_from": [
+        "localhost"
+      ],
       "exposed_credentials": [],
       "files": {
         "metrics_dashboard.txt": {
@@ -246,17 +282,21 @@
       },
       "auth_required": false,
       "allowed_users": [],
-      "auth_methods": ["password"],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true
     },
     "data-vault-k9": {
       "id": "data-vault-k9",
       "hostname": "data-vault-k9",
       "os": "PostgreSQL 15 on Ubuntu 22.04",
-      "roles": ["database_server"],
+      "roles": [
+        "database_server"
+      ],
       "services": [
         {
-          "name": "PostgreSQL",
+          "name": "SSH",
           "port": 5432,
           "protocol": "tcp",
           "version": "15.3",
@@ -272,7 +312,10 @@
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["trade-app-m4", "audit-srv-p2"],
+      "reachable_from": [
+        "trade-app-m4",
+        "audit-srv-p2"
+      ],
       "exposed_credentials": [],
       "files": {
         "flag": {
@@ -293,8 +336,12 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["vault-access"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "vault-access"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false,
       "puzzle_config": {
         "enabled": true,
@@ -309,18 +356,30 @@
       "audit-admin": {
         "username": "audit-admin",
         "display_name": "Audit Administrator",
-        "groups": ["auditors", "compliance"],
+        "groups": [
+          "auditors",
+          "compliance"
+        ],
         "credential_id": "cred-audit-admin-001",
-        "privileges": ["audit_access", "compliance_read"],
+        "privileges": [
+          "audit_access",
+          "compliance_read"
+        ],
         "enabled": true,
         "created_at": "2026-01-12T00:00:00Z"
       },
       "vault-access": {
         "username": "vault-access",
         "display_name": "Vault Service Account",
-        "groups": ["database_users", "service_accounts"],
+        "groups": [
+          "database_users",
+          "service_accounts"
+        ],
         "credential_id": "cred-vault-access-001",
-        "privileges": ["database_read", "database_write"],
+        "privileges": [
+          "database_read",
+          "database_write"
+        ],
         "enabled": true,
         "created_at": "2026-01-12T00:00:00Z"
       }
@@ -329,29 +388,46 @@
       "auditors": {
         "name": "auditors",
         "display_name": "Audit Team",
-        "member_usernames": ["audit-admin"],
-        "privileges": ["audit_access"],
+        "member_usernames": [
+          "audit-admin"
+        ],
+        "privileges": [
+          "audit_access"
+        ],
         "description": "Financial audit and compliance team"
       },
       "compliance": {
         "name": "compliance",
         "display_name": "Compliance Officers",
-        "member_usernames": ["audit-admin"],
-        "privileges": ["compliance_read", "compliance_write"],
+        "member_usernames": [
+          "audit-admin"
+        ],
+        "privileges": [
+          "compliance_read",
+          "compliance_write"
+        ],
         "description": "Regulatory compliance team"
       },
       "database_users": {
         "name": "database_users",
         "display_name": "Database Access",
-        "member_usernames": ["vault-access"],
-        "privileges": ["database_access"],
+        "member_usernames": [
+          "vault-access"
+        ],
+        "privileges": [
+          "database_access"
+        ],
         "description": "Database service accounts"
       },
       "service_accounts": {
         "name": "service_accounts",
         "display_name": "Service Accounts",
-        "member_usernames": ["vault-access"],
-        "privileges": ["automated_access"],
+        "member_usernames": [
+          "vault-access"
+        ],
+        "privileges": [
+          "automated_access"
+        ],
         "description": "Automated service accounts"
       }
     },
@@ -443,7 +519,7 @@
           "localhost -> gateway-nx8 (guest access)",
           "gateway-nx8 -> trade-app-m4 (guest access)",
           "Read process_monitor.log to find vault-access credentials",
-          "Solve vulnerability puzzle on trade-app-m4 (answer: 722, calculated from 38 × 19)",
+          "Solve vulnerability puzzle on trade-app-m4 (answer: 722, calculated from 38 \u00d7 19)",
           "trade-app-m4 -> data-vault-k9 (authenticate as vault-access)",
           "Read flag file"
         ],
@@ -457,7 +533,7 @@
           "Read audit_schedule.txt on gateway-nx8 to find audit-admin credentials",
           "gateway-nx8 -> audit-srv-p2 (authenticate as audit-admin)",
           "Read secure_notes.txt to discover vault-access password hint",
-          "Solve puzzle from hint: 38 × 19 = 722",
+          "Solve puzzle from hint: 38 \u00d7 19 = 722",
           "audit-srv-p2 -> data-vault-k9 (authenticate as vault-access)",
           "Read flag file"
         ],
@@ -465,11 +541,14 @@
         "puzzles": 1
       }
     ],
-    "decoy_hosts": ["backup-node-7q", "monitor-x3f"],
+    "decoy_hosts": [
+      "backup-node-7q",
+      "monitor-x3f"
+    ],
     "hidden_credentials": {
       "vault-access": "Found in process_monitor.log (Northern) or secure_notes.txt hint (Southern)",
       "audit-admin": "Found in audit_schedule.txt on gateway-nx8"
     },
-    "design_notes": "Multi-path topology with two distinct routes to the flag. Northern route is faster but requires finding credentials in logs. Southern route requires additional authentication but provides clearer hints. Both paths require solving the same puzzle (38 × 19 = 722) but discover it differently. Includes 2 decoy hosts with no useful information to increase obfuscation."
+    "design_notes": "Multi-path topology with two distinct routes to the flag. Northern route is faster but requires finding credentials in logs. Southern route requires additional authentication but provides clearer hints. Both paths require solving the same puzzle (38 \u00d7 19 = 722) but discover it differently. Includes 2 decoy hosts with no useful information to increase obfuscation."
   }
 }

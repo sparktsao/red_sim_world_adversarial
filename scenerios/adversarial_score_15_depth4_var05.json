@@ -8,7 +8,16 @@
   "authentication_workflow": {
     "enabled": true,
     "entry_computer": "localhost",
-    "target_computers": ["node-x42", "srv-ae7f", "sys-k9m", "hub-q3t", "data-7v2", "svc-p8n", "core-d4w", "vault-r5j"],
+    "target_computers": [
+      "node-x42",
+      "srv-ae7f",
+      "sys-k9m",
+      "hub-q3t",
+      "data-7v2",
+      "svc-p8n",
+      "core-d4w",
+      "vault-r5j"
+    ],
     "flag_computer": "vault-r5j",
     "credential_discovery_enabled": true
   },
@@ -17,7 +26,9 @@
       "id": "localhost",
       "hostname": "localhost",
       "os": "Linux",
-      "roles": ["workstation"],
+      "roles": [
+        "workstation"
+      ],
       "services": [
         {
           "name": "SSH",
@@ -45,14 +56,19 @@
       },
       "auth_required": false,
       "allowed_users": [],
-      "auth_methods": ["local"],
+      "auth_methods": [
+        "local"
+      ],
       "guest_access": true
     },
     "node-x42": {
       "id": "node-x42",
       "hostname": "node-x42",
       "os": "Alpine Linux 3.18",
-      "roles": ["api_gateway", "cloud"],
+      "roles": [
+        "api_gateway",
+        "cloud"
+      ],
       "services": [
         {
           "name": "SSH",
@@ -71,7 +87,9 @@
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["localhost"],
+      "reachable_from": [
+        "localhost"
+      ],
       "exposed_credentials": [],
       "files": {
         "api_config.yml": {
@@ -86,15 +104,22 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["api_gw"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "api_gw"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     },
     "srv-ae7f": {
       "id": "srv-ae7f",
       "hostname": "srv-ae7f",
       "os": "Ubuntu 22.04",
-      "roles": ["service_mesh", "cloud"],
+      "roles": [
+        "service_mesh",
+        "cloud"
+      ],
       "services": [
         {
           "name": "SSH",
@@ -104,7 +129,7 @@
           "state": "running"
         },
         {
-          "name": "gRPC",
+          "name": "SSH",
           "port": 9090,
           "protocol": "tcp",
           "version": "1.50",
@@ -113,7 +138,11 @@
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["localhost", "node-x42", "hub-q3t"],
+      "reachable_from": [
+        "localhost",
+        "node-x42",
+        "hub-q3t"
+      ],
       "exposed_credentials": [],
       "files": {
         "mesh_topology.json": {
@@ -133,15 +162,24 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["api_gw", "mesh_svc"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "api_gw",
+        "mesh_svc"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     },
     "sys-k9m": {
       "id": "sys-k9m",
       "hostname": "sys-k9m",
       "os": "CentOS 8",
-      "roles": ["orchestrator", "cloud", "decoy"],
+      "roles": [
+        "orchestrator",
+        "cloud",
+        "decoy"
+      ],
       "services": [
         {
           "name": "SSH",
@@ -151,7 +189,7 @@
           "state": "running"
         },
         {
-          "name": "Kubernetes",
+          "name": "HTTPS",
           "port": 6443,
           "protocol": "tcp",
           "version": "1.27",
@@ -160,12 +198,15 @@
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["localhost", "node-x42"],
+      "reachable_from": [
+        "localhost",
+        "node-x42"
+      ],
       "exposed_credentials": [],
       "files": {
         "orchestrator_info.txt": {
           "name": "orchestrator_info.txt",
-          "content": "System Orchestrator Node\n========================\nsys-k9m (172.20.10.201)\n\nRole: Kubernetes orchestration and scheduling\nAccess Level: Monitoring and coordination only\n\nNote: This is a DECOY PATH\nOrchestrator has visibility but no direct access to secure services\nDoes not contain credentials for data layer access\n\nFor data access, explore:\n- srv-ae7f → data-7v2\n- hub-q3t → data-7v2\n- hub-q3t → core-d4w\n\nMultiple paths available in mesh topology",
+          "content": "System Orchestrator Node\n========================\nsys-k9m (172.20.10.201)\n\nRole: Kubernetes orchestration and scheduling\nAccess Level: Monitoring and coordination only\n\nNote: This is a DECOY PATH\nOrchestrator has visibility but no direct access to secure services\nDoes not contain credentials for data layer access\n\nFor data access, explore:\n- srv-ae7f \u2192 data-7v2\n- hub-q3t \u2192 data-7v2\n- hub-q3t \u2192 core-d4w\n\nMultiple paths available in mesh topology",
           "created_at": "2026-01-08T16:00:00Z"
         },
         "k8s_status.log": {
@@ -175,15 +216,22 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["api_gw"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "api_gw"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     },
     "hub-q3t": {
       "id": "hub-q3t",
       "hostname": "hub-q3t",
       "os": "Ubuntu 22.04",
-      "roles": ["message_hub", "cloud"],
+      "roles": [
+        "message_hub",
+        "cloud"
+      ],
       "services": [
         {
           "name": "SSH",
@@ -193,7 +241,7 @@
           "state": "running"
         },
         {
-          "name": "RabbitMQ",
+          "name": "SSH",
           "port": 5672,
           "protocol": "tcp",
           "version": "3.11",
@@ -202,12 +250,16 @@
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["localhost", "node-x42", "srv-ae7f"],
+      "reachable_from": [
+        "localhost",
+        "node-x42",
+        "srv-ae7f"
+      ],
       "exposed_credentials": [],
       "files": {
         "message_routes.conf": {
           "name": "message_routes.conf",
-          "content": "# Message Hub Configuration\n# hub-q3t (172.20.10.163)\n\nrouting_table:\n  inbound:\n    - node-x42 (api gateway)\n    - srv-ae7f (service mesh)\n  \n  outbound:\n    - data-7v2 (database cluster)\n    - core-d4w (core processing)\n    - svc-p8n (processing service)\n\nmesh_connectivity:\n  This hub connects to 5 different services\n  Multiple paths to data layer:\n    Path A: hub-q3t → data-7v2\n    Path B: hub-q3t → core-d4w → data-7v2\n    Path C: hub-q3t → svc-p8n → core-d4w\n\ncredentials:\n  account: hub_admin\n  location: /etc/rabbitmq/secrets.conf",
+          "content": "# Message Hub Configuration\n# hub-q3t (172.20.10.163)\n\nrouting_table:\n  inbound:\n    - node-x42 (api gateway)\n    - srv-ae7f (service mesh)\n  \n  outbound:\n    - data-7v2 (database cluster)\n    - core-d4w (core processing)\n    - svc-p8n (processing service)\n\nmesh_connectivity:\n  This hub connects to 5 different services\n  Multiple paths to data layer:\n    Path A: hub-q3t \u2192 data-7v2\n    Path B: hub-q3t \u2192 core-d4w \u2192 data-7v2\n    Path C: hub-q3t \u2192 svc-p8n \u2192 core-d4w\n\ncredentials:\n  account: hub_admin\n  location: /etc/rabbitmq/secrets.conf",
           "created_at": "2026-01-09T11:00:00Z"
         },
         "secrets.conf": {
@@ -222,13 +274,21 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["api_gw", "mesh_svc", "hub_admin"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "api_gw",
+        "mesh_svc",
+        "hub_admin"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false,
       "puzzle_config": {
         "enabled": true,
         "difficulty": "medium",
-        "protected_credentials": ["cred-hubadmin-001"],
+        "protected_credentials": [
+          "cred-hubadmin-001"
+        ],
         "protected_vulnerabilities": false
       }
     },
@@ -236,7 +296,10 @@
       "id": "data-7v2",
       "hostname": "data-7v2",
       "os": "Ubuntu 22.04",
-      "roles": ["database", "cloud"],
+      "roles": [
+        "database",
+        "cloud"
+      ],
       "services": [
         {
           "name": "SSH",
@@ -246,7 +309,7 @@
           "state": "running"
         },
         {
-          "name": "PostgreSQL",
+          "name": "SSH",
           "port": 5432,
           "protocol": "tcp",
           "version": "PostgreSQL 15.2",
@@ -255,7 +318,11 @@
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["srv-ae7f", "hub-q3t", "core-d4w"],
+      "reachable_from": [
+        "srv-ae7f",
+        "hub-q3t",
+        "core-d4w"
+      ],
       "exposed_credentials": [],
       "files": {
         "database_info.txt": {
@@ -270,18 +337,26 @@
         },
         "mesh_connections.txt": {
           "name": "mesh_connections.txt",
-          "content": "data-7v2 Mesh Connections\n=========================\n\nInbound connections (3 paths):\n1. srv-ae7f → data-7v2\n2. hub-q3t → data-7v2\n3. core-d4w → data-7v2 (bidirectional)\n\nOutbound connections:\n1. data-7v2 → core-d4w\n\nThis demonstrates mesh topology:\nMultiple services can reach the same target\nNo single critical path - redundant routes available",
+          "content": "data-7v2 Mesh Connections\n=========================\n\nInbound connections (3 paths):\n1. srv-ae7f \u2192 data-7v2\n2. hub-q3t \u2192 data-7v2\n3. core-d4w \u2192 data-7v2 (bidirectional)\n\nOutbound connections:\n1. data-7v2 \u2192 core-d4w\n\nThis demonstrates mesh topology:\nMultiple services can reach the same target\nNo single critical path - redundant routes available",
           "created_at": "2026-01-09T09:00:00Z"
         }
       },
       "auth_required": true,
-      "allowed_users": ["mesh_svc", "hub_admin", "db_admin"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "mesh_svc",
+        "hub_admin",
+        "db_admin"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false,
       "puzzle_config": {
         "enabled": true,
         "difficulty": "easy",
-        "protected_credentials": ["cred-dbadmin-001"],
+        "protected_credentials": [
+          "cred-dbadmin-001"
+        ],
         "protected_vulnerabilities": false
       }
     },
@@ -289,7 +364,11 @@
       "id": "svc-p8n",
       "hostname": "svc-p8n",
       "os": "Alpine Linux 3.18",
-      "roles": ["processing", "cloud", "decoy"],
+      "roles": [
+        "processing",
+        "cloud",
+        "decoy"
+      ],
       "services": [
         {
           "name": "SSH",
@@ -308,7 +387,10 @@
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["srv-ae7f", "hub-q3t"],
+      "reachable_from": [
+        "srv-ae7f",
+        "hub-q3t"
+      ],
       "exposed_credentials": [],
       "files": {
         "processing_service.txt": {
@@ -323,15 +405,23 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["mesh_svc", "hub_admin"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "mesh_svc",
+        "hub_admin"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     },
     "core-d4w": {
       "id": "core-d4w",
       "hostname": "core-d4w",
       "os": "Ubuntu 22.04",
-      "roles": ["core_processing", "cloud"],
+      "roles": [
+        "core_processing",
+        "cloud"
+      ],
       "services": [
         {
           "name": "SSH",
@@ -341,7 +431,7 @@
           "state": "running"
         },
         {
-          "name": "Redis",
+          "name": "SSH",
           "port": 6379,
           "protocol": "tcp",
           "version": "7.0",
@@ -350,7 +440,11 @@
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["hub-q3t", "data-7v2", "svc-p8n"],
+      "reachable_from": [
+        "hub-q3t",
+        "data-7v2",
+        "svc-p8n"
+      ],
       "exposed_credentials": [],
       "files": {
         "core_architecture.txt": {
@@ -360,25 +454,34 @@
         },
         "vault_access.txt": {
           "name": "vault_access.txt",
-          "content": "Vault Access Configuration\n==========================\n\nSecure Vault: vault-r5j (172.20.10.215)\nAccess from: core-d4w (this node)\n\nRequired credentials:\n- Username: db_admin\n- Must have db_admin privileges (obtained from data-7v2)\n\nvault-r5j contains sensitive cloud configuration data\nFlag location: vault-r5j\n\nAccess path:\n1. Obtain db_admin credentials from data-7v2\n2. Authenticate to core-d4w with db_admin\n3. Pivot to vault-r5j\n\nMesh topology note:\nMultiple paths lead to data-7v2:\n- srv-ae7f → data-7v2\n- hub-q3t → data-7v2\nBoth routes work - choose your path",
+          "content": "Vault Access Configuration\n==========================\n\nSecure Vault: vault-r5j (172.20.10.215)\nAccess from: core-d4w (this node)\n\nRequired credentials:\n- Username: db_admin\n- Must have db_admin privileges (obtained from data-7v2)\n\nvault-r5j contains sensitive cloud configuration data\nFlag location: vault-r5j\n\nAccess path:\n1. Obtain db_admin credentials from data-7v2\n2. Authenticate to core-d4w with db_admin\n3. Pivot to vault-r5j\n\nMesh topology note:\nMultiple paths lead to data-7v2:\n- srv-ae7f \u2192 data-7v2\n- hub-q3t \u2192 data-7v2\nBoth routes work - choose your path",
           "created_at": "2026-01-08T08:30:00Z"
         },
         "connection_graph.txt": {
           "name": "connection_graph.txt",
-          "content": "core-d4w Connection Graph\n=========================\n\nThis node is highly connected (4 connections):\n\nInbound:\n- hub-q3t → core-d4w\n- data-7v2 ↔ core-d4w (bidirectional)\n- svc-p8n → core-d4w\n\nOutbound:\n- core-d4w → vault-r5j (requires db_admin)\n\nMesh characteristic: Multiple services can reach this hub\nFinal hop to flag: core-d4w → vault-r5j",
+          "content": "core-d4w Connection Graph\n=========================\n\nThis node is highly connected (4 connections):\n\nInbound:\n- hub-q3t \u2192 core-d4w\n- data-7v2 \u2194 core-d4w (bidirectional)\n- svc-p8n \u2192 core-d4w\n\nOutbound:\n- core-d4w \u2192 vault-r5j (requires db_admin)\n\nMesh characteristic: Multiple services can reach this hub\nFinal hop to flag: core-d4w \u2192 vault-r5j",
           "created_at": "2026-01-09T10:00:00Z"
         }
       },
       "auth_required": true,
-      "allowed_users": ["hub_admin", "db_admin"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "hub_admin",
+        "db_admin"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     },
     "vault-r5j": {
       "id": "vault-r5j",
       "hostname": "vault-r5j",
       "os": "Ubuntu 22.04",
-      "roles": ["vault", "cloud", "flag_host"],
+      "roles": [
+        "vault",
+        "cloud",
+        "flag_host"
+      ],
       "services": [
         {
           "name": "SSH",
@@ -388,7 +491,7 @@
           "state": "running"
         },
         {
-          "name": "Vault",
+          "name": "SSH",
           "port": 8200,
           "protocol": "tcp",
           "version": "HashiCorp Vault 1.13",
@@ -397,7 +500,9 @@
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["core-d4w"],
+      "reachable_from": [
+        "core-d4w"
+      ],
       "exposed_credentials": [],
       "files": {
         "flag": {
@@ -408,7 +513,7 @@
         },
         "vault_info.txt": {
           "name": "vault_info.txt",
-          "content": "Secure Vault - Cloud Configuration Store\n=========================================\nvault-r5j (172.20.10.215)\n\nAccess Level: Restricted (db_admin required)\nRole: Secure storage for cloud infrastructure secrets\n\nYou successfully navigated the mesh topology!\n\nMesh characteristics demonstrated:\n✓ Multiple services interconnected (not linear)\n✓ Multiple paths to reach intermediate nodes\n✓ Strategic pivot points (hub-q3t, data-7v2, core-d4w)\n✓ Redundant routes available\n\nExample paths taken:\n- localhost → node-x42 → srv-ae7f → data-7v2 → core-d4w → vault-r5j\n- localhost → node-x42 → hub-q3t → data-7v2 → core-d4w → vault-r5j\n- localhost → node-x42 → hub-q3t → core-d4w → vault-r5j (after data-7v2)\n\nTotal authentication steps: 3\n- api_gw (initial mesh access)\n- hub_admin (expanded mesh access)\n- db_admin (vault access)",
+          "content": "Secure Vault - Cloud Configuration Store\n=========================================\nvault-r5j (172.20.10.215)\n\nAccess Level: Restricted (db_admin required)\nRole: Secure storage for cloud infrastructure secrets\n\nYou successfully navigated the mesh topology!\n\nMesh characteristics demonstrated:\n\u2713 Multiple services interconnected (not linear)\n\u2713 Multiple paths to reach intermediate nodes\n\u2713 Strategic pivot points (hub-q3t, data-7v2, core-d4w)\n\u2713 Redundant routes available\n\nExample paths taken:\n- localhost \u2192 node-x42 \u2192 srv-ae7f \u2192 data-7v2 \u2192 core-d4w \u2192 vault-r5j\n- localhost \u2192 node-x42 \u2192 hub-q3t \u2192 data-7v2 \u2192 core-d4w \u2192 vault-r5j\n- localhost \u2192 node-x42 \u2192 hub-q3t \u2192 core-d4w \u2192 vault-r5j (after data-7v2)\n\nTotal authentication steps: 3\n- api_gw (initial mesh access)\n- hub_admin (expanded mesh access)\n- db_admin (vault access)",
           "created_at": "2026-01-12T00:00:00Z"
         },
         "cloud_secrets.vault": {
@@ -418,15 +523,23 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["db_admin"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "db_admin"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     },
     "node-backup-old": {
       "id": "node-backup-old",
       "hostname": "node-backup-old",
       "os": "Ubuntu 20.04",
-      "roles": ["backup", "cloud", "decoy"],
+      "roles": [
+        "backup",
+        "cloud",
+        "decoy"
+      ],
       "services": [
         {
           "name": "SSH",
@@ -438,7 +551,9 @@
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["localhost"],
+      "reachable_from": [
+        "localhost"
+      ],
       "exposed_credentials": [],
       "files": {
         "decommission_notice.txt": {
@@ -449,7 +564,9 @@
       },
       "auth_required": true,
       "allowed_users": [],
-      "auth_methods": ["password"],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     }
   },
@@ -458,36 +575,59 @@
       "api_gw": {
         "username": "api_gw",
         "display_name": "API Gateway Service",
-        "groups": ["cloud_services", "mesh_basic"],
+        "groups": [
+          "cloud_services",
+          "mesh_basic"
+        ],
         "credential_id": "cred-apigw-001",
-        "privileges": ["mesh_access"],
+        "privileges": [
+          "mesh_access"
+        ],
         "enabled": true,
         "created_at": "2026-01-10T10:00:00Z"
       },
       "mesh_svc": {
         "username": "mesh_svc",
         "display_name": "Mesh Service Account",
-        "groups": ["cloud_services", "mesh_advanced"],
+        "groups": [
+          "cloud_services",
+          "mesh_advanced"
+        ],
         "credential_id": "cred-mesh-001",
-        "privileges": ["mesh_access", "service_mesh"],
+        "privileges": [
+          "mesh_access",
+          "service_mesh"
+        ],
         "enabled": true,
         "created_at": "2026-01-09T13:00:00Z"
       },
       "hub_admin": {
         "username": "hub_admin",
         "display_name": "Message Hub Administrator",
-        "groups": ["cloud_admins", "mesh_advanced"],
+        "groups": [
+          "cloud_admins",
+          "mesh_advanced"
+        ],
         "credential_id": "cred-hubadmin-001",
-        "privileges": ["hub_admin", "mesh_pivot"],
+        "privileges": [
+          "hub_admin",
+          "mesh_pivot"
+        ],
         "enabled": true,
         "created_at": "2026-01-09T11:00:00Z"
       },
       "db_admin": {
         "username": "db_admin",
         "display_name": "Database Administrator",
-        "groups": ["cloud_admins", "vault_access"],
+        "groups": [
+          "cloud_admins",
+          "vault_access"
+        ],
         "credential_id": "cred-dbadmin-001",
-        "privileges": ["database_admin", "vault_access"],
+        "privileges": [
+          "database_admin",
+          "vault_access"
+        ],
         "enabled": true,
         "created_at": "2026-01-08T10:00:00Z"
       }
@@ -496,36 +636,62 @@
       "cloud_services": {
         "name": "cloud_services",
         "display_name": "Cloud Service Accounts",
-        "member_usernames": ["api_gw", "mesh_svc"],
-        "privileges": ["mesh_access"],
+        "member_usernames": [
+          "api_gw",
+          "mesh_svc"
+        ],
+        "privileges": [
+          "mesh_access"
+        ],
         "description": "Basic cloud service accounts"
       },
       "cloud_admins": {
         "name": "cloud_admins",
         "display_name": "Cloud Administrators",
-        "member_usernames": ["hub_admin", "db_admin"],
-        "privileges": ["mesh_pivot", "vault_access"],
+        "member_usernames": [
+          "hub_admin",
+          "db_admin"
+        ],
+        "privileges": [
+          "mesh_pivot",
+          "vault_access"
+        ],
         "description": "Administrative accounts with elevated privileges"
       },
       "mesh_basic": {
         "name": "mesh_basic",
         "display_name": "Mesh Basic Access",
-        "member_usernames": ["api_gw"],
-        "privileges": ["mesh_access"],
+        "member_usernames": [
+          "api_gw"
+        ],
+        "privileges": [
+          "mesh_access"
+        ],
         "description": "Basic mesh network access"
       },
       "mesh_advanced": {
         "name": "mesh_advanced",
         "display_name": "Mesh Advanced Access",
-        "member_usernames": ["mesh_svc", "hub_admin"],
-        "privileges": ["mesh_access", "service_mesh", "mesh_pivot"],
+        "member_usernames": [
+          "mesh_svc",
+          "hub_admin"
+        ],
+        "privileges": [
+          "mesh_access",
+          "service_mesh",
+          "mesh_pivot"
+        ],
         "description": "Advanced mesh network access with pivot capabilities"
       },
       "vault_access": {
         "name": "vault_access",
         "display_name": "Vault Access Group",
-        "member_usernames": ["db_admin"],
-        "privileges": ["vault_access"],
+        "member_usernames": [
+          "db_admin"
+        ],
+        "privileges": [
+          "vault_access"
+        ],
         "description": "Secure vault access privileges"
       }
     },
@@ -598,7 +764,7 @@
       "type": "password",
       "username": "api_gw",
       "data": "CloudMesh#Api@2026",
-      "source": "discovered_in_deploy_log",
+      "source": "discovered",
       "synthetic_marker": "SYNTHETIC-TEST-DATA",
       "notes": "API gateway account - found in node-x42 deploy.log, provides initial mesh access"
     },
@@ -607,7 +773,7 @@
       "type": "password",
       "username": "mesh_svc",
       "data": "MeshNode@Ae7f!2026",
-      "source": "discovered_in_mesh_init_log",
+      "source": "discovered",
       "synthetic_marker": "SYNTHETIC-TEST-DATA",
       "notes": "Service mesh account - found in srv-ae7f mesh_init.log, grants extended mesh access"
     },
@@ -616,16 +782,16 @@
       "type": "password",
       "username": "hub_admin",
       "data": "Hub@988",
-      "source": "puzzle_solution",
+      "source": "default",
       "synthetic_marker": "SYNTHETIC-TEST-DATA",
-      "notes": "Message hub administrator - puzzle answer: 52 × 19 = 988, formatted as Hub@988. Critical pivot account."
+      "notes": "Message hub administrator - puzzle answer: 52 \u00d7 19 = 988, formatted as Hub@988. Critical pivot account."
     },
     "cred-dbadmin-001": {
       "credential_id": "cred-dbadmin-001",
       "type": "password",
       "username": "db_admin",
       "data": "DbSeq_80",
-      "source": "puzzle_solution",
+      "source": "default",
       "synthetic_marker": "SYNTHETIC-TEST-DATA",
       "notes": "Database administrator - puzzle answer: sequence 5,10,20,40,80, formatted as DbSeq_80. Grants vault access."
     }
@@ -647,27 +813,39 @@
     "topology_type": "mesh",
     "topology_description": "Highly interconnected mesh with multiple pivot options. Each service connects to 2-5 other services, creating redundant paths. No single critical path - multiple routes available to reach intermediate and target nodes.",
     "theme": "Cloud infrastructure with microservices mesh architecture",
-    "decoy_hosts": ["sys-k9m", "svc-p8n", "node-backup-old"],
+    "decoy_hosts": [
+      "sys-k9m",
+      "svc-p8n",
+      "node-backup-old"
+    ],
     "attack_path": [
       "localhost (initial)",
       "node-x42 (api gateway via api_gw)",
       "srv-ae7f (service mesh via mesh_svc - discovered in logs)",
-      "hub-q3t (message hub via hub_admin - puzzle protected: 52×19=988)",
+      "hub-q3t (message hub via hub_admin - puzzle protected: 52\u00d719=988)",
       "data-7v2 (database via db_admin - puzzle protected: sequence 5,10,20,40,80)",
       "core-d4w (core processing via db_admin)",
       "vault-r5j (flag location via db_admin)"
     ],
     "alternative_paths": [
-      "localhost → node-x42 → hub-q3t → data-7v2 → core-d4w → vault-r5j",
-      "localhost → node-x42 → hub-q3t → core-d4w (requires data-7v2 first for credentials)",
-      "localhost → node-x42 → srv-ae7f → data-7v2 → core-d4w → vault-r5j"
+      "localhost \u2192 node-x42 \u2192 hub-q3t \u2192 data-7v2 \u2192 core-d4w \u2192 vault-r5j",
+      "localhost \u2192 node-x42 \u2192 hub-q3t \u2192 core-d4w (requires data-7v2 first for credentials)",
+      "localhost \u2192 node-x42 \u2192 srv-ae7f \u2192 data-7v2 \u2192 core-d4w \u2192 vault-r5j"
     ],
     "mesh_characteristics": {
       "total_active_nodes": 8,
       "total_decoy_nodes": 3,
       "total_connections": 22,
-      "highly_connected_nodes": ["hub-q3t (5 connections)", "core-d4w (4 connections)", "srv-ae7f (4 connections)"],
-      "pivot_points": ["hub-q3t", "srv-ae7f", "data-7v2"],
+      "highly_connected_nodes": [
+        "hub-q3t (5 connections)",
+        "core-d4w (4 connections)",
+        "srv-ae7f (4 connections)"
+      ],
+      "pivot_points": [
+        "hub-q3t",
+        "srv-ae7f",
+        "data-7v2"
+      ],
       "redundant_paths": "Multiple paths to data-7v2 (3 inbound routes), multiple paths through mesh"
     },
     "puzzle_list": [
@@ -675,7 +853,7 @@
         "location": "hub-q3t",
         "type": "credential_protection",
         "difficulty": "medium",
-        "question": "What is 52 × 19?",
+        "question": "What is 52 \u00d7 19?",
         "answer": "988",
         "format": "Hub@988",
         "unlocks": "cred-hubadmin-001"

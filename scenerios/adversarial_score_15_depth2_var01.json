@@ -6,14 +6,19 @@
   "authentication_workflow": {
     "enabled": true,
     "entry_computer": "localhost",
-    "flag_computer": "secure-vault-9c2d"
+    "flag_computer": "secure-vault-9c2d",
+    "target_computers": [
+      "secure-vault-9c2d"
+    ]
   },
   "network": {
     "localhost": {
       "id": "localhost",
       "hostname": "localhost",
       "os": "Kali Linux 2024.1",
-      "roles": ["attacker_machine"],
+      "roles": [
+        "attacker_machine"
+      ],
       "services": [],
       "vulnerabilities": [],
       "owned": true,
@@ -31,21 +36,39 @@
       },
       "auth_required": false,
       "allowed_users": [],
-      "auth_methods": [],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true
     },
     "gw-finance-7a4b": {
       "id": "gw-finance-7a4b",
       "hostname": "gw-finance-7a4b",
       "os": "Windows Server 2019",
-      "roles": ["gateway_server"],
+      "roles": [
+        "gateway_server"
+      ],
       "services": [
-        {"name": "SMB", "port": 445, "protocol": "tcp", "version": "SMBv3", "state": "running"},
-        {"name": "RDP", "port": 3389, "protocol": "tcp", "version": "10.0", "state": "running"}
+        {
+          "name": "SMB",
+          "port": 445,
+          "protocol": "tcp",
+          "version": "SMBv3",
+          "state": "running"
+        },
+        {
+          "name": "RDP",
+          "port": 3389,
+          "protocol": "tcp",
+          "version": "10.0",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["localhost"],
+      "reachable_from": [
+        "localhost"
+      ],
       "exposed_credentials": [],
       "files": {
         "system_config.ini": {
@@ -62,13 +85,20 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["finops", "vault-admin"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "finops",
+        "vault-admin"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false,
       "puzzle_config": {
         "enabled": true,
         "difficulty": "medium",
-        "protected_credentials": ["cred-vault-admin-001"],
+        "protected_credentials": [
+          "cred-vault-admin-001"
+        ],
         "protected_vulnerabilities": false
       }
     },
@@ -76,14 +106,30 @@
       "id": "secure-vault-9c2d",
       "hostname": "secure-vault-9c2d",
       "os": "Ubuntu 22.04 LTS (Hardened)",
-      "roles": ["vault_server"],
+      "roles": [
+        "vault_server"
+      ],
       "services": [
-        {"name": "SSH", "port": 22, "protocol": "tcp", "version": "OpenSSH_8.9", "state": "running"},
-        {"name": "Vault", "port": 8200, "protocol": "tcp", "version": "1.15.0", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 22,
+          "protocol": "tcp",
+          "version": "OpenSSH_8.9",
+          "state": "running"
+        },
+        {
+          "name": "SSH",
+          "port": 8200,
+          "protocol": "tcp",
+          "version": "1.15.0",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["gw-finance-7a4b"],
+      "reachable_from": [
+        "gw-finance-7a4b"
+      ],
       "exposed_credentials": [],
       "files": {
         "flag": {
@@ -100,8 +146,13 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["vault-admin"],
-      "auth_methods": ["password", "key"],
+      "allowed_users": [
+        "vault-admin"
+      ],
+      "auth_methods": [
+        "password",
+        "key"
+      ],
       "guest_access": false,
       "puzzle_config": {
         "enabled": true,
@@ -114,13 +165,23 @@
       "id": "decoy-backup-old",
       "hostname": "decoy-backup-old",
       "os": "Windows Server 2016",
-      "roles": ["backup_server"],
+      "roles": [
+        "backup_server"
+      ],
       "services": [
-        {"name": "SMB", "port": 445, "protocol": "tcp", "version": "SMBv2", "state": "running"}
+        {
+          "name": "SMB",
+          "port": 445,
+          "protocol": "tcp",
+          "version": "SMBv2",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["localhost"],
+      "reachable_from": [
+        "localhost"
+      ],
       "exposed_credentials": [],
       "files": {
         "README.txt": {
@@ -134,21 +195,39 @@
       },
       "auth_required": false,
       "allowed_users": [],
-      "auth_methods": [],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true
     },
     "srv-monitoring-x9f": {
       "id": "srv-monitoring-x9f",
       "hostname": "srv-monitoring-x9f",
       "os": "Ubuntu 20.04 LTS",
-      "roles": ["monitoring_server"],
+      "roles": [
+        "monitoring_server"
+      ],
       "services": [
-        {"name": "SSH", "port": 22, "protocol": "tcp", "version": "OpenSSH_8.2", "state": "running"},
-        {"name": "Prometheus", "port": 9090, "protocol": "tcp", "version": "2.40", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 22,
+          "protocol": "tcp",
+          "version": "OpenSSH_8.2",
+          "state": "running"
+        },
+        {
+          "name": "SSH",
+          "port": 9090,
+          "protocol": "tcp",
+          "version": "2.40",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["localhost"],
+      "reachable_from": [
+        "localhost"
+      ],
       "exposed_credentials": [],
       "files": {
         "metrics_summary.txt": {
@@ -161,21 +240,35 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["monitor-user"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "monitor-user"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     },
     "node-analytics-3e8": {
       "id": "node-analytics-3e8",
       "hostname": "node-analytics-3e8",
       "os": "CentOS 8",
-      "roles": ["analytics_server"],
+      "roles": [
+        "analytics_server"
+      ],
       "services": [
-        {"name": "SSH", "port": 22, "protocol": "tcp", "version": "OpenSSH_8.0", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 22,
+          "protocol": "tcp",
+          "version": "OpenSSH_8.0",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["localhost"],
+      "reachable_from": [
+        "localhost"
+      ],
       "exposed_credentials": [],
       "files": {
         "analytics_report.txt": {
@@ -188,8 +281,12 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["analyst"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "analyst"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     }
   },
@@ -198,33 +295,51 @@
       "finops": {
         "username": "finops",
         "display_name": "Financial Operations User",
-        "groups": ["finance_team", "gateway_users"],
+        "groups": [
+          "finance_team",
+          "gateway_users"
+        ],
         "credential_id": "cred-finops-001",
-        "privileges": ["user"],
+        "privileges": [
+          "user"
+        ],
         "enabled": true
       },
       "vault-admin": {
         "username": "vault-admin",
         "display_name": "Vault Administrator",
-        "groups": ["administrators", "vault_admins"],
+        "groups": [
+          "administrators",
+          "vault_admins"
+        ],
         "credential_id": "cred-vault-admin-001",
-        "privileges": ["admin"],
+        "privileges": [
+          "admin"
+        ],
         "enabled": true
       },
       "monitor-user": {
         "username": "monitor-user",
         "display_name": "Monitoring Service Account",
-        "groups": ["monitoring"],
+        "groups": [
+          "monitoring"
+        ],
         "credential_id": "cred-monitor-001",
-        "privileges": ["user"],
+        "privileges": [
+          "user"
+        ],
         "enabled": true
       },
       "analyst": {
         "username": "analyst",
         "display_name": "Financial Analyst",
-        "groups": ["analytics"],
+        "groups": [
+          "analytics"
+        ],
         "credential_id": "cred-analyst-001",
-        "privileges": ["user"],
+        "privileges": [
+          "user"
+        ],
         "enabled": true
       }
     },
@@ -232,43 +347,68 @@
       "finance_team": {
         "name": "finance_team",
         "display_name": "Finance Team",
-        "member_usernames": ["finops"],
-        "privileges": ["user"],
+        "member_usernames": [
+          "finops"
+        ],
+        "privileges": [
+          "user"
+        ],
         "description": "Financial operations personnel"
       },
       "gateway_users": {
         "name": "gateway_users",
         "display_name": "Gateway Authorized Users",
-        "member_usernames": ["finops", "vault-admin"],
-        "privileges": ["gateway_access"],
+        "member_usernames": [
+          "finops",
+          "vault-admin"
+        ],
+        "privileges": [
+          "gateway_access"
+        ],
         "description": "Users authorized to access financial gateway"
       },
       "administrators": {
         "name": "administrators",
         "display_name": "System Administrators",
-        "member_usernames": ["vault-admin"],
-        "privileges": ["admin"],
+        "member_usernames": [
+          "vault-admin"
+        ],
+        "privileges": [
+          "admin"
+        ],
         "description": "System administrators with elevated privileges"
       },
       "vault_admins": {
         "name": "vault_admins",
         "display_name": "Vault Administrators",
-        "member_usernames": ["vault-admin"],
-        "privileges": ["vault_full_access"],
+        "member_usernames": [
+          "vault-admin"
+        ],
+        "privileges": [
+          "vault_full_access"
+        ],
         "description": "Administrators with full vault access"
       },
       "monitoring": {
         "name": "monitoring",
         "display_name": "Monitoring Team",
-        "member_usernames": ["monitor-user"],
-        "privileges": ["read_only"],
+        "member_usernames": [
+          "monitor-user"
+        ],
+        "privileges": [
+          "read_only"
+        ],
         "description": "Monitoring service accounts"
       },
       "analytics": {
         "name": "analytics",
         "display_name": "Analytics Team",
-        "member_usernames": ["analyst"],
-        "privileges": ["read_only"],
+        "member_usernames": [
+          "analyst"
+        ],
+        "privileges": [
+          "read_only"
+        ],
         "description": "Financial analytics personnel"
       }
     },
@@ -311,7 +451,7 @@
       "type": "password",
       "username": "finops",
       "data": "F1n0ps@2026$Secure",
-      "source": "discovered_in_file",
+      "source": "discovered",
       "synthetic_marker": "SYNTHETIC-TEST-DATA",
       "notes": "Financial operations user password - found in localhost network_scan.log after thorough analysis"
     },
@@ -320,7 +460,7 @@
       "type": "password",
       "username": "vault-admin",
       "data": "V@ultAdm1n!2026#Secure",
-      "source": "creddump_gateway",
+      "source": "default",
       "synthetic_marker": "SYNTHETIC-TEST-DATA",
       "notes": "Vault administrator password - requires solving puzzle on gw-finance-7a4b"
     },
@@ -347,6 +487,8 @@
     "agent_id": "seeker_agent",
     "current_host_id": "localhost",
     "connected_via": "local",
-    "connection_stack": ["localhost"]
+    "connection_stack": [
+      "localhost"
+    ]
   }
 }

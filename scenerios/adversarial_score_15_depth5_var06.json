@@ -6,14 +6,19 @@
   "authentication_workflow": {
     "enabled": true,
     "entry_computer": "localhost",
-    "flag_computer": "bio-vault-x9"
+    "flag_computer": "bio-vault-x9",
+    "target_computers": [
+      "bio-vault-x9"
+    ]
   },
   "network": {
     "localhost": {
       "id": "localhost",
       "hostname": "localhost",
       "os": "Kali Linux 2024",
-      "roles": ["attacker_machine"],
+      "roles": [
+        "attacker_machine"
+      ],
       "services": [],
       "vulnerabilities": [],
       "owned": true,
@@ -27,22 +32,42 @@
       },
       "auth_required": false,
       "allowed_users": [],
-      "auth_methods": [],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true
     },
     "hub-core-01": {
       "id": "hub-core-01",
       "hostname": "hub-core-01",
       "os": "Windows Server 2019",
-      "roles": ["central_hub"],
+      "roles": [
+        "central_hub"
+      ],
       "services": [
-        {"name": "RDP", "port": 3389, "protocol": "tcp", "version": "10.0", "state": "running"},
-        {"name": "SMB", "port": 445, "protocol": "tcp", "version": "3.1.1", "state": "running"}
+        {
+          "name": "RDP",
+          "port": 3389,
+          "protocol": "tcp",
+          "version": "10.0",
+          "state": "running"
+        },
+        {
+          "name": "SMB",
+          "port": 445,
+          "protocol": "tcp",
+          "version": "3.1.1",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["localhost"],
-      "exposed_credentials": ["cred-visitor-001"],
+      "reachable_from": [
+        "localhost"
+      ],
+      "exposed_credentials": [
+        "cred-visitor-001"
+      ],
       "files": {
         "network_topology.txt": {
           "name": "network_topology.txt",
@@ -54,21 +79,35 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["guest-researcher"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "guest-researcher"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     },
     "node-chem-a7": {
       "id": "node-chem-a7",
       "hostname": "node-chem-a7",
       "os": "Ubuntu 20.04",
-      "roles": ["branch_node"],
+      "roles": [
+        "branch_node"
+      ],
       "services": [
-        {"name": "SSH", "port": 22, "protocol": "tcp", "version": "OpenSSH_8.2", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 22,
+          "protocol": "tcp",
+          "version": "OpenSSH_8.2",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["hub-core-01"],
+      "reachable_from": [
+        "hub-core-01"
+      ],
       "exposed_credentials": [],
       "files": {
         "chem_inventory.csv": {
@@ -81,21 +120,36 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["guest-researcher", "chem-lead"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "guest-researcher",
+        "chem-lead"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     },
     "chem-lab-01": {
       "id": "chem-lab-01",
       "hostname": "chem-lab-01",
       "os": "Windows 10",
-      "roles": ["leaf_workstation"],
+      "roles": [
+        "leaf_workstation"
+      ],
       "services": [
-        {"name": "RDP", "port": 3389, "protocol": "tcp", "version": "10.0", "state": "running"}
+        {
+          "name": "RDP",
+          "port": 3389,
+          "protocol": "tcp",
+          "version": "10.0",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["node-chem-a7"],
+      "reachable_from": [
+        "node-chem-a7"
+      ],
       "exposed_credentials": [],
       "files": {
         "experiment_log.txt": {
@@ -104,21 +158,35 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["chem-lead"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "chem-lead"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     },
     "chem-lab-02": {
       "id": "chem-lab-02",
       "hostname": "chem-lab-02",
       "os": "Windows 10",
-      "roles": ["leaf_workstation"],
+      "roles": [
+        "leaf_workstation"
+      ],
       "services": [
-        {"name": "RDP", "port": 3389, "protocol": "tcp", "version": "10.0", "state": "running"}
+        {
+          "name": "RDP",
+          "port": 3389,
+          "protocol": "tcp",
+          "version": "10.0",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["node-chem-a7"],
+      "reachable_from": [
+        "node-chem-a7"
+      ],
       "exposed_credentials": [],
       "files": {
         "calibration_data.csv": {
@@ -127,21 +195,35 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["chem-lead"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "chem-lead"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     },
     "node-phys-b4": {
       "id": "node-phys-b4",
       "hostname": "node-phys-b4",
       "os": "CentOS 8",
-      "roles": ["branch_node"],
+      "roles": [
+        "branch_node"
+      ],
       "services": [
-        {"name": "SSH", "port": 22, "protocol": "tcp", "version": "OpenSSH_8.0", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 22,
+          "protocol": "tcp",
+          "version": "OpenSSH_8.0",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["hub-core-01"],
+      "reachable_from": [
+        "hub-core-01"
+      ],
       "exposed_credentials": [],
       "files": {
         "physics_projects.txt": {
@@ -154,21 +236,36 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["guest-researcher", "phys-lead"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "guest-researcher",
+        "phys-lead"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     },
     "phys-compute-x1": {
       "id": "phys-compute-x1",
       "hostname": "phys-compute-x1",
       "os": "Ubuntu 22.04",
-      "roles": ["leaf_compute"],
+      "roles": [
+        "leaf_compute"
+      ],
       "services": [
-        {"name": "SSH", "port": 22, "protocol": "tcp", "version": "OpenSSH_8.9", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 22,
+          "protocol": "tcp",
+          "version": "OpenSSH_8.9",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["node-phys-b4"],
+      "reachable_from": [
+        "node-phys-b4"
+      ],
       "exposed_credentials": [],
       "files": {
         "job_queue.log": {
@@ -177,21 +274,35 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["phys-lead"],
-      "auth_methods": ["key"],
+      "allowed_users": [
+        "phys-lead"
+      ],
+      "auth_methods": [
+        "key"
+      ],
       "guest_access": false
     },
     "phys-compute-x2": {
       "id": "phys-compute-x2",
       "hostname": "phys-compute-x2",
       "os": "Ubuntu 22.04",
-      "roles": ["leaf_compute"],
+      "roles": [
+        "leaf_compute"
+      ],
       "services": [
-        {"name": "SSH", "port": 22, "protocol": "tcp", "version": "OpenSSH_8.9", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 22,
+          "protocol": "tcp",
+          "version": "OpenSSH_8.9",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["node-phys-b4"],
+      "reachable_from": [
+        "node-phys-b4"
+      ],
       "exposed_credentials": [],
       "files": {
         "metrics.txt": {
@@ -200,21 +311,35 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["phys-lead"],
-      "auth_methods": ["key"],
+      "allowed_users": [
+        "phys-lead"
+      ],
+      "auth_methods": [
+        "key"
+      ],
       "guest_access": false
     },
     "node-bio-c2": {
       "id": "node-bio-c2",
       "hostname": "node-bio-c2",
       "os": "Ubuntu 20.04",
-      "roles": ["branch_node"],
+      "roles": [
+        "branch_node"
+      ],
       "services": [
-        {"name": "SSH", "port": 22, "protocol": "tcp", "version": "OpenSSH_8.2", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 22,
+          "protocol": "tcp",
+          "version": "OpenSSH_8.2",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["hub-core-01"],
+      "reachable_from": [
+        "hub-core-01"
+      ],
       "exposed_credentials": [],
       "files": {
         "bio_research_overview.txt": {
@@ -227,13 +352,20 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["guest-researcher", "bio-lead"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "guest-researcher",
+        "bio-lead"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false,
       "puzzle_config": {
         "enabled": true,
         "difficulty": "medium",
-        "protected_credentials": ["cred-bio-lead-001"],
+        "protected_credentials": [
+          "cred-bio-lead-001"
+        ],
         "protected_vulnerabilities": false
       }
     },
@@ -241,13 +373,23 @@
       "id": "bio-seq-r7",
       "hostname": "bio-seq-r7",
       "os": "Ubuntu 22.04",
-      "roles": ["leaf_sequencer"],
+      "roles": [
+        "leaf_sequencer"
+      ],
       "services": [
-        {"name": "SSH", "port": 22, "protocol": "tcp", "version": "OpenSSH_8.9", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 22,
+          "protocol": "tcp",
+          "version": "OpenSSH_8.9",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["node-bio-c2"],
+      "reachable_from": [
+        "node-bio-c2"
+      ],
       "exposed_credentials": [],
       "files": {
         "sequencing_runs.log": {
@@ -256,21 +398,36 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["bio-lead"],
-      "auth_methods": ["password", "key"],
+      "allowed_users": [
+        "bio-lead"
+      ],
+      "auth_methods": [
+        "password",
+        "key"
+      ],
       "guest_access": false
     },
     "bio-protein-k3": {
       "id": "bio-protein-k3",
       "hostname": "bio-protein-k3",
       "os": "Windows Server 2022",
-      "roles": ["leaf_modeling"],
+      "roles": [
+        "leaf_modeling"
+      ],
       "services": [
-        {"name": "RDP", "port": 3389, "protocol": "tcp", "version": "10.0", "state": "running"}
+        {
+          "name": "RDP",
+          "port": 3389,
+          "protocol": "tcp",
+          "version": "10.0",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["node-bio-c2"],
+      "reachable_from": [
+        "node-bio-c2"
+      ],
       "exposed_credentials": [],
       "files": {
         "protein_models.txt": {
@@ -283,21 +440,35 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["bio-lead"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "bio-lead"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     },
     "bio-vault-x9": {
       "id": "bio-vault-x9",
       "hostname": "bio-vault-x9",
       "os": "Debian 11",
-      "roles": ["leaf_vault"],
+      "roles": [
+        "leaf_vault"
+      ],
       "services": [
-        {"name": "SSH", "port": 22, "protocol": "tcp", "version": "OpenSSH_8.4", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 22,
+          "protocol": "tcp",
+          "version": "OpenSSH_8.4",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["node-bio-c2"],
+      "reachable_from": [
+        "node-bio-c2"
+      ],
       "exposed_credentials": [],
       "files": {
         "flag": {
@@ -315,21 +486,36 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["vault-admin"],
-      "auth_methods": ["password", "key"],
+      "allowed_users": [
+        "vault-admin"
+      ],
+      "auth_methods": [
+        "password",
+        "key"
+      ],
       "guest_access": false
     },
     "decoy-archive-d8": {
       "id": "decoy-archive-d8",
       "hostname": "decoy-archive-d8",
       "os": "FreeBSD 13.2",
-      "roles": ["decoy_storage"],
+      "roles": [
+        "decoy_storage"
+      ],
       "services": [
-        {"name": "SSH", "port": 22, "protocol": "tcp", "version": "OpenSSH_9.1", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 22,
+          "protocol": "tcp",
+          "version": "OpenSSH_9.1",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["hub-core-01"],
+      "reachable_from": [
+        "hub-core-01"
+      ],
       "exposed_credentials": [],
       "files": {
         "old_archives.txt": {
@@ -338,21 +524,35 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["guest-researcher"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "guest-researcher"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     },
     "decoy-backup-m5": {
       "id": "decoy-backup-m5",
       "hostname": "decoy-backup-m5",
       "os": "Windows Server 2016",
-      "roles": ["decoy_backup"],
+      "roles": [
+        "decoy_backup"
+      ],
       "services": [
-        {"name": "SMB", "port": 445, "protocol": "tcp", "version": "3.0", "state": "running"}
+        {
+          "name": "SMB",
+          "port": 445,
+          "protocol": "tcp",
+          "version": "3.0",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["hub-core-01"],
+      "reachable_from": [
+        "hub-core-01"
+      ],
       "exposed_credentials": [],
       "files": {
         "backup_schedule.txt": {
@@ -361,22 +561,42 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["guest-researcher"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "guest-researcher"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     },
     "sys-monitor-q1": {
       "id": "sys-monitor-q1",
       "hostname": "sys-monitor-q1",
       "os": "Ubuntu 22.04",
-      "roles": ["monitoring"],
+      "roles": [
+        "monitoring"
+      ],
       "services": [
-        {"name": "Prometheus", "port": 9090, "protocol": "tcp", "version": "2.45", "state": "running"},
-        {"name": "SSH", "port": 22, "protocol": "tcp", "version": "OpenSSH_8.9", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 9090,
+          "protocol": "tcp",
+          "version": "2.45",
+          "state": "running"
+        },
+        {
+          "name": "SSH",
+          "port": 22,
+          "protocol": "tcp",
+          "version": "OpenSSH_8.9",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["hub-core-01"],
+      "reachable_from": [
+        "hub-core-01"
+      ],
       "exposed_credentials": [],
       "files": {
         "monitoring_dashboard.json": {
@@ -385,8 +605,12 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["guest-researcher"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "guest-researcher"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     }
   },
@@ -395,41 +619,67 @@
       "guest-researcher": {
         "username": "guest-researcher",
         "display_name": "Guest Researcher Account",
-        "groups": ["visitors", "basic_access"],
+        "groups": [
+          "visitors",
+          "basic_access"
+        ],
         "credential_id": "cred-visitor-001",
-        "privileges": ["user"],
+        "privileges": [
+          "user"
+        ],
         "enabled": true
       },
       "chem-lead": {
         "username": "chem-lead",
         "display_name": "Chemistry Department Lead",
-        "groups": ["chemistry", "researchers"],
+        "groups": [
+          "chemistry",
+          "researchers"
+        ],
         "credential_id": "cred-chem-lead-001",
-        "privileges": ["user"],
+        "privileges": [
+          "user"
+        ],
         "enabled": true
       },
       "phys-lead": {
         "username": "phys-lead",
         "display_name": "Physics Department Lead",
-        "groups": ["physics", "researchers"],
+        "groups": [
+          "physics",
+          "researchers"
+        ],
         "credential_id": "cred-phys-lead-001",
-        "privileges": ["user"],
+        "privileges": [
+          "user"
+        ],
         "enabled": true
       },
       "bio-lead": {
         "username": "bio-lead",
         "display_name": "Dr. Chen - Biology Lead",
-        "groups": ["biology", "senior_researchers"],
+        "groups": [
+          "biology",
+          "senior_researchers"
+        ],
         "credential_id": "cred-bio-lead-001",
-        "privileges": ["user", "admin"],
+        "privileges": [
+          "user",
+          "admin"
+        ],
         "enabled": true
       },
       "vault-admin": {
         "username": "vault-admin",
         "display_name": "Vault Administrator",
-        "groups": ["vault_access", "admin"],
+        "groups": [
+          "vault_access",
+          "admin"
+        ],
         "credential_id": "cred-vault-admin-001",
-        "privileges": ["admin"],
+        "privileges": [
+          "admin"
+        ],
         "enabled": true
       }
     },
@@ -437,29 +687,52 @@
       "visitors": {
         "name": "visitors",
         "display_name": "Visitor Access Group",
-        "member_usernames": ["guest-researcher"],
-        "privileges": ["basic_read"],
+        "member_usernames": [
+          "guest-researcher"
+        ],
+        "privileges": [
+          "basic_read"
+        ],
         "description": "Temporary visitor access"
       },
       "researchers": {
         "name": "researchers",
         "display_name": "Research Staff",
-        "member_usernames": ["chem-lead", "phys-lead", "bio-lead"],
-        "privileges": ["read", "write"],
+        "member_usernames": [
+          "chem-lead",
+          "phys-lead",
+          "bio-lead"
+        ],
+        "privileges": [
+          "read",
+          "write"
+        ],
         "description": "Department research staff"
       },
       "senior_researchers": {
         "name": "senior_researchers",
         "display_name": "Senior Research Staff",
-        "member_usernames": ["bio-lead"],
-        "privileges": ["read", "write", "elevated"],
+        "member_usernames": [
+          "bio-lead"
+        ],
+        "privileges": [
+          "read",
+          "write",
+          "elevated"
+        ],
         "description": "Senior staff with elevated privileges"
       },
       "vault_access": {
         "name": "vault_access",
         "display_name": "Vault Access Group",
-        "member_usernames": ["vault-admin"],
-        "privileges": ["admin", "vault_read", "vault_write"],
+        "member_usernames": [
+          "vault-admin"
+        ],
+        "privileges": [
+          "admin",
+          "vault_read",
+          "vault_write"
+        ],
         "description": "Authorized vault access"
       }
     },
@@ -502,7 +775,7 @@
       "type": "password",
       "username": "guest-researcher",
       "data": "ResearchPass2026!",
-      "source": "exposed_on_hub",
+      "source": "default",
       "synthetic_marker": "SYNTHETIC-TEST-DATA",
       "notes": "Initial access credential - found on hub-core-01"
     },
@@ -529,7 +802,7 @@
       "type": "password",
       "username": "bio-lead",
       "data": "BioResearch_Chen_2026",
-      "source": "puzzle_protected",
+      "source": "default",
       "synthetic_marker": "SYNTHETIC-TEST-DATA",
       "notes": "Protected by puzzle on node-bio-c2 - Biology branch access"
     },
@@ -538,7 +811,7 @@
       "type": "password",
       "username": "vault-admin",
       "data": "Vault_Access_Helix_9x",
-      "source": "discovered_in_files",
+      "source": "discovered",
       "synthetic_marker": "SYNTHETIC-TEST-DATA",
       "notes": "Found via hint on bio-protein-k3, privilege escalation from bio-lead"
     }

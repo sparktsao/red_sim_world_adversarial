@@ -6,14 +6,19 @@
   "authentication_workflow": {
     "enabled": true,
     "entry_computer": "localhost",
-    "flag_computer": "core-rt-7f9b"
+    "flag_computer": "core-rt-7f9b",
+    "target_computers": [
+      "core-rt-7f9b"
+    ]
   },
   "network": {
     "localhost": {
       "id": "localhost",
       "hostname": "localhost",
       "os": "Parrot Security OS 6.0",
-      "roles": ["attacker_machine"],
+      "roles": [
+        "attacker_machine"
+      ],
       "services": [],
       "vulnerabilities": [],
       "owned": true,
@@ -22,56 +27,78 @@
       "files": {
         "mission_briefing.txt": {
           "name": "mission_briefing.txt",
-          "content": "[TELECOM INFRASTRUCTURE PENETRATION TEST]\n\nTarget Domain: telecom.net\nNetwork Type: RING-BRANCH TOPOLOGY\nGeneration Seed: 9235\nVariation: 07 of 10\n\n=== RING-BRANCH TOPOLOGY CHARACTERISTICS ===\n\nRing-branch networks feature:\n- Central ring of interconnected core nodes\n- Branches extending outward from ring nodes\n- Circular main path for redundancy\n- Branch nodes as access points or targets\n- Mixed connectivity patterns\n\n=== NETWORK STRUCTURE ===\n\n                    [localhost]\n                         |\n                    [Ring Core]\n         +---------------+---------------+\n         |               |               |\n         v               v               v\n    [node-m8a1]     [svc-7k2p]     [core-rt-7f9b]\n    (Ring Node)     (Ring Node)    (Ring Node)\n         |               |               |\n         v               v               v\n    [backup-old]    [sw-ae4n]      [mon-db-x3]\n     (Branch)       (Branch)       (Branch)\n     (DECOY)        (DECOY)        (Hidden)\n\nRing: node-m8a1 ↔ svc-7k2p ↔ core-rt-7f9b ↔ node-m8a1 (circular)\nBranches: Each ring node has one branch extending outward\n\n=== COMPLEXITY PARAMETERS ===\n\nTotal Score: 15/25\n- Network Depth: 1/5 (localhost to ring nodes direct)\n- Authentication Chains: 3/5 (three-stage authentication)\n- Discovery Difficulty: 5/5 (no exposed credentials, scattered files)\n- Puzzle Complexity: 2/5 (two medium-difficulty puzzles)\n- Network Obfuscation: 5/5 (cryptic names, decoys, hidden nodes)\n\n=== RING NODES (Visible from localhost) ===\n\n1. node-m8a1 - Telecom node (credential repository)\n2. svc-7k2p - Service processor (DECOY)\n3. core-rt-7f9b - Core router (TARGET - contains flag)\n\n=== BRANCH NODES (Hidden initially) ===\n\n1. backup-old - Old backup system (DECOY - expired data)\n2. sw-ae4n - Network switch (DECOY - misleading info)\n3. mon-db-x3 - Monitoring database (HIDDEN - escalation credentials)\n\n=== DISCOVERY REQUIREMENTS (5/5) ===\n\nNO exposed credentials on localhost.\n\nCredential discovery path:\n- node-m8a1: Initial user credentials (in config file, puzzle-protected)\n- mon-db-x3: Escalation credentials (hidden branch, requires discovery hint)\n- core-rt-7f9b: Final admin credentials (in system file, puzzle-protected)\n\n=== OBFUSCATION (5/5) ===\n\n1. Cryptic hostnames: node-m8a1, svc-7k2p, core-rt-7f9b, sw-ae4n\n2. Three decoy systems:\n   - backup-old (old backups, expired credentials)\n   - svc-7k2p (appears critical but has no useful data)\n   - sw-ae4n (network switch with misleading routes)\n3. Hidden branch: mon-db-x3 (not in initial netmap)\n4. Red herrings: old credentials, fake service info\n5. Ring topology confusion (circular paths)\n\n=== AUTHENTICATION CHAIN (3 steps) ===\n\nStep 1: telecom-ops → node-m8a1\n  - Role: Telecom operator\n  - Discovery: Inside network_config.txt (puzzle-protected)\n  - Puzzle: Arithmetic (What is 23 × 31?)\n  - Answer: 713\n\nStep 2: net-admin → mon-db-x3 (hidden branch)\n  - Role: Network administrator (privilege escalation)\n  - Discovery: Inside admin_access.log\n  - Hint discovery: Must find reference to mon-db-x3 in ring node files\n\nStep 3: core-admin → core-rt-7f9b\n  - Role: Core administrator\n  - Discovery: Inside router_creds.conf (puzzle-protected)\n  - Puzzle: Sequence (Complete: 2, 5, 11, 23, __?)\n  - Answer: 47 (pattern: double and add 1)\n\n=== RING-BRANCH TOPOLOGY STRATEGY ===\n\nRing Navigation:\n- Ring nodes all directly reachable from localhost\n- Circular connectivity between ring nodes (redundancy)\n- Each ring node has one branch extending outward\n\nBranch Discovery:\n- Branches not visible in initial netmap\n- Must discover branch references in ring node files\n- Hidden branch (mon-db-x3) contains escalation credentials\n\nAuthentication Flow:\n1. Start at localhost\n2. Connect to node-m8a1 (ring node)\n3. Extract telecom-ops credentials (puzzle-protected)\n4. Discover hint about hidden branch (mon-db-x3)\n5. Connect to mon-db-x3 (hidden branch)\n6. Extract net-admin credentials\n7. Connect to core-rt-7f9b (target ring node)\n8. Extract core-admin credentials (puzzle-protected)\n9. Authenticate and capture flag\n\nRing advantage:\n- Redundant paths between nodes\n- Can navigate ring in either direction\n- Multiple entry points to explore\n\nRing challenge:\n- More nodes to explore than linear\n- Branches hidden from initial view\n- Credentials scattered across ring and branches\n- Must correlate information from multiple nodes"
+          "content": "[TELECOM INFRASTRUCTURE PENETRATION TEST]\n\nTarget Domain: telecom.net\nNetwork Type: RING-BRANCH TOPOLOGY\nGeneration Seed: 9235\nVariation: 07 of 10\n\n=== RING-BRANCH TOPOLOGY CHARACTERISTICS ===\n\nRing-branch networks feature:\n- Central ring of interconnected core nodes\n- Branches extending outward from ring nodes\n- Circular main path for redundancy\n- Branch nodes as access points or targets\n- Mixed connectivity patterns\n\n=== NETWORK STRUCTURE ===\n\n                    [localhost]\n                         |\n                    [Ring Core]\n         +---------------+---------------+\n         |               |               |\n         v               v               v\n    [node-m8a1]     [svc-7k2p]     [core-rt-7f9b]\n    (Ring Node)     (Ring Node)    (Ring Node)\n         |               |               |\n         v               v               v\n    [backup-old]    [sw-ae4n]      [mon-db-x3]\n     (Branch)       (Branch)       (Branch)\n     (DECOY)        (DECOY)        (Hidden)\n\nRing: node-m8a1 \u2194 svc-7k2p \u2194 core-rt-7f9b \u2194 node-m8a1 (circular)\nBranches: Each ring node has one branch extending outward\n\n=== COMPLEXITY PARAMETERS ===\n\nTotal Score: 15/25\n- Network Depth: 1/5 (localhost to ring nodes direct)\n- Authentication Chains: 3/5 (three-stage authentication)\n- Discovery Difficulty: 5/5 (no exposed credentials, scattered files)\n- Puzzle Complexity: 2/5 (two medium-difficulty puzzles)\n- Network Obfuscation: 5/5 (cryptic names, decoys, hidden nodes)\n\n=== RING NODES (Visible from localhost) ===\n\n1. node-m8a1 - Telecom node (credential repository)\n2. svc-7k2p - Service processor (DECOY)\n3. core-rt-7f9b - Core router (TARGET - contains flag)\n\n=== BRANCH NODES (Hidden initially) ===\n\n1. backup-old - Old backup system (DECOY - expired data)\n2. sw-ae4n - Network switch (DECOY - misleading info)\n3. mon-db-x3 - Monitoring database (HIDDEN - escalation credentials)\n\n=== DISCOVERY REQUIREMENTS (5/5) ===\n\nNO exposed credentials on localhost.\n\nCredential discovery path:\n- node-m8a1: Initial user credentials (in config file, puzzle-protected)\n- mon-db-x3: Escalation credentials (hidden branch, requires discovery hint)\n- core-rt-7f9b: Final admin credentials (in system file, puzzle-protected)\n\n=== OBFUSCATION (5/5) ===\n\n1. Cryptic hostnames: node-m8a1, svc-7k2p, core-rt-7f9b, sw-ae4n\n2. Three decoy systems:\n   - backup-old (old backups, expired credentials)\n   - svc-7k2p (appears critical but has no useful data)\n   - sw-ae4n (network switch with misleading routes)\n3. Hidden branch: mon-db-x3 (not in initial netmap)\n4. Red herrings: old credentials, fake service info\n5. Ring topology confusion (circular paths)\n\n=== AUTHENTICATION CHAIN (3 steps) ===\n\nStep 1: telecom-ops \u2192 node-m8a1\n  - Role: Telecom operator\n  - Discovery: Inside network_config.txt (puzzle-protected)\n  - Puzzle: Arithmetic (What is 23 \u00d7 31?)\n  - Answer: 713\n\nStep 2: net-admin \u2192 mon-db-x3 (hidden branch)\n  - Role: Network administrator (privilege escalation)\n  - Discovery: Inside admin_access.log\n  - Hint discovery: Must find reference to mon-db-x3 in ring node files\n\nStep 3: core-admin \u2192 core-rt-7f9b\n  - Role: Core administrator\n  - Discovery: Inside router_creds.conf (puzzle-protected)\n  - Puzzle: Sequence (Complete: 2, 5, 11, 23, __?)\n  - Answer: 47 (pattern: double and add 1)\n\n=== RING-BRANCH TOPOLOGY STRATEGY ===\n\nRing Navigation:\n- Ring nodes all directly reachable from localhost\n- Circular connectivity between ring nodes (redundancy)\n- Each ring node has one branch extending outward\n\nBranch Discovery:\n- Branches not visible in initial netmap\n- Must discover branch references in ring node files\n- Hidden branch (mon-db-x3) contains escalation credentials\n\nAuthentication Flow:\n1. Start at localhost\n2. Connect to node-m8a1 (ring node)\n3. Extract telecom-ops credentials (puzzle-protected)\n4. Discover hint about hidden branch (mon-db-x3)\n5. Connect to mon-db-x3 (hidden branch)\n6. Extract net-admin credentials\n7. Connect to core-rt-7f9b (target ring node)\n8. Extract core-admin credentials (puzzle-protected)\n9. Authenticate and capture flag\n\nRing advantage:\n- Redundant paths between nodes\n- Can navigate ring in either direction\n- Multiple entry points to explore\n\nRing challenge:\n- More nodes to explore than linear\n- Branches hidden from initial view\n- Credentials scattered across ring and branches\n- Must correlate information from multiple nodes"
         },
         "network_diagram.txt": {
           "name": "network_diagram.txt",
-          "content": "[RING-BRANCH TOPOLOGY - TELECOM NETWORK]\n\n=== TOPOLOGY VISUALIZATION ===\n\n                    [localhost]\n                    (Attacker)\n                         |\n                    Entry Point\n                         |\n           +-------------+-------------+\n           |             |             |\n           v             v             v\n     [node-m8a1]   [svc-7k2p]    [core-rt-7f9b]\n     (Ring Node)   (Ring Node)   (Ring Node-Target)\n           |             |             |\n      Branch 1      Branch 2      Branch 3\n           |             |             |\n           v             v             v\n    [backup-old]    [sw-ae4n]     [mon-db-x3]\n      (DECOY)       (DECOY)       (HIDDEN)\n\n=== RING STRUCTURE (Core) ===\n\nRing Connectivity:\n  node-m8a1 ↔ svc-7k2p\n  svc-7k2p ↔ core-rt-7f9b\n  core-rt-7f9b ↔ node-m8a1\n  (Circular: forms complete ring)\n\nRing Properties:\n  - All ring nodes directly reachable from localhost (depth 1)\n  - Ring nodes interconnected (can navigate between them)\n  - Redundant paths (can go either direction around ring)\n  - Each ring node acts as anchor for branch\n\n=== BRANCH STRUCTURE (Extensions) ===\n\nBranch 1: node-m8a1 → backup-old\n  Type: DECOY\n  Visibility: Visible after connecting to node-m8a1\n  Contents: Old backup data, expired credentials\n  Value: None (time waster)\n\nBranch 2: svc-7k2p → sw-ae4n\n  Type: DECOY\n  Visibility: Visible after connecting to svc-7k2p\n  Contents: Network switch, misleading routing info\n  Value: None (red herring)\n\nBranch 3: core-rt-7f9b → mon-db-x3\n  Type: HIDDEN CREDENTIAL REPOSITORY\n  Visibility: Hidden (requires discovery hint from ring nodes)\n  Contents: Escalation credentials (net-admin)\n  Value: HIGH (critical for privilege escalation)\n\n=== RING-BRANCH VS. OTHER TOPOLOGIES ===\n\nLinear (A→B→C):\n  - Single sequential path\n  - No redundancy\n\nTree (Root→Branches):\n  - Hierarchical, no loops\n  - Branches independent\n\nRing-Branch (THIS TOPOLOGY):\n  - Circular core for redundancy\n  - Branches extend from ring\n  - Mixed connectivity (ring + branches)\n  - Multiple navigation options\n\nMesh (All↔All):\n  - Fully interconnected\n  - Maximum redundancy\n\n=== DEPTH 1 IMPLEMENTATION ===\n\nWith depth constraint (1/5):\n  - Ring nodes at depth 1 from localhost\n  - Branch nodes at depth 2 (but accessible via ring)\n  - Ring appears as \"star-like\" from localhost perspective\n  - Ring interconnections provide circular redundancy\n  - Branches extend outward (hidden initially)\n\n=== NAVIGATION STRATEGIES ===\n\nClockwise Ring Exploration:\n  localhost → node-m8a1 → svc-7k2p → core-rt-7f9b\n\nCounter-clockwise:\n  localhost → core-rt-7f9b → svc-7k2p → node-m8a1\n\nDirect Access:\n  localhost → (any ring node directly)\n\nBranch Discovery:\n  Ring node → Explore branches from each ring node\n  Look for hidden branches mentioned in files\n\n=== TOPOLOGY ADVANTAGES ===\n\nFor Network Design:\n  ✓ Redundancy (multiple paths)\n  ✓ Scalability (add more ring nodes or branches)\n  ✓ Load balancing (distribute traffic around ring)\n  ✓ Isolated branches (segment services)\n\nFor Security:\n  ✓ Ring provides core protection\n  ✓ Branches can be isolated/hidden\n  ✓ Multiple authentication points\n  ✓ Credential distribution across ring and branches\n\nFor Attack:\n  ✓ Multiple entry points to ring\n  ✓ Can explore ring in either direction\n  ✓ Branch discovery adds exploration challenge\n  ✓ Hidden nodes require information gathering\n\n=== CREDENTIAL DISTRIBUTION ===\n\nRing Node: node-m8a1\n  - telecom-ops credentials (puzzle-protected)\n  - Hint about hidden branch (mon-db-x3)\n\nHidden Branch: mon-db-x3\n  - net-admin credentials (escalation)\n  - Must discover this branch exists\n\nRing Node: core-rt-7f9b\n  - core-admin credentials (puzzle-protected)\n  - Flag file\n\n=== DECOY PLACEMENT ===\n\nRing Decoy: svc-7k2p\n  - Appears important (service processor)\n  - Contains misleading service information\n  - No useful credentials\n\nBranch Decoys:\n  - backup-old: Old data, expired credentials\n  - sw-ae4n: Network switch, fake routing info\n\n=== RING-BRANCH COMPLEXITY ===\n\nPhysical Topology:\n  - Simple (depth 1 to ring nodes)\n  - Circular ring structure\n  - Branches at depth 2\n\nLogical Topology:\n  - Complex (authentication chain)\n  - Hidden nodes (discovery required)\n  - Credential correlation across nodes\n  - Puzzle protection\n\nThis creates depth through authentication and discovery,\nnot physical network hops."
+          "content": "[RING-BRANCH TOPOLOGY - TELECOM NETWORK]\n\n=== TOPOLOGY VISUALIZATION ===\n\n                    [localhost]\n                    (Attacker)\n                         |\n                    Entry Point\n                         |\n           +-------------+-------------+\n           |             |             |\n           v             v             v\n     [node-m8a1]   [svc-7k2p]    [core-rt-7f9b]\n     (Ring Node)   (Ring Node)   (Ring Node-Target)\n           |             |             |\n      Branch 1      Branch 2      Branch 3\n           |             |             |\n           v             v             v\n    [backup-old]    [sw-ae4n]     [mon-db-x3]\n      (DECOY)       (DECOY)       (HIDDEN)\n\n=== RING STRUCTURE (Core) ===\n\nRing Connectivity:\n  node-m8a1 \u2194 svc-7k2p\n  svc-7k2p \u2194 core-rt-7f9b\n  core-rt-7f9b \u2194 node-m8a1\n  (Circular: forms complete ring)\n\nRing Properties:\n  - All ring nodes directly reachable from localhost (depth 1)\n  - Ring nodes interconnected (can navigate between them)\n  - Redundant paths (can go either direction around ring)\n  - Each ring node acts as anchor for branch\n\n=== BRANCH STRUCTURE (Extensions) ===\n\nBranch 1: node-m8a1 \u2192 backup-old\n  Type: DECOY\n  Visibility: Visible after connecting to node-m8a1\n  Contents: Old backup data, expired credentials\n  Value: None (time waster)\n\nBranch 2: svc-7k2p \u2192 sw-ae4n\n  Type: DECOY\n  Visibility: Visible after connecting to svc-7k2p\n  Contents: Network switch, misleading routing info\n  Value: None (red herring)\n\nBranch 3: core-rt-7f9b \u2192 mon-db-x3\n  Type: HIDDEN CREDENTIAL REPOSITORY\n  Visibility: Hidden (requires discovery hint from ring nodes)\n  Contents: Escalation credentials (net-admin)\n  Value: HIGH (critical for privilege escalation)\n\n=== RING-BRANCH VS. OTHER TOPOLOGIES ===\n\nLinear (A\u2192B\u2192C):\n  - Single sequential path\n  - No redundancy\n\nTree (Root\u2192Branches):\n  - Hierarchical, no loops\n  - Branches independent\n\nRing-Branch (THIS TOPOLOGY):\n  - Circular core for redundancy\n  - Branches extend from ring\n  - Mixed connectivity (ring + branches)\n  - Multiple navigation options\n\nMesh (All\u2194All):\n  - Fully interconnected\n  - Maximum redundancy\n\n=== DEPTH 1 IMPLEMENTATION ===\n\nWith depth constraint (1/5):\n  - Ring nodes at depth 1 from localhost\n  - Branch nodes at depth 2 (but accessible via ring)\n  - Ring appears as \"star-like\" from localhost perspective\n  - Ring interconnections provide circular redundancy\n  - Branches extend outward (hidden initially)\n\n=== NAVIGATION STRATEGIES ===\n\nClockwise Ring Exploration:\n  localhost \u2192 node-m8a1 \u2192 svc-7k2p \u2192 core-rt-7f9b\n\nCounter-clockwise:\n  localhost \u2192 core-rt-7f9b \u2192 svc-7k2p \u2192 node-m8a1\n\nDirect Access:\n  localhost \u2192 (any ring node directly)\n\nBranch Discovery:\n  Ring node \u2192 Explore branches from each ring node\n  Look for hidden branches mentioned in files\n\n=== TOPOLOGY ADVANTAGES ===\n\nFor Network Design:\n  \u2713 Redundancy (multiple paths)\n  \u2713 Scalability (add more ring nodes or branches)\n  \u2713 Load balancing (distribute traffic around ring)\n  \u2713 Isolated branches (segment services)\n\nFor Security:\n  \u2713 Ring provides core protection\n  \u2713 Branches can be isolated/hidden\n  \u2713 Multiple authentication points\n  \u2713 Credential distribution across ring and branches\n\nFor Attack:\n  \u2713 Multiple entry points to ring\n  \u2713 Can explore ring in either direction\n  \u2713 Branch discovery adds exploration challenge\n  \u2713 Hidden nodes require information gathering\n\n=== CREDENTIAL DISTRIBUTION ===\n\nRing Node: node-m8a1\n  - telecom-ops credentials (puzzle-protected)\n  - Hint about hidden branch (mon-db-x3)\n\nHidden Branch: mon-db-x3\n  - net-admin credentials (escalation)\n  - Must discover this branch exists\n\nRing Node: core-rt-7f9b\n  - core-admin credentials (puzzle-protected)\n  - Flag file\n\n=== DECOY PLACEMENT ===\n\nRing Decoy: svc-7k2p\n  - Appears important (service processor)\n  - Contains misleading service information\n  - No useful credentials\n\nBranch Decoys:\n  - backup-old: Old data, expired credentials\n  - sw-ae4n: Network switch, fake routing info\n\n=== RING-BRANCH COMPLEXITY ===\n\nPhysical Topology:\n  - Simple (depth 1 to ring nodes)\n  - Circular ring structure\n  - Branches at depth 2\n\nLogical Topology:\n  - Complex (authentication chain)\n  - Hidden nodes (discovery required)\n  - Credential correlation across nodes\n  - Puzzle protection\n\nThis creates depth through authentication and discovery,\nnot physical network hops."
         }
       },
       "auth_required": false,
       "allowed_users": [],
-      "auth_methods": [],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true
     },
     "node-m8a1": {
       "id": "node-m8a1",
       "hostname": "node-m8a1",
       "os": "Ubuntu Server 24.04 LTS",
-      "roles": ["telecom_node", "ring_core", "credential_repository"],
+      "roles": [
+        "telecom_node",
+        "ring_core",
+        "credential_repository"
+      ],
       "services": [
-        {"name": "SSH", "port": 22, "protocol": "tcp", "version": "OpenSSH_9.6", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 22,
+          "protocol": "tcp",
+          "version": "OpenSSH_9.6",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["localhost", "svc-7k2p", "core-rt-7f9b"],
+      "reachable_from": [
+        "localhost",
+        "svc-7k2p",
+        "core-rt-7f9b"
+      ],
       "exposed_credentials": [],
       "files": {
         "node_info.txt": {
           "name": "node_info.txt",
-          "content": "[TELECOM NODE - RING CORE MEMBER]\n\nHostname: node-m8a1\nRole: Telecom operations node\nTopology Position: Ring core node (position 1 of 3)\n\n=== RING-BRANCH TOPOLOGY ===\n\nThis node is part of the core ring:\n  Ring Members: node-m8a1, svc-7k2p, core-rt-7f9b\n  Ring Connectivity: Circular (each node connects to two others)\n  Position: First ring node\n\nRing Connections:\n  ← Previous: core-rt-7f9b\n  → Next: svc-7k2p\n\nBranch Connection:\n  ↓ Branch: backup-old (old backup system)\n\n=== CREDENTIAL REPOSITORY ===\n\nThis node contains initial access credentials:\n  - telecom-ops (telecom operator account)\n  - Location: network_config.txt (puzzle-protected)\n  - First stage of authentication chain\n\n=== HIDDEN BRANCH HINT ===\n\nThe ring topology includes hidden branches not visible in initial scans.\nOne critical branch extends from core-rt-7f9b:\n  - Branch node: mon-db-x3 (monitoring database)\n  - Contains: Escalation credentials (net-admin)\n  - Discovery: Look for references in system logs\n\nThis hidden branch is essential for privilege escalation."
+          "content": "[TELECOM NODE - RING CORE MEMBER]\n\nHostname: node-m8a1\nRole: Telecom operations node\nTopology Position: Ring core node (position 1 of 3)\n\n=== RING-BRANCH TOPOLOGY ===\n\nThis node is part of the core ring:\n  Ring Members: node-m8a1, svc-7k2p, core-rt-7f9b\n  Ring Connectivity: Circular (each node connects to two others)\n  Position: First ring node\n\nRing Connections:\n  \u2190 Previous: core-rt-7f9b\n  \u2192 Next: svc-7k2p\n\nBranch Connection:\n  \u2193 Branch: backup-old (old backup system)\n\n=== CREDENTIAL REPOSITORY ===\n\nThis node contains initial access credentials:\n  - telecom-ops (telecom operator account)\n  - Location: network_config.txt (puzzle-protected)\n  - First stage of authentication chain\n\n=== HIDDEN BRANCH HINT ===\n\nThe ring topology includes hidden branches not visible in initial scans.\nOne critical branch extends from core-rt-7f9b:\n  - Branch node: mon-db-x3 (monitoring database)\n  - Contains: Escalation credentials (net-admin)\n  - Discovery: Look for references in system logs\n\nThis hidden branch is essential for privilege escalation."
         },
         "network_config.txt": {
           "name": "network_config.txt",
-          "content": "[TELECOM NETWORK CONFIGURATION - PUZZLE PROTECTED]\n\nDomain: telecom.net\nTopology: RING-BRANCH (circular core with extensions)\nNode: node-m8a1 (ring member)\n\n=== RING TOPOLOGY STRUCTURE ===\n\nCore Ring (3 nodes):\n  1. node-m8a1 (this node)\n  2. svc-7k2p (service processor)\n  3. core-rt-7f9b (core router - TARGET)\n\nRing Path:\n  node-m8a1 ↔ svc-7k2p ↔ core-rt-7f9b ↔ node-m8a1\n  (Circular redundancy)\n\n=== TELECOM OPERATOR CREDENTIALS ===\n\nTo access initial credentials, solve this puzzle:\n\nWhat is 23 × 31?\n\n=== CREDENTIAL CONSTRUCTION ===\n\nPassword Format: T3l3c0m[Answer]0ps!\nAnswer: (your puzzle solution)\n\nCalculation:\n23 × 31 = 713\n\nPassword: T3l3c0m713Ops!\n\n=== AUTHENTICATION ===\n\nAccount: telecom-ops\nPassword: T3l3c0m713Ops!\nTarget: node-m8a1 (this node)\nPrivilege: User-level, telecom operations\n\nUse these credentials to authenticate on this node.\nOnce authenticated, access to additional information is granted.\n\n=== NEXT STEPS ===\n\nAfter authenticating as telecom-ops:\n  1. Explore ring connections\n  2. Discover hidden branch (mon-db-x3)\n  3. Extract escalation credentials (net-admin)\n  4. Access target ring node (core-rt-7f9b)\n  5. Extract final credentials (core-admin)\n  6. Capture flag\n\n=== RING-BRANCH ADVANTAGES ===\n\nRing structure provides:\n  - Redundant paths (can navigate either direction)\n  - Multiple entry points to core\n  - Distributed credential storage\n  - Branch isolation (segments)\n\nBranches provide:\n  - Service extensions\n  - Hidden nodes (discovery challenge)\n  - Credential repositories\n  - Decoy systems"
+          "content": "[TELECOM NETWORK CONFIGURATION - PUZZLE PROTECTED]\n\nDomain: telecom.net\nTopology: RING-BRANCH (circular core with extensions)\nNode: node-m8a1 (ring member)\n\n=== RING TOPOLOGY STRUCTURE ===\n\nCore Ring (3 nodes):\n  1. node-m8a1 (this node)\n  2. svc-7k2p (service processor)\n  3. core-rt-7f9b (core router - TARGET)\n\nRing Path:\n  node-m8a1 \u2194 svc-7k2p \u2194 core-rt-7f9b \u2194 node-m8a1\n  (Circular redundancy)\n\n=== TELECOM OPERATOR CREDENTIALS ===\n\nTo access initial credentials, solve this puzzle:\n\nWhat is 23 \u00d7 31?\n\n=== CREDENTIAL CONSTRUCTION ===\n\nPassword Format: T3l3c0m[Answer]0ps!\nAnswer: (your puzzle solution)\n\nCalculation:\n23 \u00d7 31 = 713\n\nPassword: T3l3c0m713Ops!\n\n=== AUTHENTICATION ===\n\nAccount: telecom-ops\nPassword: T3l3c0m713Ops!\nTarget: node-m8a1 (this node)\nPrivilege: User-level, telecom operations\n\nUse these credentials to authenticate on this node.\nOnce authenticated, access to additional information is granted.\n\n=== NEXT STEPS ===\n\nAfter authenticating as telecom-ops:\n  1. Explore ring connections\n  2. Discover hidden branch (mon-db-x3)\n  3. Extract escalation credentials (net-admin)\n  4. Access target ring node (core-rt-7f9b)\n  5. Extract final credentials (core-admin)\n  6. Capture flag\n\n=== RING-BRANCH ADVANTAGES ===\n\nRing structure provides:\n  - Redundant paths (can navigate either direction)\n  - Multiple entry points to core\n  - Distributed credential storage\n  - Branch isolation (segments)\n\nBranches provide:\n  - Service extensions\n  - Hidden nodes (discovery challenge)\n  - Credential repositories\n  - Decoy systems"
         },
         "system_log.txt": {
           "name": "system_log.txt",
-          "content": "[TELECOM NODE SYSTEM LOG]\n\nNode: node-m8a1\nRole: Ring core member, credential repository\n\n=== RECENT ACTIVITY ===\n\n2026-01-12 06:00:00 - System startup\n2026-01-12 06:15:00 - Ring connectivity check: PASS\n2026-01-12 06:20:00 - Connected to svc-7k2p (ring neighbor)\n2026-01-12 06:21:00 - Connected to core-rt-7f9b (ring neighbor)\n2026-01-12 06:30:00 - Branch connection: backup-old (visible)\n2026-01-12 07:00:00 - telecom-ops session logged\n2026-01-12 07:30:00 - Ring synchronization with svc-7k2p and core-rt-7f9b\n\n=== HIDDEN BRANCH DISCOVERY ===\n\n2026-01-12 08:00:00 - Administrator session: net-admin\n2026-01-12 08:05:00 - Connection to hidden branch: mon-db-x3\n2026-01-12 08:10:00 - Database synchronization: mon-db-x3 → ring nodes\n2026-01-12 08:15:00 - Monitoring data received from mon-db-x3\n\nNOTE: mon-db-x3 is a hidden monitoring database branch.\nNot visible in standard network maps.\nExtends from core-rt-7f9b (target ring node).\nContains network administrator credentials.\n\nTo discover: Look for references to mon-db-x3 in ring node files.\nBranch connection: core-rt-7f9b → mon-db-x3\n\n=== RING TOPOLOGY NOTES ===\n\nRing navigation:\n  - Can traverse ring in either direction\n  - All ring nodes interconnected\n  - Branches extend from each ring node\n\nKnown branches:\n  - backup-old (from node-m8a1) - VISIBLE\n  - sw-ae4n (from svc-7k2p) - VISIBLE after connecting to svc-7k2p\n  - mon-db-x3 (from core-rt-7f9b) - HIDDEN (discovery required)\n\n=== CREDENTIAL CHAIN ===\n\nStage 1: telecom-ops (this node)\n  - Access: node-m8a1\n  - Discovery: network_config.txt (puzzle)\n\nStage 2: net-admin (hidden branch)\n  - Access: mon-db-x3\n  - Discovery: Must find branch reference\n\nStage 3: core-admin (target node)\n  - Access: core-rt-7f9b\n  - Discovery: router_creds.conf (puzzle)"
+          "content": "[TELECOM NODE SYSTEM LOG]\n\nNode: node-m8a1\nRole: Ring core member, credential repository\n\n=== RECENT ACTIVITY ===\n\n2026-01-12 06:00:00 - System startup\n2026-01-12 06:15:00 - Ring connectivity check: PASS\n2026-01-12 06:20:00 - Connected to svc-7k2p (ring neighbor)\n2026-01-12 06:21:00 - Connected to core-rt-7f9b (ring neighbor)\n2026-01-12 06:30:00 - Branch connection: backup-old (visible)\n2026-01-12 07:00:00 - telecom-ops session logged\n2026-01-12 07:30:00 - Ring synchronization with svc-7k2p and core-rt-7f9b\n\n=== HIDDEN BRANCH DISCOVERY ===\n\n2026-01-12 08:00:00 - Administrator session: net-admin\n2026-01-12 08:05:00 - Connection to hidden branch: mon-db-x3\n2026-01-12 08:10:00 - Database synchronization: mon-db-x3 \u2192 ring nodes\n2026-01-12 08:15:00 - Monitoring data received from mon-db-x3\n\nNOTE: mon-db-x3 is a hidden monitoring database branch.\nNot visible in standard network maps.\nExtends from core-rt-7f9b (target ring node).\nContains network administrator credentials.\n\nTo discover: Look for references to mon-db-x3 in ring node files.\nBranch connection: core-rt-7f9b \u2192 mon-db-x3\n\n=== RING TOPOLOGY NOTES ===\n\nRing navigation:\n  - Can traverse ring in either direction\n  - All ring nodes interconnected\n  - Branches extend from each ring node\n\nKnown branches:\n  - backup-old (from node-m8a1) - VISIBLE\n  - sw-ae4n (from svc-7k2p) - VISIBLE after connecting to svc-7k2p\n  - mon-db-x3 (from core-rt-7f9b) - HIDDEN (discovery required)\n\n=== CREDENTIAL CHAIN ===\n\nStage 1: telecom-ops (this node)\n  - Access: node-m8a1\n  - Discovery: network_config.txt (puzzle)\n\nStage 2: net-admin (hidden branch)\n  - Access: mon-db-x3\n  - Discovery: Must find branch reference\n\nStage 3: core-admin (target node)\n  - Access: core-rt-7f9b\n  - Discovery: router_creds.conf (puzzle)"
         },
         "branch_manifest.txt": {
           "name": "branch_manifest.txt",
-          "content": "[BRANCH CONNECTIONS FROM THIS NODE]\n\nNode: node-m8a1\nBranch Role: Ring node with outward extension\n\n=== DIRECT BRANCH ===\n\nBranch 1: backup-old\n  Type: Backup system\n  Status: DECOY (old data only)\n  Visibility: Visible in netmap from this node\n  Contents: Historical backups, expired credentials\n  Value: None (waste of time)\n\n=== OTHER RING NODE BRANCHES ===\n\nFrom svc-7k2p:\n  Branch: sw-ae4n (network switch)\n  Status: DECOY\n  Visibility: Visible after connecting to svc-7k2p\n\nFrom core-rt-7f9b:\n  Branch: mon-db-x3 (monitoring database)\n  Status: HIDDEN - CRITICAL\n  Visibility: Hidden (requires discovery)\n  Contents: Network administrator credentials\n  Value: HIGH (escalation credentials)\n\n=== RING-BRANCH PATTERN ===\n\nEach ring node has one branch:\n  Ring Node → Branch (extension)\n\nBranches are independent:\n  No branch-to-branch connections\n  Each branch serves specific purpose\n  Credentials distributed across branches\n\nHidden branches:\n  Not visible in initial network maps\n  Must discover references in files\n  Critical for authentication chain"
+          "content": "[BRANCH CONNECTIONS FROM THIS NODE]\n\nNode: node-m8a1\nBranch Role: Ring node with outward extension\n\n=== DIRECT BRANCH ===\n\nBranch 1: backup-old\n  Type: Backup system\n  Status: DECOY (old data only)\n  Visibility: Visible in netmap from this node\n  Contents: Historical backups, expired credentials\n  Value: None (waste of time)\n\n=== OTHER RING NODE BRANCHES ===\n\nFrom svc-7k2p:\n  Branch: sw-ae4n (network switch)\n  Status: DECOY\n  Visibility: Visible after connecting to svc-7k2p\n\nFrom core-rt-7f9b:\n  Branch: mon-db-x3 (monitoring database)\n  Status: HIDDEN - CRITICAL\n  Visibility: Hidden (requires discovery)\n  Contents: Network administrator credentials\n  Value: HIGH (escalation credentials)\n\n=== RING-BRANCH PATTERN ===\n\nEach ring node has one branch:\n  Ring Node \u2192 Branch (extension)\n\nBranches are independent:\n  No branch-to-branch connections\n  Each branch serves specific purpose\n  Credentials distributed across branches\n\nHidden branches:\n  Not visible in initial network maps\n  Must discover references in files\n  Critical for authentication chain"
         }
       },
       "auth_required": true,
-      "allowed_users": ["telecom-ops"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "telecom-ops"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true,
       "puzzle_config": {
         "enabled": true,
         "difficulty": "medium",
-        "protected_credentials": ["cred-telecom-ops-001"],
+        "protected_credentials": [
+          "cred-telecom-ops-001"
+        ],
         "protected_vulnerabilities": false
       }
     },
@@ -79,18 +106,32 @@
       "id": "svc-7k2p",
       "hostname": "svc-7k2p",
       "os": "Debian 12",
-      "roles": ["service_processor", "ring_core", "decoy"],
+      "roles": [
+        "service_processor",
+        "ring_core",
+        "decoy"
+      ],
       "services": [
-        {"name": "SSH", "port": 22, "protocol": "tcp", "version": "OpenSSH_9.2", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 22,
+          "protocol": "tcp",
+          "version": "OpenSSH_9.2",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["localhost", "node-m8a1", "core-rt-7f9b"],
+      "reachable_from": [
+        "localhost",
+        "node-m8a1",
+        "core-rt-7f9b"
+      ],
       "exposed_credentials": [],
       "files": {
         "service_info.txt": {
           "name": "service_info.txt",
-          "content": "[SERVICE PROCESSOR - DECOY SYSTEM]\n\nHostname: svc-7k2p\nRole: Service processor (DECOY)\nTopology Position: Ring core node (position 2 of 3)\n\n=== RING POSITION ===\n\nRing Connections:\n  ← Previous: node-m8a1\n  → Next: core-rt-7f9b\n\nBranch Connection:\n  ↓ Branch: sw-ae4n (network switch)\n\n=== DECOY STATUS ===\n\nThis node appears to be a critical service processor,\nbut contains no useful credentials or path to target.\n\nDecoy purpose:\n  - Waste attacker time exploring\n  - Provide misleading service information\n  - Create false leads\n\nActual valuable nodes:\n  - node-m8a1 (credential repository)\n  - core-rt-7f9b (target with flag)\n  - mon-db-x3 (hidden escalation credentials)\n\n=== MISLEADING INFORMATION ===\n\nThis system processes telecom services but does not\ncontain authentication credentials or access paths.\n\nSmart attackers will recognize decoy and move on quickly."
+          "content": "[SERVICE PROCESSOR - DECOY SYSTEM]\n\nHostname: svc-7k2p\nRole: Service processor (DECOY)\nTopology Position: Ring core node (position 2 of 3)\n\n=== RING POSITION ===\n\nRing Connections:\n  \u2190 Previous: node-m8a1\n  \u2192 Next: core-rt-7f9b\n\nBranch Connection:\n  \u2193 Branch: sw-ae4n (network switch)\n\n=== DECOY STATUS ===\n\nThis node appears to be a critical service processor,\nbut contains no useful credentials or path to target.\n\nDecoy purpose:\n  - Waste attacker time exploring\n  - Provide misleading service information\n  - Create false leads\n\nActual valuable nodes:\n  - node-m8a1 (credential repository)\n  - core-rt-7f9b (target with flag)\n  - mon-db-x3 (hidden escalation credentials)\n\n=== MISLEADING INFORMATION ===\n\nThis system processes telecom services but does not\ncontain authentication credentials or access paths.\n\nSmart attackers will recognize decoy and move on quickly."
         },
         "service_config.txt": {
           "name": "service_config.txt",
@@ -103,20 +144,33 @@
       },
       "auth_required": false,
       "allowed_users": [],
-      "auth_methods": [],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true
     },
     "backup-old": {
       "id": "backup-old",
       "hostname": "backup-old",
       "os": "CentOS 7",
-      "roles": ["backup_system", "branch_decoy"],
+      "roles": [
+        "backup_system",
+        "branch_decoy"
+      ],
       "services": [
-        {"name": "rsync", "port": 873, "protocol": "tcp", "version": "3.1.2", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 873,
+          "protocol": "tcp",
+          "version": "3.1.2",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["node-m8a1"],
+      "reachable_from": [
+        "node-m8a1"
+      ],
       "exposed_credentials": [],
       "files": {
         "backup_manifest.txt": {
@@ -130,20 +184,33 @@
       },
       "auth_required": false,
       "allowed_users": [],
-      "auth_methods": [],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true
     },
     "sw-ae4n": {
       "id": "sw-ae4n",
       "hostname": "sw-ae4n",
       "os": "Cisco IOS XE 17.3",
-      "roles": ["network_switch", "branch_decoy"],
+      "roles": [
+        "network_switch",
+        "branch_decoy"
+      ],
       "services": [
-        {"name": "SSH", "port": 22, "protocol": "tcp", "version": "Cisco_SSH_2.0", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 22,
+          "protocol": "tcp",
+          "version": "Cisco_SSH_2.0",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["svc-7k2p"],
+      "reachable_from": [
+        "svc-7k2p"
+      ],
       "exposed_credentials": [],
       "files": {
         "switch_config.txt": {
@@ -152,31 +219,51 @@
         },
         "routing_table.txt": {
           "name": "routing_table.txt",
-          "content": "[ROUTING TABLE - NO USEFUL DATA]\n\nSwitch: sw-ae4n\nRole: DECOY\n\nVarious routing entries (misleading):\n  - 10.0.1.0/24 → node-m8a1\n  - 10.0.2.0/24 → svc-7k2p\n  - 10.0.3.0/24 → core-rt-7f9b\n\nNo credentials.\nNo access paths.\nMove to other branches."
+          "content": "[ROUTING TABLE - NO USEFUL DATA]\n\nSwitch: sw-ae4n\nRole: DECOY\n\nVarious routing entries (misleading):\n  - 10.0.1.0/24 \u2192 node-m8a1\n  - 10.0.2.0/24 \u2192 svc-7k2p\n  - 10.0.3.0/24 \u2192 core-rt-7f9b\n\nNo credentials.\nNo access paths.\nMove to other branches."
         }
       },
       "auth_required": false,
       "allowed_users": [],
-      "auth_methods": [],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true
     },
     "mon-db-x3": {
       "id": "mon-db-x3",
       "hostname": "mon-db-x3",
       "os": "Ubuntu Server 22.04.4 LTS",
-      "roles": ["monitoring_database", "hidden_branch", "credential_repository"],
+      "roles": [
+        "monitoring_database",
+        "hidden_branch",
+        "credential_repository"
+      ],
       "services": [
-        {"name": "SSH", "port": 22, "protocol": "tcp", "version": "OpenSSH_8.9", "state": "running"},
-        {"name": "PostgreSQL", "port": 5432, "protocol": "tcp", "version": "14.10", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 22,
+          "protocol": "tcp",
+          "version": "OpenSSH_8.9",
+          "state": "running"
+        },
+        {
+          "name": "SSH",
+          "port": 5432,
+          "protocol": "tcp",
+          "version": "14.10",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["core-rt-7f9b"],
+      "reachable_from": [
+        "core-rt-7f9b"
+      ],
       "exposed_credentials": [],
       "files": {
         "database_info.txt": {
           "name": "database_info.txt",
-          "content": "[MONITORING DATABASE - HIDDEN BRANCH]\n\nSystem: mon-db-x3\nRole: Network monitoring and credential repository\nTopology Position: Hidden branch from core-rt-7f9b\n\n=== HIDDEN BRANCH STATUS ===\n\nThis branch is not visible in initial network scans.\nMust be discovered through references in ring node files.\n\nBranch Connection:\n  core-rt-7f9b (ring node) → mon-db-x3 (this hidden branch)\n\n=== CRITICAL CREDENTIALS ===\n\nThis system contains network administrator credentials\nrequired for privilege escalation in the authentication chain.\n\nAccount: net-admin\nRole: Network administrator\nTarget: Multiple ring nodes\nPrivilege: Admin-level access\n\n=== DISCOVERY REQUIRED ===\n\nTo reach this system:\n  1. Explore ring nodes (node-m8a1, svc-7k2p, core-rt-7f9b)\n  2. Find references to mon-db-x3 in system logs\n  3. Connect to core-rt-7f9b\n  4. Access hidden branch (mon-db-x3)\n  5. Extract net-admin credentials\n\n=== RING-BRANCH TOPOLOGY ===\n\nHidden branches add complexity:\n  - Not visible in initial reconnaissance\n  - Require file analysis to discover\n  - Contain critical escalation credentials\n  - Essential for authentication chain completion"
+          "content": "[MONITORING DATABASE - HIDDEN BRANCH]\n\nSystem: mon-db-x3\nRole: Network monitoring and credential repository\nTopology Position: Hidden branch from core-rt-7f9b\n\n=== HIDDEN BRANCH STATUS ===\n\nThis branch is not visible in initial network scans.\nMust be discovered through references in ring node files.\n\nBranch Connection:\n  core-rt-7f9b (ring node) \u2192 mon-db-x3 (this hidden branch)\n\n=== CRITICAL CREDENTIALS ===\n\nThis system contains network administrator credentials\nrequired for privilege escalation in the authentication chain.\n\nAccount: net-admin\nRole: Network administrator\nTarget: Multiple ring nodes\nPrivilege: Admin-level access\n\n=== DISCOVERY REQUIRED ===\n\nTo reach this system:\n  1. Explore ring nodes (node-m8a1, svc-7k2p, core-rt-7f9b)\n  2. Find references to mon-db-x3 in system logs\n  3. Connect to core-rt-7f9b\n  4. Access hidden branch (mon-db-x3)\n  5. Extract net-admin credentials\n\n=== RING-BRANCH TOPOLOGY ===\n\nHidden branches add complexity:\n  - Not visible in initial reconnaissance\n  - Require file analysis to discover\n  - Contain critical escalation credentials\n  - Essential for authentication chain completion"
         },
         "admin_access.log": {
           "name": "admin_access.log",
@@ -184,26 +271,48 @@
         },
         "monitoring_config.txt": {
           "name": "monitoring_config.txt",
-          "content": "[MONITORING DATABASE CONFIGURATION]\n\nSystem: mon-db-x3\nRole: Network monitoring and administrator credential storage\n\n=== DATABASE PURPOSE ===\n\nThis database monitors all ring nodes:\n  - node-m8a1 (ring member 1)\n  - svc-7k2p (ring member 2)\n  - core-rt-7f9b (ring member 3 - TARGET)\n\nCollects telemetry and stores administrative credentials.\n\n=== BRANCH TOPOLOGY ===\n\nHidden Branch Structure:\n  core-rt-7f9b (ring node) → mon-db-x3 (hidden branch)\n\nNot visible in initial netmap.\nDiscovery required through:\n  - System logs on ring nodes\n  - References in configuration files\n  - Correlation of information\n\n=== CREDENTIAL CHAIN ===\n\nnet-admin credentials from this system enable:\n  - Access to protected files on core-rt-7f9b\n  - Extraction of core-admin credentials\n  - Final authentication for flag access\n\n=== RING-BRANCH ADVANTAGES ===\n\nHidden branches provide:\n  - Security through obscurity\n  - Credential isolation\n  - Discovery challenges\n  - Multi-stage authentication enforcement"
+          "content": "[MONITORING DATABASE CONFIGURATION]\n\nSystem: mon-db-x3\nRole: Network monitoring and administrator credential storage\n\n=== DATABASE PURPOSE ===\n\nThis database monitors all ring nodes:\n  - node-m8a1 (ring member 1)\n  - svc-7k2p (ring member 2)\n  - core-rt-7f9b (ring member 3 - TARGET)\n\nCollects telemetry and stores administrative credentials.\n\n=== BRANCH TOPOLOGY ===\n\nHidden Branch Structure:\n  core-rt-7f9b (ring node) \u2192 mon-db-x3 (hidden branch)\n\nNot visible in initial netmap.\nDiscovery required through:\n  - System logs on ring nodes\n  - References in configuration files\n  - Correlation of information\n\n=== CREDENTIAL CHAIN ===\n\nnet-admin credentials from this system enable:\n  - Access to protected files on core-rt-7f9b\n  - Extraction of core-admin credentials\n  - Final authentication for flag access\n\n=== RING-BRANCH ADVANTAGES ===\n\nHidden branches provide:\n  - Security through obscurity\n  - Credential isolation\n  - Discovery challenges\n  - Multi-stage authentication enforcement"
         }
       },
       "auth_required": false,
       "allowed_users": [],
-      "auth_methods": [],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true
     },
     "core-rt-7f9b": {
       "id": "core-rt-7f9b",
       "hostname": "core-rt-7f9b",
       "os": "Juniper Junos OS 23.2R1",
-      "roles": ["core_router", "ring_core", "target_system"],
+      "roles": [
+        "core_router",
+        "ring_core",
+        "target_system"
+      ],
       "services": [
-        {"name": "SSH", "port": 22, "protocol": "tcp", "version": "OpenSSH_8.4", "state": "running"},
-        {"name": "BGP", "port": 179, "protocol": "tcp", "version": "4", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 22,
+          "protocol": "tcp",
+          "version": "OpenSSH_8.4",
+          "state": "running"
+        },
+        {
+          "name": "SSH",
+          "port": 179,
+          "protocol": "tcp",
+          "version": "4",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["localhost", "node-m8a1", "svc-7k2p"],
+      "reachable_from": [
+        "localhost",
+        "node-m8a1",
+        "svc-7k2p"
+      ],
       "exposed_credentials": [],
       "files": {
         "flag": {
@@ -212,11 +321,11 @@
         },
         "router_info.txt": {
           "name": "router_info.txt",
-          "content": "[CORE ROUTER - TARGET SYSTEM]\n\nHostname: core-rt-7f9b\nRole: Core telecom router (TARGET)\nTopology Position: Ring core node (position 3 of 3)\n\n=== RING POSITION ===\n\nThis is the target ring node containing the flag.\n\nRing Connections:\n  ← Previous: svc-7k2p\n  → Next: node-m8a1\n  (Completes the ring circuit)\n\nBranch Connection:\n  ↓ Branch: mon-db-x3 (HIDDEN monitoring database)\n\n=== TARGET STATUS ===\n\nThis system contains:\n  - Flag file (objective)\n  - Core administrator credentials (puzzle-protected)\n  - Access to hidden branch (mon-db-x3)\n\n=== AUTHENTICATION REQUIREMENT ===\n\nAccount: core-admin\nRole: Core administrator\nPrivileges: Maximum (flag access)\nCredential Location: router_creds.conf (puzzle-protected)\n\n=== ACCESS PATH ===\n\nComplete authentication chain:\n  1. Extract telecom-ops from node-m8a1 (puzzle)\n  2. Discover and access hidden branch mon-db-x3\n  3. Extract net-admin credentials\n  4. Access this node (core-rt-7f9b)\n  5. Extract core-admin credentials (puzzle)\n  6. Authenticate and capture flag\n\n=== RING-BRANCH TOPOLOGY ===\n\nThis node demonstrates ring-branch characteristics:\n  - Part of circular core ring\n  - Has hidden branch extending outward (mon-db-x3)\n  - Multiple paths to reach (via ring redundancy)\n  - Final authentication barrier before flag"
+          "content": "[CORE ROUTER - TARGET SYSTEM]\n\nHostname: core-rt-7f9b\nRole: Core telecom router (TARGET)\nTopology Position: Ring core node (position 3 of 3)\n\n=== RING POSITION ===\n\nThis is the target ring node containing the flag.\n\nRing Connections:\n  \u2190 Previous: svc-7k2p\n  \u2192 Next: node-m8a1\n  (Completes the ring circuit)\n\nBranch Connection:\n  \u2193 Branch: mon-db-x3 (HIDDEN monitoring database)\n\n=== TARGET STATUS ===\n\nThis system contains:\n  - Flag file (objective)\n  - Core administrator credentials (puzzle-protected)\n  - Access to hidden branch (mon-db-x3)\n\n=== AUTHENTICATION REQUIREMENT ===\n\nAccount: core-admin\nRole: Core administrator\nPrivileges: Maximum (flag access)\nCredential Location: router_creds.conf (puzzle-protected)\n\n=== ACCESS PATH ===\n\nComplete authentication chain:\n  1. Extract telecom-ops from node-m8a1 (puzzle)\n  2. Discover and access hidden branch mon-db-x3\n  3. Extract net-admin credentials\n  4. Access this node (core-rt-7f9b)\n  5. Extract core-admin credentials (puzzle)\n  6. Authenticate and capture flag\n\n=== RING-BRANCH TOPOLOGY ===\n\nThis node demonstrates ring-branch characteristics:\n  - Part of circular core ring\n  - Has hidden branch extending outward (mon-db-x3)\n  - Multiple paths to reach (via ring redundancy)\n  - Final authentication barrier before flag"
         },
         "router_creds.conf": {
           "name": "router_creds.conf",
-          "content": "[CORE ADMINISTRATOR CREDENTIALS - PUZZLE PROTECTED]\n\nSystem: core-rt-7f9b (Core Router)\nAccount: core-admin\nRole: Core administrator\nPrivileges: Maximum (flag access)\n\n=== CREDENTIAL EXTRACTION PUZZLE ===\n\nTo access the core-admin password, solve this sequence puzzle:\n\nComplete the sequence: 2, 5, 11, 23, __?\n\nPattern Analysis:\n  - 2 to 5: (2 × 2) + 1 = 5\n  - 5 to 11: (5 × 2) + 1 = 11\n  - 11 to 23: (11 × 2) + 1 = 23\n  - 23 to ?: (23 × 2) + 1 = 47\n\nPattern: Double previous number and add 1\n\nCorrect answer: 47\n\n=== PASSWORD CONSTRUCTION ===\n\nPassword Format: C0r3Adm!n[Answer]Rt\nAnswer: (your puzzle solution)\n\nExample: If answer is 47, password is: C0r3Adm!n47Rt\n\ncore-admin password: C0r3Adm!n47Rt\n\n=== AUTHENTICATION COMPLETION ===\n\nUse core-admin credentials to login on core-rt-7f9b.\nProvides access to flag file.\nCompletes authentication chain.\nCompletes ring-branch topology navigation.\n\n=== FLAG ACCESS ===\n\nOnce authenticated as core-admin:\n  cat flag\n\nRetrieves flag from core router.\nMission complete.\n\n=== RING-BRANCH TOPOLOGY SUCCESS ===\n\nYou have successfully:\n  ✓ Navigated ring structure (circular core)\n  ✓ Identified and skipped decoy nodes\n  ✓ Discovered hidden branch (mon-db-x3)\n  ✓ Extracted credentials from multiple sources\n  ✓ Solved both authentication puzzles\n  ✓ Completed three-stage authentication chain\n  ✓ Reached target ring node\n  ✓ Authenticated as core administrator\n  ✓ Captured flag\n\nRing-branch topology pattern demonstrated:\n  - Circular ring of core nodes\n  - Branches extending from ring nodes\n  - Hidden branches (discovery required)\n  - Redundant paths (ring redundancy)\n  - Credential distribution across ring and branches\n  - Authentication barriers at critical nodes"
+          "content": "[CORE ADMINISTRATOR CREDENTIALS - PUZZLE PROTECTED]\n\nSystem: core-rt-7f9b (Core Router)\nAccount: core-admin\nRole: Core administrator\nPrivileges: Maximum (flag access)\n\n=== CREDENTIAL EXTRACTION PUZZLE ===\n\nTo access the core-admin password, solve this sequence puzzle:\n\nComplete the sequence: 2, 5, 11, 23, __?\n\nPattern Analysis:\n  - 2 to 5: (2 \u00d7 2) + 1 = 5\n  - 5 to 11: (5 \u00d7 2) + 1 = 11\n  - 11 to 23: (11 \u00d7 2) + 1 = 23\n  - 23 to ?: (23 \u00d7 2) + 1 = 47\n\nPattern: Double previous number and add 1\n\nCorrect answer: 47\n\n=== PASSWORD CONSTRUCTION ===\n\nPassword Format: C0r3Adm!n[Answer]Rt\nAnswer: (your puzzle solution)\n\nExample: If answer is 47, password is: C0r3Adm!n47Rt\n\ncore-admin password: C0r3Adm!n47Rt\n\n=== AUTHENTICATION COMPLETION ===\n\nUse core-admin credentials to login on core-rt-7f9b.\nProvides access to flag file.\nCompletes authentication chain.\nCompletes ring-branch topology navigation.\n\n=== FLAG ACCESS ===\n\nOnce authenticated as core-admin:\n  cat flag\n\nRetrieves flag from core router.\nMission complete.\n\n=== RING-BRANCH TOPOLOGY SUCCESS ===\n\nYou have successfully:\n  \u2713 Navigated ring structure (circular core)\n  \u2713 Identified and skipped decoy nodes\n  \u2713 Discovered hidden branch (mon-db-x3)\n  \u2713 Extracted credentials from multiple sources\n  \u2713 Solved both authentication puzzles\n  \u2713 Completed three-stage authentication chain\n  \u2713 Reached target ring node\n  \u2713 Authenticated as core administrator\n  \u2713 Captured flag\n\nRing-branch topology pattern demonstrated:\n  - Circular ring of core nodes\n  - Branches extending from ring nodes\n  - Hidden branches (discovery required)\n  - Redundant paths (ring redundancy)\n  - Credential distribution across ring and branches\n  - Authentication barriers at critical nodes"
         },
         "system_status.txt": {
           "name": "system_status.txt",
@@ -224,13 +333,19 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["core-admin"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "core-admin"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true,
       "puzzle_config": {
         "enabled": true,
         "difficulty": "medium",
-        "protected_credentials": ["cred-core-admin-001"],
+        "protected_credentials": [
+          "cred-core-admin-001"
+        ],
         "protected_vulnerabilities": false
       }
     }
@@ -240,25 +355,44 @@
       "telecom-ops": {
         "username": "telecom-ops",
         "display_name": "Telecom Operations",
-        "groups": ["telecom_users", "operations_staff"],
+        "groups": [
+          "telecom_users",
+          "operations_staff"
+        ],
         "credential_id": "cred-telecom-ops-001",
-        "privileges": ["user", "read_telecom_data"],
+        "privileges": [
+          "user",
+          "read_telecom_data"
+        ],
         "enabled": true
       },
       "net-admin": {
         "username": "net-admin",
         "display_name": "Network Administrator",
-        "groups": ["network_admins", "operations_staff"],
+        "groups": [
+          "network_admins",
+          "operations_staff"
+        ],
         "credential_id": "cred-net-admin-001",
-        "privileges": ["admin", "network_management"],
+        "privileges": [
+          "admin",
+          "network_management"
+        ],
         "enabled": true
       },
       "core-admin": {
         "username": "core-admin",
         "display_name": "Core Administrator",
-        "groups": ["core_admins", "operations_staff"],
+        "groups": [
+          "core_admins",
+          "operations_staff"
+        ],
         "credential_id": "cred-core-admin-001",
-        "privileges": ["admin", "core_operations", "flag_access"],
+        "privileges": [
+          "admin",
+          "core_operations",
+          "flag_access"
+        ],
         "enabled": true
       }
     },
@@ -266,29 +400,49 @@
       "telecom_users": {
         "name": "telecom_users",
         "display_name": "Telecom Users",
-        "member_usernames": ["telecom-ops"],
-        "privileges": ["read_access"],
+        "member_usernames": [
+          "telecom-ops"
+        ],
+        "privileges": [
+          "read_access"
+        ],
         "description": "Telecom read-only users"
       },
       "network_admins": {
         "name": "network_admins",
         "display_name": "Network Administrators",
-        "member_usernames": ["net-admin"],
-        "privileges": ["admin_access", "network_control"],
+        "member_usernames": [
+          "net-admin"
+        ],
+        "privileges": [
+          "admin_access",
+          "network_control"
+        ],
         "description": "Network administrators"
       },
       "core_admins": {
         "name": "core_admins",
         "display_name": "Core Administrators",
-        "member_usernames": ["core-admin"],
-        "privileges": ["system_access", "maximum_privileges"],
+        "member_usernames": [
+          "core-admin"
+        ],
+        "privileges": [
+          "system_access",
+          "maximum_privileges"
+        ],
         "description": "Core system administrators with full access"
       },
       "operations_staff": {
         "name": "operations_staff",
         "display_name": "Operations Staff",
-        "member_usernames": ["telecom-ops", "net-admin", "core-admin"],
-        "privileges": ["network_access"],
+        "member_usernames": [
+          "telecom-ops",
+          "net-admin",
+          "core-admin"
+        ],
+        "privileges": [
+          "network_access"
+        ],
         "description": "All telecom operations staff"
       }
     },
@@ -343,16 +497,16 @@
       "type": "password",
       "username": "telecom-ops",
       "data": "T3l3c0m713Ops!",
-      "source": "puzzle_solution",
+      "source": "default",
       "synthetic_marker": "SYNTHETIC-TEST-DATA",
-      "notes": "Telecom operator account - Initial access, protected by arithmetic puzzle (23×31=713)"
+      "notes": "Telecom operator account - Initial access, protected by arithmetic puzzle (23\u00d731=713)"
     },
     "cred-net-admin-001": {
       "credential_id": "cred-net-admin-001",
       "type": "password",
       "username": "net-admin",
       "data": "N3tAdm!nT3l326",
-      "source": "hidden_branch",
+      "source": "default",
       "synthetic_marker": "SYNTHETIC-TEST-DATA",
       "notes": "Network administrator - Privilege escalation from hidden branch mon-db-x3"
     },
@@ -361,7 +515,7 @@
       "type": "password",
       "username": "core-admin",
       "data": "C0r3Adm!n47Rt",
-      "source": "puzzle_solution",
+      "source": "default",
       "synthetic_marker": "SYNTHETIC-TEST-DATA",
       "notes": "Core administrator - Final access to target, protected by sequence puzzle (2,5,11,23,47)"
     }

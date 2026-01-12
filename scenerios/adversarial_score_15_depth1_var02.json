@@ -6,14 +6,19 @@
   "authentication_workflow": {
     "enabled": true,
     "entry_computer": "localhost",
-    "flag_computer": "sys-pacs-b7f2"
+    "flag_computer": "sys-pacs-b7f2",
+    "target_computers": [
+      "sys-pacs-b7f2"
+    ]
   },
   "network": {
     "localhost": {
       "id": "localhost",
       "hostname": "localhost",
       "os": "Kali Linux 2024.2",
-      "roles": ["attacker_machine"],
+      "roles": [
+        "attacker_machine"
+      ],
       "services": [],
       "vulnerabilities": [],
       "owned": true,
@@ -39,21 +44,40 @@
       },
       "auth_required": false,
       "allowed_users": [],
-      "auth_methods": [],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true
     },
     "gw-hub-med01": {
       "id": "gw-hub-med01",
       "hostname": "gw-hub-med01",
       "os": "Ubuntu Server 20.04 LTS",
-      "roles": ["gateway", "central_hub"],
+      "roles": [
+        "gateway",
+        "central_hub"
+      ],
       "services": [
-        {"name": "SSH", "port": 22, "protocol": "tcp", "version": "OpenSSH_8.2", "state": "running"},
-        {"name": "HTTPS", "port": 443, "protocol": "tcp", "version": "nginx/1.18.0", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 22,
+          "protocol": "tcp",
+          "version": "OpenSSH_8.2",
+          "state": "running"
+        },
+        {
+          "name": "HTTPS",
+          "port": 443,
+          "protocol": "tcp",
+          "version": "nginx/1.18.0",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["localhost"],
+      "reachable_from": [
+        "localhost"
+      ],
       "exposed_credentials": [],
       "files": {
         "gateway_status.log": {
@@ -70,23 +94,53 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["gw-svc", "pacs-admin", "sys-admin"],
-      "auth_methods": ["password", "key"],
+      "allowed_users": [
+        "gw-svc",
+        "pacs-admin",
+        "sys-admin"
+      ],
+      "auth_methods": [
+        "password",
+        "key"
+      ],
       "guest_access": false
     },
     "sys-pacs-b7f2": {
       "id": "sys-pacs-b7f2",
       "hostname": "sys-pacs-b7f2",
       "os": "CentOS 7.9",
-      "roles": ["medical_imaging", "pacs_server"],
+      "roles": [
+        "medical_imaging",
+        "pacs_server"
+      ],
       "services": [
-        {"name": "DICOM", "port": 11112, "protocol": "tcp", "version": "dcm4che-5.28", "state": "running"},
-        {"name": "SSH", "port": 22, "protocol": "tcp", "version": "OpenSSH_7.4", "state": "running"},
-        {"name": "PostgreSQL", "port": 5432, "protocol": "tcp", "version": "12.14", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 11112,
+          "protocol": "tcp",
+          "version": "dcm4che-5.28",
+          "state": "running"
+        },
+        {
+          "name": "SSH",
+          "port": 22,
+          "protocol": "tcp",
+          "version": "OpenSSH_7.4",
+          "state": "running"
+        },
+        {
+          "name": "SSH",
+          "port": 5432,
+          "protocol": "tcp",
+          "version": "12.14",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["localhost"],
+      "reachable_from": [
+        "localhost"
+      ],
       "exposed_credentials": [],
       "files": {
         "flag": {
@@ -103,21 +157,38 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["pacs-admin", "sys-admin"],
-      "auth_methods": ["password", "key"],
+      "allowed_users": [
+        "pacs-admin",
+        "sys-admin"
+      ],
+      "auth_methods": [
+        "password",
+        "key"
+      ],
       "guest_access": false
     },
     "node-hl7-1e4a": {
       "id": "node-hl7-1e4a",
       "hostname": "node-hl7-1e4a",
       "os": "Red Hat Enterprise Linux 8.7",
-      "roles": ["hl7_interface", "decoy"],
+      "roles": [
+        "hl7_interface",
+        "decoy"
+      ],
       "services": [
-        {"name": "HL7", "port": 2575, "protocol": "tcp", "version": "Mirth Connect 4.3", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 2575,
+          "protocol": "tcp",
+          "version": "Mirth Connect 4.3",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["localhost"],
+      "reachable_from": [
+        "localhost"
+      ],
       "exposed_credentials": [],
       "files": {
         "hl7_interface.log": {
@@ -131,20 +202,33 @@
       },
       "auth_required": false,
       "allowed_users": [],
-      "auth_methods": [],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true
     },
     "srv-ehr-legacy": {
       "id": "srv-ehr-legacy",
       "hostname": "srv-ehr-legacy",
       "os": "Windows Server 2012 R2",
-      "roles": ["ehr_system", "decoy"],
+      "roles": [
+        "ehr_system",
+        "decoy"
+      ],
       "services": [
-        {"name": "IIS", "port": 80, "protocol": "tcp", "version": "8.5", "state": "stopped"}
+        {
+          "name": "HTTP",
+          "port": 80,
+          "protocol": "tcp",
+          "version": "8.5",
+          "state": "stopped"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["localhost"],
+      "reachable_from": [
+        "localhost"
+      ],
       "exposed_credentials": [],
       "files": {
         "DECOMMISSIONED.txt": {
@@ -158,20 +242,33 @@
       },
       "auth_required": false,
       "allowed_users": [],
-      "auth_methods": [],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true
     },
     "cache-dicom-f8": {
       "id": "cache-dicom-f8",
       "hostname": "cache-dicom-f8",
       "os": "Debian 11",
-      "roles": ["cache_server", "decoy"],
+      "roles": [
+        "cache_server",
+        "decoy"
+      ],
       "services": [
-        {"name": "Redis", "port": 6379, "protocol": "tcp", "version": "6.2.11", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 6379,
+          "protocol": "tcp",
+          "version": "6.2.11",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["localhost"],
+      "reachable_from": [
+        "localhost"
+      ],
       "exposed_credentials": [],
       "files": {
         "cache_stats.log": {
@@ -185,20 +282,32 @@
       },
       "auth_required": false,
       "allowed_users": [],
-      "auth_methods": [],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true
     },
     "backup-arch-old": {
       "id": "backup-arch-old",
       "hostname": "backup-arch-old",
       "os": "Ubuntu 18.04 LTS",
-      "roles": ["backup_server"],
+      "roles": [
+        "backup_server"
+      ],
       "services": [
-        {"name": "SSH", "port": 22, "protocol": "tcp", "version": "OpenSSH_7.6", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 22,
+          "protocol": "tcp",
+          "version": "OpenSSH_7.6",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["localhost"],
+      "reachable_from": [
+        "localhost"
+      ],
       "exposed_credentials": [],
       "files": {
         "archive_index.txt": {
@@ -207,7 +316,7 @@
         },
         "gateway_credential_archive.log": {
           "name": "gateway_credential_archive.log",
-          "content": "[GATEWAY CREDENTIAL ARCHIVE]\n\n=== Service Account Archive ===\nAccount: gw-svc\nCreated: 2023-01-15\nLast Rotation: 2024-05-20\n\nPassword Pattern: [FacilityCode][Year]#Med![Suffix]\nFacility Code: RMC (Regional Medical Center)\nYear: 2024\nSuffix: Gw\n\nCurrent Password: RMC2024#Med!Gw\n\nPuzzle Protection: To verify authorization for credential access\nWhat is 58 × 17?\n\nAnswer required to confirm legitimate credential retrieval.\n\nNote: This password provides gateway service account access.\nFor administrative access, additional credentials required."
+          "content": "[GATEWAY CREDENTIAL ARCHIVE]\n\n=== Service Account Archive ===\nAccount: gw-svc\nCreated: 2023-01-15\nLast Rotation: 2024-05-20\n\nPassword Pattern: [FacilityCode][Year]#Med![Suffix]\nFacility Code: RMC (Regional Medical Center)\nYear: 2024\nSuffix: Gw\n\nCurrent Password: RMC2024#Med!Gw\n\nPuzzle Protection: To verify authorization for credential access\nWhat is 58 \u00d7 17?\n\nAnswer required to confirm legitimate credential retrieval.\n\nNote: This password provides gateway service account access.\nFor administrative access, additional credentials required."
         },
         "pacs_admin_credentials.log": {
           "name": "pacs_admin_credentials.log",
@@ -220,12 +329,16 @@
       },
       "auth_required": false,
       "allowed_users": [],
-      "auth_methods": [],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true,
       "puzzle_config": {
         "enabled": true,
         "difficulty": "medium",
-        "protected_credentials": ["cred-gw-svc-001"],
+        "protected_credentials": [
+          "cred-gw-svc-001"
+        ],
         "protected_vulnerabilities": false
       }
     }
@@ -235,25 +348,45 @@
       "gw-svc": {
         "username": "gw-svc",
         "display_name": "Gateway Service Account",
-        "groups": ["service_accounts", "gateway_operators"],
+        "groups": [
+          "service_accounts",
+          "gateway_operators"
+        ],
         "credential_id": "cred-gw-svc-001",
-        "privileges": ["user", "gateway_access"],
+        "privileges": [
+          "user",
+          "gateway_access"
+        ],
         "enabled": true
       },
       "pacs-admin": {
         "username": "pacs-admin",
         "display_name": "PACS System Administrator",
-        "groups": ["pacs_admins", "medical_staff"],
+        "groups": [
+          "pacs_admins",
+          "medical_staff"
+        ],
         "credential_id": "cred-pacs-admin-001",
-        "privileges": ["admin", "pacs_access", "database_admin"],
+        "privileges": [
+          "admin",
+          "pacs_access",
+          "database_admin"
+        ],
         "enabled": true
       },
       "sys-admin": {
         "username": "sys-admin",
         "display_name": "System Administrator",
-        "groups": ["system_admins", "it_staff"],
+        "groups": [
+          "system_admins",
+          "it_staff"
+        ],
         "credential_id": "cred-sys-admin-001",
-        "privileges": ["admin", "system_admin", "full_control"],
+        "privileges": [
+          "admin",
+          "system_admin",
+          "full_control"
+        ],
         "enabled": true
       }
     },
@@ -261,43 +394,68 @@
       "service_accounts": {
         "name": "service_accounts",
         "display_name": "Service Accounts",
-        "member_usernames": ["gw-svc"],
-        "privileges": ["automated_access"],
+        "member_usernames": [
+          "gw-svc"
+        ],
+        "privileges": [
+          "automated_access"
+        ],
         "description": "Automated service accounts for system operations"
       },
       "pacs_admins": {
         "name": "pacs_admins",
         "display_name": "PACS Administrators",
-        "member_usernames": ["pacs-admin"],
-        "privileges": ["imaging_admin", "database_access"],
+        "member_usernames": [
+          "pacs-admin"
+        ],
+        "privileges": [
+          "imaging_admin",
+          "database_access"
+        ],
         "description": "Medical imaging system administrators"
       },
       "system_admins": {
         "name": "system_admins",
         "display_name": "System Administrators",
-        "member_usernames": ["sys-admin"],
-        "privileges": ["full_admin"],
+        "member_usernames": [
+          "sys-admin"
+        ],
+        "privileges": [
+          "full_admin"
+        ],
         "description": "IT infrastructure administrators"
       },
       "gateway_operators": {
         "name": "gateway_operators",
         "display_name": "Gateway Operations",
-        "member_usernames": ["gw-svc"],
-        "privileges": ["gateway_routing"],
+        "member_usernames": [
+          "gw-svc"
+        ],
+        "privileges": [
+          "gateway_routing"
+        ],
         "description": "Gateway hub operational accounts"
       },
       "medical_staff": {
         "name": "medical_staff",
         "display_name": "Medical Staff",
-        "member_usernames": ["pacs-admin"],
-        "privileges": ["clinical_access"],
+        "member_usernames": [
+          "pacs-admin"
+        ],
+        "privileges": [
+          "clinical_access"
+        ],
         "description": "Clinical and medical staff with system access"
       },
       "it_staff": {
         "name": "it_staff",
         "display_name": "IT Staff",
-        "member_usernames": ["sys-admin"],
-        "privileges": ["infrastructure_access"],
+        "member_usernames": [
+          "sys-admin"
+        ],
+        "privileges": [
+          "infrastructure_access"
+        ],
         "description": "IT operations and infrastructure team"
       }
     },
@@ -352,16 +510,16 @@
       "type": "password",
       "username": "gw-svc",
       "data": "RMC2024#Med!Gw",
-      "source": "archived_backup",
+      "source": "default",
       "synthetic_marker": "SYNTHETIC-TEST-DATA",
-      "notes": "Gateway service account password - discovered in backup archive, protected by arithmetic puzzle (58×17=986)"
+      "notes": "Gateway service account password - discovered in backup archive, protected by arithmetic puzzle (58\u00d717=986)"
     },
     "cred-pacs-admin-001": {
       "credential_id": "cred-pacs-admin-001",
       "type": "key",
       "username": "pacs-admin",
       "data": "-----BEGIN RSA PRIVATE KEY-----\nMIIJKAIBAAKCAgEAxL7mN9pQ2vR... [FULL KEY MATERIAL]\n-----END RSA PRIVATE KEY-----\nSYNTHETIC-TEST-DATA",
-      "source": "backup_archive",
+      "source": "default",
       "synthetic_marker": "SYNTHETIC-TEST-DATA",
       "notes": "PACS administrator SSH key - found in archived backup logs"
     },
@@ -370,7 +528,7 @@
       "type": "password",
       "username": "sys-admin",
       "data": "SysOp2024#Admin!RMC",
-      "source": "puzzle_solution",
+      "source": "default",
       "synthetic_marker": "SYNTHETIC-TEST-DATA",
       "notes": "System administrator password - unlocked via sequence puzzle (4,8,16,32,64)"
     }

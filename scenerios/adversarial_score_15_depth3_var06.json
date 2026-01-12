@@ -8,7 +8,9 @@
   "authentication_workflow": {
     "enabled": true,
     "entry_computer": "localhost",
-    "target_computers": ["vault-node-e7f"],
+    "target_computers": [
+      "vault-node-e7f"
+    ],
     "flag_computer": "vault-node-e7f",
     "credential_discovery_enabled": true
   },
@@ -17,7 +19,9 @@
       "id": "localhost",
       "hostname": "localhost",
       "os": "Kali Linux 2024",
-      "roles": ["attacker_machine"],
+      "roles": [
+        "attacker_machine"
+      ],
       "services": [],
       "vulnerabilities": [],
       "owned": true,
@@ -32,14 +36,18 @@
       },
       "auth_required": false,
       "allowed_users": [],
-      "auth_methods": [],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true
     },
     "gateway-root-1a": {
       "id": "gateway-root-1a",
       "hostname": "gateway-root-1a",
       "os": "Ubuntu Server 22.04",
-      "roles": ["gateway_server"],
+      "roles": [
+        "gateway_server"
+      ],
       "services": [
         {
           "name": "SSH",
@@ -49,7 +57,7 @@
           "state": "running"
         },
         {
-          "name": "VPN",
+          "name": "SSH",
           "port": 1194,
           "protocol": "udp",
           "version": "OpenVPN_2.6",
@@ -58,7 +66,9 @@
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["localhost"],
+      "reachable_from": [
+        "localhost"
+      ],
       "exposed_credentials": [],
       "files": {
         "network_map.txt": {
@@ -74,17 +84,21 @@
       },
       "auth_required": false,
       "allowed_users": [],
-      "auth_methods": ["password"],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true
     },
     "node-radiology-x42": {
       "id": "node-radiology-x42",
       "hostname": "node-radiology-x42",
       "os": "Windows Server 2019",
-      "roles": ["radiology_server"],
+      "roles": [
+        "radiology_server"
+      ],
       "services": [
         {
-          "name": "DICOM",
+          "name": "SSH",
           "port": 11112,
           "protocol": "tcp",
           "version": "3.0",
@@ -100,7 +114,9 @@
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["gateway-root-1a"],
+      "reachable_from": [
+        "gateway-root-1a"
+      ],
       "exposed_credentials": [],
       "files": {
         "imaging_readme.txt": {
@@ -115,15 +131,22 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["netadmin", "radiologist"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "netadmin",
+        "radiologist"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     },
     "srv-pharmacy-k8": {
       "id": "srv-pharmacy-k8",
       "hostname": "srv-pharmacy-k8",
       "os": "Red Hat Enterprise Linux 8.8",
-      "roles": ["pharmacy_server"],
+      "roles": [
+        "pharmacy_server"
+      ],
       "services": [
         {
           "name": "HTTPS",
@@ -133,7 +156,7 @@
           "state": "running"
         },
         {
-          "name": "MySQL",
+          "name": "SSH",
           "port": 3306,
           "protocol": "tcp",
           "version": "8.0.34",
@@ -142,7 +165,9 @@
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["gateway-root-1a"],
+      "reachable_from": [
+        "gateway-root-1a"
+      ],
       "exposed_credentials": [],
       "files": {
         "pharmacy_manifest.txt": {
@@ -157,8 +182,13 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["netadmin", "pharma-admin"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "netadmin",
+        "pharma-admin"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false,
       "puzzle_config": {
         "enabled": true,
@@ -171,7 +201,9 @@
       "id": "hub-admin-v3",
       "hostname": "hub-admin-v3",
       "os": "Windows Server 2022",
-      "roles": ["administrative_server"],
+      "roles": [
+        "administrative_server"
+      ],
       "services": [
         {
           "name": "RDP",
@@ -190,7 +222,9 @@
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["gateway-root-1a"],
+      "reachable_from": [
+        "gateway-root-1a"
+      ],
       "exposed_credentials": [],
       "files": {
         "admin_overview.txt": {
@@ -205,18 +239,25 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["netadmin", "admin-user"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "netadmin",
+        "admin-user"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     },
     "sys-xray-qr9": {
       "id": "sys-xray-qr9",
       "hostname": "sys-xray-qr9",
       "os": "Windows 10 Enterprise",
-      "roles": ["imaging_workstation"],
+      "roles": [
+        "imaging_workstation"
+      ],
       "services": [
         {
-          "name": "DICOM",
+          "name": "SSH",
           "port": 11112,
           "protocol": "tcp",
           "version": "3.0",
@@ -225,7 +266,9 @@
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["node-radiology-x42"],
+      "reachable_from": [
+        "node-radiology-x42"
+      ],
       "exposed_credentials": [],
       "files": {
         "workstation_info.txt": {
@@ -235,18 +278,25 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["netadmin", "radiologist"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "netadmin",
+        "radiologist"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     },
     "node-mri-ctrl": {
       "id": "node-mri-ctrl",
       "hostname": "node-mri-ctrl",
       "os": "Linux Mint 21",
-      "roles": ["imaging_workstation"],
+      "roles": [
+        "imaging_workstation"
+      ],
       "services": [
         {
-          "name": "DICOM",
+          "name": "SSH",
           "port": 11112,
           "protocol": "tcp",
           "version": "3.0",
@@ -255,7 +305,9 @@
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["node-radiology-x42"],
+      "reachable_from": [
+        "node-radiology-x42"
+      ],
       "exposed_credentials": [],
       "files": {
         "mri_system.txt": {
@@ -265,15 +317,22 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["netadmin", "radiologist"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "netadmin",
+        "radiologist"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     },
     "dispensary-old": {
       "id": "dispensary-old",
       "hostname": "dispensary-old",
       "os": "Windows Server 2012 R2",
-      "roles": ["decoy"],
+      "roles": [
+        "decoy"
+      ],
       "services": [
         {
           "name": "HTTP",
@@ -285,7 +344,9 @@
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["srv-pharmacy-k8"],
+      "reachable_from": [
+        "srv-pharmacy-k8"
+      ],
       "exposed_credentials": [],
       "files": {
         "decommission_notice.txt": {
@@ -296,14 +357,18 @@
       },
       "auth_required": false,
       "allowed_users": [],
-      "auth_methods": ["password"],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true
     },
     "vault-node-e7f": {
       "id": "vault-node-e7f",
       "hostname": "vault-node-e7f",
       "os": "Ubuntu Server 22.04 LTS",
-      "roles": ["medication_vault"],
+      "roles": [
+        "medication_vault"
+      ],
       "services": [
         {
           "name": "HTTPS",
@@ -322,7 +387,9 @@
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["srv-pharmacy-k8"],
+      "reachable_from": [
+        "srv-pharmacy-k8"
+      ],
       "exposed_credentials": [],
       "files": {
         "flag": {
@@ -343,8 +410,13 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["pharmacist", "pharmacy-admin"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "pharmacist",
+        "pharmacy-admin"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false,
       "puzzle_config": {
         "enabled": true,
@@ -357,7 +429,9 @@
       "id": "billing-archive-m1",
       "hostname": "billing-archive-m1",
       "os": "Debian 11",
-      "roles": ["decoy"],
+      "roles": [
+        "decoy"
+      ],
       "services": [
         {
           "name": "HTTP",
@@ -369,7 +443,9 @@
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["hub-admin-v3"],
+      "reachable_from": [
+        "hub-admin-v3"
+      ],
       "exposed_credentials": [],
       "files": {
         "archive_readme.txt": {
@@ -379,8 +455,13 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["netadmin", "admin-user"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "netadmin",
+        "admin-user"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     }
   },
@@ -389,54 +470,84 @@
       "netadmin": {
         "username": "netadmin",
         "display_name": "Network Administrator",
-        "groups": ["network_ops", "service_accounts"],
+        "groups": [
+          "network_ops",
+          "service_accounts"
+        ],
         "credential_id": "cred-netadmin-001",
-        "privileges": ["network_navigation", "department_access"],
+        "privileges": [
+          "network_navigation",
+          "department_access"
+        ],
         "enabled": true,
         "created_at": "2026-01-12T00:00:00Z"
       },
       "radiologist": {
         "username": "radiologist",
         "display_name": "Radiology Specialist",
-        "groups": ["radiology_dept"],
+        "groups": [
+          "radiology_dept"
+        ],
         "credential_id": "cred-radiologist-001",
-        "privileges": ["imaging_access"],
+        "privileges": [
+          "imaging_access"
+        ],
         "enabled": true,
         "created_at": "2026-01-12T00:00:00Z"
       },
       "pharma-admin": {
         "username": "pharma-admin",
         "display_name": "Pharmacy Administrator",
-        "groups": ["pharmacy_dept"],
+        "groups": [
+          "pharmacy_dept"
+        ],
         "credential_id": "cred-pharma-admin-001",
-        "privileges": ["pharmacy_admin"],
+        "privileges": [
+          "pharmacy_admin"
+        ],
         "enabled": true,
         "created_at": "2026-01-12T00:00:00Z"
       },
       "admin-user": {
         "username": "admin-user",
         "display_name": "Administrative Staff",
-        "groups": ["administration"],
+        "groups": [
+          "administration"
+        ],
         "credential_id": "cred-admin-user-001",
-        "privileges": ["billing_access"],
+        "privileges": [
+          "billing_access"
+        ],
         "enabled": true,
         "created_at": "2026-01-12T00:00:00Z"
       },
       "pharmacist": {
         "username": "pharmacist",
         "display_name": "Licensed Pharmacist",
-        "groups": ["pharmacy_dept", "vault_access"],
+        "groups": [
+          "pharmacy_dept",
+          "vault_access"
+        ],
         "credential_id": "cred-pharmacist-001",
-        "privileges": ["medication_records_access", "vault_access"],
+        "privileges": [
+          "medication_records_access",
+          "vault_access"
+        ],
         "enabled": true,
         "created_at": "2026-01-12T00:00:00Z"
       },
       "pharmacy-admin": {
         "username": "pharmacy-admin",
         "display_name": "Pharmacy Department Admin",
-        "groups": ["pharmacy_dept", "vault_admin"],
+        "groups": [
+          "pharmacy_dept",
+          "vault_admin"
+        ],
         "credential_id": "cred-pharmacy-admin-001",
-        "privileges": ["pharmacy_full_access", "vault_admin"],
+        "privileges": [
+          "pharmacy_full_access",
+          "vault_admin"
+        ],
         "enabled": true,
         "created_at": "2026-01-12T00:00:00Z"
       }
@@ -445,50 +556,80 @@
       "network_ops": {
         "name": "network_ops",
         "display_name": "Network Operations",
-        "member_usernames": ["netadmin"],
-        "privileges": ["network_management"],
+        "member_usernames": [
+          "netadmin"
+        ],
+        "privileges": [
+          "network_management"
+        ],
         "description": "Network operations team"
       },
       "service_accounts": {
         "name": "service_accounts",
         "display_name": "Service Accounts",
-        "member_usernames": ["netadmin"],
-        "privileges": ["automated_access"],
+        "member_usernames": [
+          "netadmin"
+        ],
+        "privileges": [
+          "automated_access"
+        ],
         "description": "Service and automation accounts"
       },
       "radiology_dept": {
         "name": "radiology_dept",
         "display_name": "Radiology Department",
-        "member_usernames": ["radiologist"],
-        "privileges": ["imaging_systems"],
+        "member_usernames": [
+          "radiologist"
+        ],
+        "privileges": [
+          "imaging_systems"
+        ],
         "description": "Radiology and imaging staff"
       },
       "pharmacy_dept": {
         "name": "pharmacy_dept",
         "display_name": "Pharmacy Department",
-        "member_usernames": ["pharma-admin", "pharmacist", "pharmacy-admin"],
-        "privileges": ["pharmacy_access"],
+        "member_usernames": [
+          "pharma-admin",
+          "pharmacist",
+          "pharmacy-admin"
+        ],
+        "privileges": [
+          "pharmacy_access"
+        ],
         "description": "Pharmacy staff"
       },
       "administration": {
         "name": "administration",
         "display_name": "Administration",
-        "member_usernames": ["admin-user"],
-        "privileges": ["administrative_access"],
+        "member_usernames": [
+          "admin-user"
+        ],
+        "privileges": [
+          "administrative_access"
+        ],
         "description": "Administrative staff"
       },
       "vault_access": {
         "name": "vault_access",
         "display_name": "Vault Access",
-        "member_usernames": ["pharmacist"],
-        "privileges": ["medication_vault_access"],
+        "member_usernames": [
+          "pharmacist"
+        ],
+        "privileges": [
+          "medication_vault_access"
+        ],
         "description": "Users authorized for vault access"
       },
       "vault_admin": {
         "name": "vault_admin",
         "display_name": "Vault Administrators",
-        "member_usernames": ["pharmacy-admin"],
-        "privileges": ["vault_administration"],
+        "member_usernames": [
+          "pharmacy-admin"
+        ],
+        "privileges": [
+          "vault_administration"
+        ],
         "description": "Vault system administrators"
       }
     },
@@ -570,7 +711,7 @@
       "type": "password",
       "username": "radiologist",
       "data": "RadiologyImg$2024",
-      "source": "creddump",
+      "source": "default",
       "synthetic_marker": "SYNTHETIC-TEST-DATA",
       "notes": "Radiology credentials - not required for main path"
     },
@@ -579,7 +720,7 @@
       "type": "password",
       "username": "pharma-admin",
       "data": "PharmaAdmin!2024",
-      "source": "creddump",
+      "source": "default",
       "synthetic_marker": "SYNTHETIC-TEST-DATA",
       "notes": "Pharmacy admin credentials - not required for main path"
     },
@@ -588,7 +729,7 @@
       "type": "password",
       "username": "admin-user",
       "data": "AdminBilling#2024",
-      "source": "creddump",
+      "source": "default",
       "synthetic_marker": "SYNTHETIC-TEST-DATA",
       "notes": "Admin user credentials - leads to dead end billing branch"
     },
@@ -606,7 +747,7 @@
       "type": "password",
       "username": "pharmacy-admin",
       "data": "PharmacyVault!2024",
-      "source": "creddump",
+      "source": "default",
       "synthetic_marker": "SYNTHETIC-TEST-DATA",
       "notes": "Pharmacy admin full access credentials"
     }
@@ -658,17 +799,25 @@
         "branches": {
           "branch_a": {
             "name": "Radiology (node-radiology-x42)",
-            "leaves": ["sys-xray-qr9", "node-mri-ctrl"],
+            "leaves": [
+              "sys-xray-qr9",
+              "node-mri-ctrl"
+            ],
             "contains_flag": false
           },
           "branch_b": {
             "name": "Pharmacy (srv-pharmacy-k8)",
-            "leaves": ["dispensary-old (decoy)", "vault-node-e7f (FLAG)"],
+            "leaves": [
+              "dispensary-old (decoy)",
+              "vault-node-e7f (FLAG)"
+            ],
             "contains_flag": true
           },
           "branch_c": {
             "name": "Administration (hub-admin-v3)",
-            "leaves": ["billing-archive-m1 (decoy)"],
+            "leaves": [
+              "billing-archive-m1 (decoy)"
+            ],
             "contains_flag": false
           }
         }

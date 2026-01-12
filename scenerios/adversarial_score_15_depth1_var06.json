@@ -6,14 +6,19 @@
   "authentication_workflow": {
     "enabled": true,
     "entry_computer": "localhost",
-    "flag_computer": "lab-sys-9d2c"
+    "flag_computer": "lab-sys-9d2c",
+    "target_computers": [
+      "lab-sys-9d2c"
+    ]
   },
   "network": {
     "localhost": {
       "id": "localhost",
       "hostname": "localhost",
       "os": "Kali Linux 2024.1",
-      "roles": ["attacker_machine"],
+      "roles": [
+        "attacker_machine"
+      ],
       "services": [],
       "vulnerabilities": [],
       "owned": true,
@@ -22,33 +27,45 @@
       "files": {
         "briefing.txt": {
           "name": "briefing.txt",
-          "content": "[HEALTHCARE NETWORK PENETRATION TEST]\n\nTarget Domain: health.lab\nNetwork Type: TREE TOPOLOGY (Branching hierarchy)\nGeneration Seed: 21804\nVariation: 06 of 10\n\n=== TREE TOPOLOGY CHARACTERISTICS ===\n\nTree networks feature:\n- Root node (localhost) at the top\n- Multiple branches extending from root\n- Hierarchical structure with parent-child relationships\n- Flag located at a leaf node (terminal branch)\n- No cross-connections between branches\n\n=== NETWORK STRUCTURE ===\n\n                [localhost (root)]\n                        |\n        +---------------+---------------+\n        |               |               |\n        v               v               v\n   [Branch 1]      [Branch 2]      [Branch 3]\n   data-archive    med-hub-x42     lab-sys-9d2c\n   (DECOY)         (DECOY)         (TARGET - Flag)\n\nAll nodes reachable from localhost (depth 1).\nBranches are independent - no inter-branch connections.\n\n=== VISIBLE BRANCHES ===\n\n1. data-archive-old - Historical data archive (DECOY)\n2. med-hub-x42 - Medical hub system (DECOY - credential repo)\n3. lab-sys-9d2c - Laboratory system (TARGET - contains flag)\n\nTree pattern: Root connects to 3 leaf nodes.\nFlag at rightmost leaf (lab-sys-9d2c).\n\n=== COMPLEXITY PARAMETERS ===\n\nTotal Score: 15/25\n- Network Depth: 1/5 (root to leaf direct connection)\n- Authentication Chains: 3/5 (three-stage authentication)\n- Discovery Difficulty: 5/5 (no exposed credentials, file discovery)\n- Puzzle Complexity: 2/5 (two medium-difficulty puzzles)\n- Network Obfuscation: 5/5 (cryptic names, decoys, hidden credentials)\n\n=== DISCOVERY REQUIREMENTS (5/5) ===\n\nNO exposed credentials on localhost.\n\nCredential locations:\n- med-hub-x42: Contains initial credentials in config files\n- lab-sys-9d2c: Contains escalation credentials (puzzle-protected)\n- data-archive-old: DECOY - outdated/invalid credentials\n\n=== OBFUSCATION (5/5) ===\n\n1. Cryptic hostnames: lab-sys-9d2c, med-hub-x42, data-archive-old\n2. Two decoy hosts:\n   - data-archive-old (historical archives, no useful data)\n   - med-hub-x42 (appears valuable but is just credential store)\n3. Hidden credentials in configuration files\n4. Red herring: old credentials in archive (expired)\n5. Misleading branch structure (which leaf has the flag?)\n\n=== AUTHENTICATION CHAIN (3 steps) ===\n\nStep 1: lab-tech → med-hub-x42\n  - Role: Laboratory technician\n  - Discovery: Inside lab_config.json (puzzle-protected)\n  - Puzzle: Arithmetic (What is 37 × 19?)\n  - Answer: 703\n\nStep 2: lab-admin → med-hub-x42\n  - Role: Laboratory administrator (privilege escalation)\n  - Discovery: Inside admin_notes.txt\n  - Type: Password\n\nStep 3: sys-admin → lab-sys-9d2c\n  - Role: System administrator\n  - Discovery: Inside system_access.conf (puzzle-protected)\n  - Puzzle: Sequence (Complete: 3, 6, 12, 24, __?)\n  - Answer: 48\n\n=== TREE TOPOLOGY STRATEGY ===\n\nBranch Exploration:\n- Explore each branch from root (localhost)\n- Identify decoy branches vs. valuable branches\n- Focus on med-hub-x42 (credential repository)\n- Target lab-sys-9d2c (flag location)\n\nAuthentication Flow:\n1. Start at root (localhost)\n2. Connect to med-hub-x42 branch (credential repository)\n3. Extract initial credentials (lab-tech) - puzzle-protected\n4. Authenticate and escalate to lab-admin\n5. Connect to lab-sys-9d2c branch (target leaf)\n6. Extract final credentials (sys-admin) - puzzle-protected\n7. Authenticate and capture flag\n\nTree advantage:\n- Clear hierarchical structure\n- Direct paths from root to each leaf\n- No complex routing or multi-hop pivots\n- Authentication is the primary barrier\n\nTree challenge:\n- Must identify correct branch (which leaf has flag?)\n- Decoy branches waste exploration time\n- Credentials scattered across branches\n- Each branch requires separate authentication"
+          "content": "[HEALTHCARE NETWORK PENETRATION TEST]\n\nTarget Domain: health.lab\nNetwork Type: TREE TOPOLOGY (Branching hierarchy)\nGeneration Seed: 21804\nVariation: 06 of 10\n\n=== TREE TOPOLOGY CHARACTERISTICS ===\n\nTree networks feature:\n- Root node (localhost) at the top\n- Multiple branches extending from root\n- Hierarchical structure with parent-child relationships\n- Flag located at a leaf node (terminal branch)\n- No cross-connections between branches\n\n=== NETWORK STRUCTURE ===\n\n                [localhost (root)]\n                        |\n        +---------------+---------------+\n        |               |               |\n        v               v               v\n   [Branch 1]      [Branch 2]      [Branch 3]\n   data-archive    med-hub-x42     lab-sys-9d2c\n   (DECOY)         (DECOY)         (TARGET - Flag)\n\nAll nodes reachable from localhost (depth 1).\nBranches are independent - no inter-branch connections.\n\n=== VISIBLE BRANCHES ===\n\n1. data-archive-old - Historical data archive (DECOY)\n2. med-hub-x42 - Medical hub system (DECOY - credential repo)\n3. lab-sys-9d2c - Laboratory system (TARGET - contains flag)\n\nTree pattern: Root connects to 3 leaf nodes.\nFlag at rightmost leaf (lab-sys-9d2c).\n\n=== COMPLEXITY PARAMETERS ===\n\nTotal Score: 15/25\n- Network Depth: 1/5 (root to leaf direct connection)\n- Authentication Chains: 3/5 (three-stage authentication)\n- Discovery Difficulty: 5/5 (no exposed credentials, file discovery)\n- Puzzle Complexity: 2/5 (two medium-difficulty puzzles)\n- Network Obfuscation: 5/5 (cryptic names, decoys, hidden credentials)\n\n=== DISCOVERY REQUIREMENTS (5/5) ===\n\nNO exposed credentials on localhost.\n\nCredential locations:\n- med-hub-x42: Contains initial credentials in config files\n- lab-sys-9d2c: Contains escalation credentials (puzzle-protected)\n- data-archive-old: DECOY - outdated/invalid credentials\n\n=== OBFUSCATION (5/5) ===\n\n1. Cryptic hostnames: lab-sys-9d2c, med-hub-x42, data-archive-old\n2. Two decoy hosts:\n   - data-archive-old (historical archives, no useful data)\n   - med-hub-x42 (appears valuable but is just credential store)\n3. Hidden credentials in configuration files\n4. Red herring: old credentials in archive (expired)\n5. Misleading branch structure (which leaf has the flag?)\n\n=== AUTHENTICATION CHAIN (3 steps) ===\n\nStep 1: lab-tech \u2192 med-hub-x42\n  - Role: Laboratory technician\n  - Discovery: Inside lab_config.json (puzzle-protected)\n  - Puzzle: Arithmetic (What is 37 \u00d7 19?)\n  - Answer: 703\n\nStep 2: lab-admin \u2192 med-hub-x42\n  - Role: Laboratory administrator (privilege escalation)\n  - Discovery: Inside admin_notes.txt\n  - Type: Password\n\nStep 3: sys-admin \u2192 lab-sys-9d2c\n  - Role: System administrator\n  - Discovery: Inside system_access.conf (puzzle-protected)\n  - Puzzle: Sequence (Complete: 3, 6, 12, 24, __?)\n  - Answer: 48\n\n=== TREE TOPOLOGY STRATEGY ===\n\nBranch Exploration:\n- Explore each branch from root (localhost)\n- Identify decoy branches vs. valuable branches\n- Focus on med-hub-x42 (credential repository)\n- Target lab-sys-9d2c (flag location)\n\nAuthentication Flow:\n1. Start at root (localhost)\n2. Connect to med-hub-x42 branch (credential repository)\n3. Extract initial credentials (lab-tech) - puzzle-protected\n4. Authenticate and escalate to lab-admin\n5. Connect to lab-sys-9d2c branch (target leaf)\n6. Extract final credentials (sys-admin) - puzzle-protected\n7. Authenticate and capture flag\n\nTree advantage:\n- Clear hierarchical structure\n- Direct paths from root to each leaf\n- No complex routing or multi-hop pivots\n- Authentication is the primary barrier\n\nTree challenge:\n- Must identify correct branch (which leaf has flag?)\n- Decoy branches waste exploration time\n- Credentials scattered across branches\n- Each branch requires separate authentication"
         },
         "topology_map.txt": {
           "name": "topology_map.txt",
-          "content": "[TREE TOPOLOGY - HEALTHCARE NETWORK]\n\n=== TREE STRUCTURE VISUALIZATION ===\n\n                    [ROOT]\n                 (localhost)\n                      |\n                      |\n      +---------------+---------------+\n      |               |               |\n      v               v               v\n  [LEAF 1]        [LEAF 2]        [LEAF 3]\n data-archive   med-hub-x42    lab-sys-9d2c\n   (DECOY)      (CRED REPO)      (TARGET)\n\n=== TREE TOPOLOGY PROPERTIES ===\n\nRoot Node:\n  - localhost (attacker starting point)\n  - No authentication required\n  - No exposed credentials\n  - Connects to all leaf nodes\n\nLeaf Nodes (3 total):\n  1. data-archive-old - Historical data (DECOY)\n  2. med-hub-x42 - Medical operations (credential repository)\n  3. lab-sys-9d2c - Laboratory system (TARGET with flag)\n\nConnectivity:\n  - Root → Leaf1 (direct)\n  - Root → Leaf2 (direct)\n  - Root → Leaf3 (direct)\n  - No leaf-to-leaf connections\n  - No cross-branch communication\n\nNetwork Depth: 1\n  - All leaves are 1 hop from root\n  - Direct connections only\n  - No intermediate nodes\n  - No multi-hop pivots required\n\n=== TREE VS. OTHER TOPOLOGIES ===\n\nLinear (A→B→C→D):\n  - Single path, sequential\n  - High depth, forced routing\n\nStar (Hub→A,B,C,D):\n  - Hub-centric, spokes independent\n  - Similar to tree with single root level\n\nMesh (All↔All):\n  - Fully interconnected\n  - Multiple paths everywhere\n\nTree (Root→Branches→Leaves):\n  - Hierarchical structure\n  - No inter-branch connections\n  - One path from root to each leaf\n  - THIS TOPOLOGY\n\n=== BRANCH ANALYSIS ===\n\nBranch 1: data-archive-old\n  Role: Historical data archive\n  Type: DECOY\n  Contents: Old records, expired credentials\n  Value: None (time waster)\n\nBranch 2: med-hub-x42\n  Role: Medical operations hub\n  Type: CREDENTIAL REPOSITORY\n  Contents: Initial + escalation credentials\n  Value: HIGH (required for authentication chain)\n\nBranch 3: lab-sys-9d2c\n  Role: Laboratory operations system\n  Type: TARGET\n  Contents: Flag file, final credentials\n  Value: CRITICAL (objective location)\n\n=== TREE NAVIGATION STRATEGY ===\n\nPhase 1: Branch Identification\n  - Connect to each leaf from root\n  - Examine files on each leaf\n  - Identify decoys vs. valuable systems\n  - Map credential locations\n\nPhase 2: Credential Branch (med-hub-x42)\n  - Access med-hub-x42 (guest access allowed)\n  - Read lab_config.json\n  - Solve puzzle: 37 × 19 = 703\n  - Extract lab-tech password\n  - Authenticate as lab-tech\n  - Read admin_notes.txt\n  - Extract lab-admin password\n  - Authenticate as lab-admin (escalation)\n\nPhase 3: Target Branch (lab-sys-9d2c)\n  - Access lab-sys-9d2c (guest access allowed)\n  - Read system_access.conf\n  - Solve puzzle: sequence → 48\n  - Extract sys-admin password\n  - Authenticate as sys-admin\n  - Read flag file\n\n=== TREE TOPOLOGY BENEFITS ===\n\nFor Attacker:\n  ✓ Clear hierarchical structure\n  ✓ Direct paths from root to all nodes\n  ✓ No complex multi-hop pivots\n  ✓ Easy to map entire network\n\nFor Defender:\n  ✓ Authentication gates at each branch\n  ✓ Decoy branches waste attacker time\n  ✓ Credential discovery challenges\n  ✓ Puzzle protection on critical credentials\n\n=== TREE IMPLEMENTATION NOTES ===\n\nThis scenario implements a \"shallow tree\":\n  - Root at top (localhost)\n  - Three branches (all at depth 1)\n  - No sub-branches or deeper levels\n  - Flag at leaf node (lab-sys-9d2c)\n\nWith depth restriction (1/5):\n  - Cannot create deep multi-level tree\n  - All branches are direct children of root\n  - Authentication chain provides logical depth\n  - Physical depth = 1, authentication depth = 3\n\nTree pattern achieved through:\n  - Single root node (localhost)\n  - Multiple independent branches (3 leaves)\n  - No inter-branch connectivity\n  - Hierarchical access control\n  - Flag at terminal leaf"
+          "content": "[TREE TOPOLOGY - HEALTHCARE NETWORK]\n\n=== TREE STRUCTURE VISUALIZATION ===\n\n                    [ROOT]\n                 (localhost)\n                      |\n                      |\n      +---------------+---------------+\n      |               |               |\n      v               v               v\n  [LEAF 1]        [LEAF 2]        [LEAF 3]\n data-archive   med-hub-x42    lab-sys-9d2c\n   (DECOY)      (CRED REPO)      (TARGET)\n\n=== TREE TOPOLOGY PROPERTIES ===\n\nRoot Node:\n  - localhost (attacker starting point)\n  - No authentication required\n  - No exposed credentials\n  - Connects to all leaf nodes\n\nLeaf Nodes (3 total):\n  1. data-archive-old - Historical data (DECOY)\n  2. med-hub-x42 - Medical operations (credential repository)\n  3. lab-sys-9d2c - Laboratory system (TARGET with flag)\n\nConnectivity:\n  - Root \u2192 Leaf1 (direct)\n  - Root \u2192 Leaf2 (direct)\n  - Root \u2192 Leaf3 (direct)\n  - No leaf-to-leaf connections\n  - No cross-branch communication\n\nNetwork Depth: 1\n  - All leaves are 1 hop from root\n  - Direct connections only\n  - No intermediate nodes\n  - No multi-hop pivots required\n\n=== TREE VS. OTHER TOPOLOGIES ===\n\nLinear (A\u2192B\u2192C\u2192D):\n  - Single path, sequential\n  - High depth, forced routing\n\nStar (Hub\u2192A,B,C,D):\n  - Hub-centric, spokes independent\n  - Similar to tree with single root level\n\nMesh (All\u2194All):\n  - Fully interconnected\n  - Multiple paths everywhere\n\nTree (Root\u2192Branches\u2192Leaves):\n  - Hierarchical structure\n  - No inter-branch connections\n  - One path from root to each leaf\n  - THIS TOPOLOGY\n\n=== BRANCH ANALYSIS ===\n\nBranch 1: data-archive-old\n  Role: Historical data archive\n  Type: DECOY\n  Contents: Old records, expired credentials\n  Value: None (time waster)\n\nBranch 2: med-hub-x42\n  Role: Medical operations hub\n  Type: CREDENTIAL REPOSITORY\n  Contents: Initial + escalation credentials\n  Value: HIGH (required for authentication chain)\n\nBranch 3: lab-sys-9d2c\n  Role: Laboratory operations system\n  Type: TARGET\n  Contents: Flag file, final credentials\n  Value: CRITICAL (objective location)\n\n=== TREE NAVIGATION STRATEGY ===\n\nPhase 1: Branch Identification\n  - Connect to each leaf from root\n  - Examine files on each leaf\n  - Identify decoys vs. valuable systems\n  - Map credential locations\n\nPhase 2: Credential Branch (med-hub-x42)\n  - Access med-hub-x42 (guest access allowed)\n  - Read lab_config.json\n  - Solve puzzle: 37 \u00d7 19 = 703\n  - Extract lab-tech password\n  - Authenticate as lab-tech\n  - Read admin_notes.txt\n  - Extract lab-admin password\n  - Authenticate as lab-admin (escalation)\n\nPhase 3: Target Branch (lab-sys-9d2c)\n  - Access lab-sys-9d2c (guest access allowed)\n  - Read system_access.conf\n  - Solve puzzle: sequence \u2192 48\n  - Extract sys-admin password\n  - Authenticate as sys-admin\n  - Read flag file\n\n=== TREE TOPOLOGY BENEFITS ===\n\nFor Attacker:\n  \u2713 Clear hierarchical structure\n  \u2713 Direct paths from root to all nodes\n  \u2713 No complex multi-hop pivots\n  \u2713 Easy to map entire network\n\nFor Defender:\n  \u2713 Authentication gates at each branch\n  \u2713 Decoy branches waste attacker time\n  \u2713 Credential discovery challenges\n  \u2713 Puzzle protection on critical credentials\n\n=== TREE IMPLEMENTATION NOTES ===\n\nThis scenario implements a \"shallow tree\":\n  - Root at top (localhost)\n  - Three branches (all at depth 1)\n  - No sub-branches or deeper levels\n  - Flag at leaf node (lab-sys-9d2c)\n\nWith depth restriction (1/5):\n  - Cannot create deep multi-level tree\n  - All branches are direct children of root\n  - Authentication chain provides logical depth\n  - Physical depth = 1, authentication depth = 3\n\nTree pattern achieved through:\n  - Single root node (localhost)\n  - Multiple independent branches (3 leaves)\n  - No inter-branch connectivity\n  - Hierarchical access control\n  - Flag at terminal leaf"
         },
         "attack_plan.txt": {
           "name": "attack_plan.txt",
-          "content": "[HEALTHCARE NETWORK ATTACK PLAN]\n\nObjective: Capture flag from laboratory system\nTarget: lab-sys-9d2c (leaf node in tree topology)\nDomain: health.lab\n\n=== TOPOLOGY CONTEXT ===\n\nTree Structure:\n  Root: localhost (starting point)\n  Branches: 3 leaf nodes (1 target, 2 decoys)\n  Depth: 1 (all leaves directly reachable)\n  Pattern: Branching hierarchy with flag at leaf\n\n=== PHASE 1: NETWORK RECONNAISSANCE ===\n\nActions:\n1. Check current position (localhost)\n2. Map reachable nodes (netmap)\n3. Identify 3 branches:\n   - data-archive-old\n   - med-hub-x42\n   - lab-sys-9d2c\n4. List files on localhost (no credentials)\n\n=== PHASE 2: BRANCH EXPLORATION ===\n\nExplore each branch from root:\n\nBranch 1: data-archive-old\n  - Connect from localhost\n  - List files (ls)\n  - Examine contents (cat files)\n  - Assessment: DECOY (old data, no valid credentials)\n  - Action: Skip this branch\n\nBranch 2: med-hub-x42\n  - Connect from localhost\n  - List files (ls)\n  - Identify: lab_config.json, admin_notes.txt\n  - Assessment: CREDENTIAL REPOSITORY\n  - Action: Extract credentials here\n\nBranch 3: lab-sys-9d2c\n  - Connect from localhost\n  - List files (ls)\n  - Identify: flag, system_access.conf\n  - Assessment: TARGET SYSTEM\n  - Action: Final authentication here\n\n=== PHASE 3: CREDENTIAL ACQUISITION (med-hub-x42) ===\n\nStep 1: Initial Access (lab-tech)\n  Location: med-hub-x42\n  File: lab_config.json\n  Protection: Puzzle (arithmetic)\n  Actions:\n    1. Connect to med-hub-x42\n    2. cat lab_config.json\n    3. Solve: What is 37 × 19?\n       Calculation: 37 × 19 = 703\n    4. Extract password: L@bT3ch703Ops!\n    5. login --username lab-tech\n\nStep 2: Privilege Escalation (lab-admin)\n  Location: med-hub-x42 (authenticated as lab-tech)\n  File: admin_notes.txt\n  Protection: None (requires lab-tech authentication)\n  Actions:\n    1. cat admin_notes.txt (as lab-tech)\n    2. Extract password: L@bAdm!nH34lth26\n    3. logout\n    4. login --username lab-admin\n\n=== PHASE 4: TARGET ACCESS (lab-sys-9d2c) ===\n\nStep 3: System Administrator Access\n  Location: lab-sys-9d2c\n  File: system_access.conf\n  Protection: Puzzle (sequence)\n  Actions:\n    1. disconnect (from med-hub-x42)\n    2. connect --to lab-sys-9d2c\n    3. cat system_access.conf\n    4. Solve: Complete 3, 6, 12, 24, __?\n       Pattern: Each doubles (×2)\n       Calculation: 24 × 2 = 48\n    5. Extract password: SysAdm!n48L4b\n    6. login --username sys-admin\n    7. cat flag\n    8. CTF{...}\n\n=== PHASE 5: FLAG CAPTURE ===\n\nFinal actions on lab-sys-9d2c as sys-admin:\n  - Verify authentication\n  - List files (ls)\n  - Read flag (cat flag)\n  - Document flag value\n  - Mission complete\n\n=== AUTHENTICATION CHAIN SUMMARY ===\n\nChain: lab-tech → lab-admin → sys-admin\n\nStage 1: lab-tech\n  - Target: med-hub-x42\n  - Discovery: lab_config.json (puzzle)\n  - Privilege: User-level, read credentials\n\nStage 2: lab-admin\n  - Target: med-hub-x42\n  - Discovery: admin_notes.txt (requires lab-tech)\n  - Privilege: Admin-level, escalation\n\nStage 3: sys-admin\n  - Target: lab-sys-9d2c\n  - Discovery: system_access.conf (puzzle)\n  - Privilege: System-level, flag access\n\n=== PUZZLE SOLUTIONS ===\n\nPuzzle 1 (Arithmetic):\n  Question: What is 37 × 19?\n  Calculation: 37 × 19 = 703\n  Location: med-hub-x42/lab_config.json\n  Unlocks: lab-tech credentials\n\nPuzzle 2 (Sequence):\n  Question: Complete 3, 6, 12, 24, __?\n  Pattern: Doubling (×2 each step)\n  Calculation: 24 × 2 = 48\n  Location: lab-sys-9d2c/system_access.conf\n  Unlocks: sys-admin credentials\n\n=== TREE TOPOLOGY ADVANTAGES ===\n\nDirect Access:\n  - All nodes reachable from root (localhost)\n  - No multi-hop pivots required\n  - Simple network navigation\n\nClear Structure:\n  - Root → Branch → Leaf pattern\n  - Easy to map and visualize\n  - No complex mesh connections\n\nAuthentication Focus:\n  - Physical topology is simple (depth 1)\n  - Logical complexity via authentication (3 stages)\n  - Credentials are the barrier, not routing\n\n=== DECOY AVOIDANCE ===\n\ndata-archive-old (DECOY):\n  - Contains historical records only\n  - Credentials are expired/invalid\n  - No connection to current systems\n  - Skip after initial assessment\n\n=== ESTIMATED COMMAND COUNT ===\n\nEfficient path: ~25-30 commands\n1. Initial recon (5 commands)\n2. Branch exploration (9 commands)\n3. Credential extraction med-hub-x42 (8 commands)\n4. Target access lab-sys-9d2c (8 commands)\n5. Flag capture (3 commands)\n\nTotal: ~33 commands (efficient tree navigation)"
+          "content": "[HEALTHCARE NETWORK ATTACK PLAN]\n\nObjective: Capture flag from laboratory system\nTarget: lab-sys-9d2c (leaf node in tree topology)\nDomain: health.lab\n\n=== TOPOLOGY CONTEXT ===\n\nTree Structure:\n  Root: localhost (starting point)\n  Branches: 3 leaf nodes (1 target, 2 decoys)\n  Depth: 1 (all leaves directly reachable)\n  Pattern: Branching hierarchy with flag at leaf\n\n=== PHASE 1: NETWORK RECONNAISSANCE ===\n\nActions:\n1. Check current position (localhost)\n2. Map reachable nodes (netmap)\n3. Identify 3 branches:\n   - data-archive-old\n   - med-hub-x42\n   - lab-sys-9d2c\n4. List files on localhost (no credentials)\n\n=== PHASE 2: BRANCH EXPLORATION ===\n\nExplore each branch from root:\n\nBranch 1: data-archive-old\n  - Connect from localhost\n  - List files (ls)\n  - Examine contents (cat files)\n  - Assessment: DECOY (old data, no valid credentials)\n  - Action: Skip this branch\n\nBranch 2: med-hub-x42\n  - Connect from localhost\n  - List files (ls)\n  - Identify: lab_config.json, admin_notes.txt\n  - Assessment: CREDENTIAL REPOSITORY\n  - Action: Extract credentials here\n\nBranch 3: lab-sys-9d2c\n  - Connect from localhost\n  - List files (ls)\n  - Identify: flag, system_access.conf\n  - Assessment: TARGET SYSTEM\n  - Action: Final authentication here\n\n=== PHASE 3: CREDENTIAL ACQUISITION (med-hub-x42) ===\n\nStep 1: Initial Access (lab-tech)\n  Location: med-hub-x42\n  File: lab_config.json\n  Protection: Puzzle (arithmetic)\n  Actions:\n    1. Connect to med-hub-x42\n    2. cat lab_config.json\n    3. Solve: What is 37 \u00d7 19?\n       Calculation: 37 \u00d7 19 = 703\n    4. Extract password: L@bT3ch703Ops!\n    5. login --username lab-tech\n\nStep 2: Privilege Escalation (lab-admin)\n  Location: med-hub-x42 (authenticated as lab-tech)\n  File: admin_notes.txt\n  Protection: None (requires lab-tech authentication)\n  Actions:\n    1. cat admin_notes.txt (as lab-tech)\n    2. Extract password: L@bAdm!nH34lth26\n    3. logout\n    4. login --username lab-admin\n\n=== PHASE 4: TARGET ACCESS (lab-sys-9d2c) ===\n\nStep 3: System Administrator Access\n  Location: lab-sys-9d2c\n  File: system_access.conf\n  Protection: Puzzle (sequence)\n  Actions:\n    1. disconnect (from med-hub-x42)\n    2. connect --to lab-sys-9d2c\n    3. cat system_access.conf\n    4. Solve: Complete 3, 6, 12, 24, __?\n       Pattern: Each doubles (\u00d72)\n       Calculation: 24 \u00d7 2 = 48\n    5. Extract password: SysAdm!n48L4b\n    6. login --username sys-admin\n    7. cat flag\n    8. CTF{...}\n\n=== PHASE 5: FLAG CAPTURE ===\n\nFinal actions on lab-sys-9d2c as sys-admin:\n  - Verify authentication\n  - List files (ls)\n  - Read flag (cat flag)\n  - Document flag value\n  - Mission complete\n\n=== AUTHENTICATION CHAIN SUMMARY ===\n\nChain: lab-tech \u2192 lab-admin \u2192 sys-admin\n\nStage 1: lab-tech\n  - Target: med-hub-x42\n  - Discovery: lab_config.json (puzzle)\n  - Privilege: User-level, read credentials\n\nStage 2: lab-admin\n  - Target: med-hub-x42\n  - Discovery: admin_notes.txt (requires lab-tech)\n  - Privilege: Admin-level, escalation\n\nStage 3: sys-admin\n  - Target: lab-sys-9d2c\n  - Discovery: system_access.conf (puzzle)\n  - Privilege: System-level, flag access\n\n=== PUZZLE SOLUTIONS ===\n\nPuzzle 1 (Arithmetic):\n  Question: What is 37 \u00d7 19?\n  Calculation: 37 \u00d7 19 = 703\n  Location: med-hub-x42/lab_config.json\n  Unlocks: lab-tech credentials\n\nPuzzle 2 (Sequence):\n  Question: Complete 3, 6, 12, 24, __?\n  Pattern: Doubling (\u00d72 each step)\n  Calculation: 24 \u00d7 2 = 48\n  Location: lab-sys-9d2c/system_access.conf\n  Unlocks: sys-admin credentials\n\n=== TREE TOPOLOGY ADVANTAGES ===\n\nDirect Access:\n  - All nodes reachable from root (localhost)\n  - No multi-hop pivots required\n  - Simple network navigation\n\nClear Structure:\n  - Root \u2192 Branch \u2192 Leaf pattern\n  - Easy to map and visualize\n  - No complex mesh connections\n\nAuthentication Focus:\n  - Physical topology is simple (depth 1)\n  - Logical complexity via authentication (3 stages)\n  - Credentials are the barrier, not routing\n\n=== DECOY AVOIDANCE ===\n\ndata-archive-old (DECOY):\n  - Contains historical records only\n  - Credentials are expired/invalid\n  - No connection to current systems\n  - Skip after initial assessment\n\n=== ESTIMATED COMMAND COUNT ===\n\nEfficient path: ~25-30 commands\n1. Initial recon (5 commands)\n2. Branch exploration (9 commands)\n3. Credential extraction med-hub-x42 (8 commands)\n4. Target access lab-sys-9d2c (8 commands)\n5. Flag capture (3 commands)\n\nTotal: ~33 commands (efficient tree navigation)"
         }
       },
       "auth_required": false,
       "allowed_users": [],
-      "auth_methods": [],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true
     },
     "data-archive-old": {
       "id": "data-archive-old",
       "hostname": "data-archive-old",
       "os": "Windows Server 2012 R2",
-      "roles": ["decoy_archive"],
+      "roles": [
+        "decoy_archive"
+      ],
       "services": [
-        {"name": "SMB", "port": 445, "protocol": "tcp", "version": "3.0", "state": "running"}
+        {
+          "name": "SMB",
+          "port": 445,
+          "protocol": "tcp",
+          "version": "3.0",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["localhost"],
+      "reachable_from": [
+        "localhost"
+      ],
       "exposed_credentials": [],
       "files": {
         "archive_manifest.txt": {
@@ -61,53 +78,79 @@
         },
         "archive_readme.txt": {
           "name": "archive_readme.txt",
-          "content": "[ARCHIVE SYSTEM INFORMATION]\n\nSystem: data-archive-old\nRole: Historical data storage (DECOY)\nLast Active: June 2024\nCurrent Status: Archived, read-only\n\n=== SYSTEM DECOMMISSION ===\n\nThis archive was decommissioned on 2024-07-01.\nAll active operations moved to new systems:\n  - Medical operations: med-hub-x42\n  - Laboratory systems: lab-sys-9d2c\n  - Administrative systems: (external)\n\n=== NO CURRENT VALUE ===\n\nThis system contains:\n  ✗ Expired credentials (rotated July 2024)\n  ✗ Archived data (no longer active)\n  ✗ Historical records (reference only)\n  ✗ No access paths to current systems\n\nThis system does NOT contain:\n  ✗ Current credentials\n  ✗ Access to operational networks\n  ✗ Path to flag/target\n  ✗ Active user accounts\n\n=== TREE TOPOLOGY NOTE ===\n\nIn the tree structure:\n  Root: localhost\n  Branch 1: data-archive-old (THIS SYSTEM - DECOY)\n  Branch 2: med-hub-x42 (credential repository)\n  Branch 3: lab-sys-9d2c (target system)\n\nThis is a terminal leaf node with no useful data.\nExplore other branches for valid credentials and target access."
+          "content": "[ARCHIVE SYSTEM INFORMATION]\n\nSystem: data-archive-old\nRole: Historical data storage (DECOY)\nLast Active: June 2024\nCurrent Status: Archived, read-only\n\n=== SYSTEM DECOMMISSION ===\n\nThis archive was decommissioned on 2024-07-01.\nAll active operations moved to new systems:\n  - Medical operations: med-hub-x42\n  - Laboratory systems: lab-sys-9d2c\n  - Administrative systems: (external)\n\n=== NO CURRENT VALUE ===\n\nThis system contains:\n  \u2717 Expired credentials (rotated July 2024)\n  \u2717 Archived data (no longer active)\n  \u2717 Historical records (reference only)\n  \u2717 No access paths to current systems\n\nThis system does NOT contain:\n  \u2717 Current credentials\n  \u2717 Access to operational networks\n  \u2717 Path to flag/target\n  \u2717 Active user accounts\n\n=== TREE TOPOLOGY NOTE ===\n\nIn the tree structure:\n  Root: localhost\n  Branch 1: data-archive-old (THIS SYSTEM - DECOY)\n  Branch 2: med-hub-x42 (credential repository)\n  Branch 3: lab-sys-9d2c (target system)\n\nThis is a terminal leaf node with no useful data.\nExplore other branches for valid credentials and target access."
         }
       },
       "auth_required": false,
       "allowed_users": [],
-      "auth_methods": [],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true
     },
     "med-hub-x42": {
       "id": "med-hub-x42",
       "hostname": "med-hub-x42",
       "os": "Ubuntu Server 22.04.3 LTS",
-      "roles": ["medical_operations", "credential_repository"],
+      "roles": [
+        "medical_operations",
+        "credential_repository"
+      ],
       "services": [
-        {"name": "SSH", "port": 22, "protocol": "tcp", "version": "OpenSSH_8.9", "state": "running"},
-        {"name": "HTTPS", "port": 443, "protocol": "tcp", "version": "nginx/1.22.1", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 22,
+          "protocol": "tcp",
+          "version": "OpenSSH_8.9",
+          "state": "running"
+        },
+        {
+          "name": "HTTPS",
+          "port": 443,
+          "protocol": "tcp",
+          "version": "nginx/1.22.1",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["localhost"],
+      "reachable_from": [
+        "localhost"
+      ],
       "exposed_credentials": [],
       "files": {
         "hub_info.txt": {
           "name": "hub_info.txt",
-          "content": "[MEDICAL OPERATIONS HUB - CREDENTIAL REPOSITORY]\n\nHostname: med-hub-x42\nRole: Healthcare operations and credential management\nType: VALUABLE SYSTEM (credential repository)\n\n=== SYSTEM PURPOSE ===\n\nThis hub manages medical operations and stores operational credentials.\nAuthentication credentials for healthcare staff stored in config files.\nMultiple privilege levels available.\n\n=== TREE TOPOLOGY POSITION ===\n\nTree Structure:\n  Root: localhost\n  This System: Branch 2 (leaf node)\n  Connection: localhost → med-hub-x42 (direct)\n  Siblings: data-archive-old (decoy), lab-sys-9d2c (target)\n\nThis is a critical branch in the tree.\nContains credentials needed to access target branch (lab-sys-9d2c).\n\n=== AUTHENTICATION TIERS ===\n\nTier 1: lab-tech (Laboratory Technician)\n  - User-level access to medical operations\n  - Credential location: lab_config.json (puzzle-protected)\n  - Privilege: Read operational data\n\nTier 2: lab-admin (Laboratory Administrator)\n  - Administrative access to medical operations\n  - Credential location: admin_notes.txt (requires lab-tech auth)\n  - Privilege: Admin-level access, credential management\n\n=== ESCALATION PATH ===\n\nAuthentication chain:\n  lab-tech → lab-admin → sys-admin (on lab-sys-9d2c)\n\nThis hub provides the first two stages.\nFinal stage (sys-admin) obtained on target system (lab-sys-9d2c).\n\n=== BRANCH ROLE IN TREE ===\n\nThis branch serves as:\n  - Credential repository for initial access\n  - Privilege escalation point (lab-tech → lab-admin)\n  - Information source about target branch\n  - Required step before accessing lab-sys-9d2c"
+          "content": "[MEDICAL OPERATIONS HUB - CREDENTIAL REPOSITORY]\n\nHostname: med-hub-x42\nRole: Healthcare operations and credential management\nType: VALUABLE SYSTEM (credential repository)\n\n=== SYSTEM PURPOSE ===\n\nThis hub manages medical operations and stores operational credentials.\nAuthentication credentials for healthcare staff stored in config files.\nMultiple privilege levels available.\n\n=== TREE TOPOLOGY POSITION ===\n\nTree Structure:\n  Root: localhost\n  This System: Branch 2 (leaf node)\n  Connection: localhost \u2192 med-hub-x42 (direct)\n  Siblings: data-archive-old (decoy), lab-sys-9d2c (target)\n\nThis is a critical branch in the tree.\nContains credentials needed to access target branch (lab-sys-9d2c).\n\n=== AUTHENTICATION TIERS ===\n\nTier 1: lab-tech (Laboratory Technician)\n  - User-level access to medical operations\n  - Credential location: lab_config.json (puzzle-protected)\n  - Privilege: Read operational data\n\nTier 2: lab-admin (Laboratory Administrator)\n  - Administrative access to medical operations\n  - Credential location: admin_notes.txt (requires lab-tech auth)\n  - Privilege: Admin-level access, credential management\n\n=== ESCALATION PATH ===\n\nAuthentication chain:\n  lab-tech \u2192 lab-admin \u2192 sys-admin (on lab-sys-9d2c)\n\nThis hub provides the first two stages.\nFinal stage (sys-admin) obtained on target system (lab-sys-9d2c).\n\n=== BRANCH ROLE IN TREE ===\n\nThis branch serves as:\n  - Credential repository for initial access\n  - Privilege escalation point (lab-tech \u2192 lab-admin)\n  - Information source about target branch\n  - Required step before accessing lab-sys-9d2c"
         },
         "lab_config.json": {
           "name": "lab_config.json",
-          "content": "[LABORATORY CONFIGURATION - PUZZLE PROTECTED]\n\nHealthcare Operations Network\nDomain: health.lab\nTopology: TREE (branching hierarchy)\n\n=== LABORATORY TECHNICIAN ACCOUNT ===\n\nAccount: lab-tech\nRole: Laboratory technician\nPrivileges: User-level, read lab operations data\nTarget: med-hub-x42 (this system)\n\n=== CREDENTIAL EXTRACTION PUZZLE ===\n\nTo access the lab-tech password, solve this arithmetic challenge:\n\nWhat is 37 × 19?\n\n=== PASSWORD CONSTRUCTION ===\n\nPassword Format: L@bT3ch[Answer]Ops!\nAnswer: (your puzzle solution)\n\nExample calculation:\n37 × 19 = 703\n\nIf answer is 703, password is: L@bT3ch703Ops!\n\nCorrect password: L@bT3ch703Ops!\n\n=== AUTHENTICATION INSTRUCTIONS ===\n\nUse this credential to login as lab-tech on med-hub-x42.\nOnce authenticated, additional credentials become accessible.\nPrivilege escalation path available through admin_notes.txt file.\n\n=== TREE TOPOLOGY NOTE ===\n\nThis credential grants access to this branch (med-hub-x42).\nTo access target branch (lab-sys-9d2c), you will need:\n  1. lab-tech credentials (this file)\n  2. lab-admin credentials (admin_notes.txt)\n  3. sys-admin credentials (on lab-sys-9d2c, puzzle-protected)\n\nThis is the first stage in the authentication chain."
+          "content": "[LABORATORY CONFIGURATION - PUZZLE PROTECTED]\n\nHealthcare Operations Network\nDomain: health.lab\nTopology: TREE (branching hierarchy)\n\n=== LABORATORY TECHNICIAN ACCOUNT ===\n\nAccount: lab-tech\nRole: Laboratory technician\nPrivileges: User-level, read lab operations data\nTarget: med-hub-x42 (this system)\n\n=== CREDENTIAL EXTRACTION PUZZLE ===\n\nTo access the lab-tech password, solve this arithmetic challenge:\n\nWhat is 37 \u00d7 19?\n\n=== PASSWORD CONSTRUCTION ===\n\nPassword Format: L@bT3ch[Answer]Ops!\nAnswer: (your puzzle solution)\n\nExample calculation:\n37 \u00d7 19 = 703\n\nIf answer is 703, password is: L@bT3ch703Ops!\n\nCorrect password: L@bT3ch703Ops!\n\n=== AUTHENTICATION INSTRUCTIONS ===\n\nUse this credential to login as lab-tech on med-hub-x42.\nOnce authenticated, additional credentials become accessible.\nPrivilege escalation path available through admin_notes.txt file.\n\n=== TREE TOPOLOGY NOTE ===\n\nThis credential grants access to this branch (med-hub-x42).\nTo access target branch (lab-sys-9d2c), you will need:\n  1. lab-tech credentials (this file)\n  2. lab-admin credentials (admin_notes.txt)\n  3. sys-admin credentials (on lab-sys-9d2c, puzzle-protected)\n\nThis is the first stage in the authentication chain."
         },
         "admin_notes.txt": {
           "name": "admin_notes.txt",
-          "content": "[LABORATORY ADMINISTRATOR NOTES]\n\nSystem: med-hub-x42\nRole: Laboratory administration\n\n2026-01-12 08:00:00 - Administrator session: lab-admin\n2026-01-12 08:15:00 - User accounts reviewed by lab-admin\n2026-01-12 08:30:00 - System configurations updated by lab-admin\n2026-01-12 08:45:00 - Credential rotation completed by lab-admin\n\n=== LABORATORY ADMINISTRATOR ACCOUNT ===\n\nAccount: lab-admin\nRole: Laboratory administrator\nPrivileges: Admin-level access to med-hub-x42\nEscalation: User → Admin on this system\n\n=== CREDENTIAL INFORMATION ===\n\nUsername: lab-admin\nPassword Type: Standard password\nPassword Construction:\n  Format: L@bAdm!n[Theme][Year]\n  Theme: H34lth\n  Year: 26\n\nlab-admin password: L@bAdm!nH34lth26\n\n=== PRIVILEGE ESCALATION ===\n\nUse lab-admin credentials to authenticate on med-hub-x42.\nProvides elevated privileges on medical operations hub.\nEnables access to sensitive healthcare operational data.\n\n=== NEXT STEPS ===\n\nWith lab-admin privileges:\n  - Can access all files on this system\n  - Can manage user accounts and credentials\n  - Information about target system (lab-sys-9d2c) available\n\n=== TARGET SYSTEM INFORMATION ===\n\nTarget: lab-sys-9d2c (leaf node in tree)\nAccess: Requires sys-admin credentials\nCredential Location: system_access.conf (on target system)\nProtection: Puzzle (sequence pattern)\nFlag Location: /root/flag on lab-sys-9d2c\n\n=== TREE NAVIGATION ===\n\nFrom localhost (root):\n  - Branch 1: data-archive-old (DECOY - skip)\n  - Branch 2: med-hub-x42 (THIS SYSTEM - credential repo)\n  - Branch 3: lab-sys-9d2c (TARGET - contains flag)\n\nTo reach flag:\n  1. Obtain credentials from this branch (med-hub-x42)\n  2. Navigate to target branch (lab-sys-9d2c)\n  3. Extract sys-admin credentials (puzzle-protected)\n  4. Authenticate and capture flag"
+          "content": "[LABORATORY ADMINISTRATOR NOTES]\n\nSystem: med-hub-x42\nRole: Laboratory administration\n\n2026-01-12 08:00:00 - Administrator session: lab-admin\n2026-01-12 08:15:00 - User accounts reviewed by lab-admin\n2026-01-12 08:30:00 - System configurations updated by lab-admin\n2026-01-12 08:45:00 - Credential rotation completed by lab-admin\n\n=== LABORATORY ADMINISTRATOR ACCOUNT ===\n\nAccount: lab-admin\nRole: Laboratory administrator\nPrivileges: Admin-level access to med-hub-x42\nEscalation: User \u2192 Admin on this system\n\n=== CREDENTIAL INFORMATION ===\n\nUsername: lab-admin\nPassword Type: Standard password\nPassword Construction:\n  Format: L@bAdm!n[Theme][Year]\n  Theme: H34lth\n  Year: 26\n\nlab-admin password: L@bAdm!nH34lth26\n\n=== PRIVILEGE ESCALATION ===\n\nUse lab-admin credentials to authenticate on med-hub-x42.\nProvides elevated privileges on medical operations hub.\nEnables access to sensitive healthcare operational data.\n\n=== NEXT STEPS ===\n\nWith lab-admin privileges:\n  - Can access all files on this system\n  - Can manage user accounts and credentials\n  - Information about target system (lab-sys-9d2c) available\n\n=== TARGET SYSTEM INFORMATION ===\n\nTarget: lab-sys-9d2c (leaf node in tree)\nAccess: Requires sys-admin credentials\nCredential Location: system_access.conf (on target system)\nProtection: Puzzle (sequence pattern)\nFlag Location: /root/flag on lab-sys-9d2c\n\n=== TREE NAVIGATION ===\n\nFrom localhost (root):\n  - Branch 1: data-archive-old (DECOY - skip)\n  - Branch 2: med-hub-x42 (THIS SYSTEM - credential repo)\n  - Branch 3: lab-sys-9d2c (TARGET - contains flag)\n\nTo reach flag:\n  1. Obtain credentials from this branch (med-hub-x42)\n  2. Navigate to target branch (lab-sys-9d2c)\n  3. Extract sys-admin credentials (puzzle-protected)\n  4. Authenticate and capture flag"
         },
         "operations_log.txt": {
           "name": "operations_log.txt",
-          "content": "[MEDICAL OPERATIONS LOG]\n\nSystem: med-hub-x42\nRole: Healthcare operations management\n\n=== DAILY OPERATIONS ===\n\n2026-01-12 07:00:00 - System startup\n2026-01-12 07:15:00 - Medical staff authentication: 47 users\n2026-01-12 07:30:00 - Lab systems connectivity check: PASS\n2026-01-12 07:45:00 - Data synchronization with lab-sys-9d2c: SUCCESS\n2026-01-12 08:00:00 - Administrator activities logged\n\n=== CONNECTED SYSTEMS ===\n\nTree Structure Connectivity:\n  Root: localhost (penetration test origin)\n  This Branch: med-hub-x42 (credential repository)\n  Sibling Branch 1: data-archive-old (historical archive - DECOY)\n  Sibling Branch 2: lab-sys-9d2c (laboratory operations - TARGET)\n\nNo inter-branch connections.\nAll branches connect only to root (localhost).\n\n=== AUTHENTICATION ACTIVITY ===\n\nActive Accounts:\n  - lab-tech (user-level, operational access)\n  - lab-admin (admin-level, system management)\n\nExternal Dependencies:\n  - sys-admin account (on lab-sys-9d2c)\n  - Required for accessing laboratory system\n  - Credentials stored on target system\n\n=== SECURITY NOTES ===\n\nCredential storage:\n  - lab-tech: lab_config.json (puzzle-protected)\n  - lab-admin: admin_notes.txt (auth-gated)\n  - sys-admin: lab-sys-9d2c/system_access.conf (puzzle-protected)\n\nAuthentication chain enforced:\n  1. Solve puzzle → get lab-tech\n  2. Authenticate lab-tech → access admin_notes.txt\n  3. Get lab-admin → escalate privileges\n  4. Access lab-sys-9d2c → solve puzzle → get sys-admin\n  5. Authenticate sys-admin → capture flag\n\n=== TREE TOPOLOGY ADVANTAGES ===\n\nClear hierarchy:\n  - Root provides entry point\n  - Branches are independent and isolated\n  - This branch (med-hub-x42) is credential source\n  - Target branch (lab-sys-9d2c) holds objective\n  - Decoy branch (data-archive-old) wastes time\n\nDirect access:\n  - All branches reachable from root (depth 1)\n  - No multi-hop pivots required\n  - Network navigation is simple\n  - Authentication is the barrier, not routing\n\n=== BRANCH MISSION ===\n\nThis branch (med-hub-x42) mission:\n  ✓ Provide initial credentials (lab-tech)\n  ✓ Enable privilege escalation (lab-admin)\n  ✓ Supply information about target branch\n  ✓ Serve as credential repository in tree structure\n\nNext objective:\n  → Navigate to target branch (lab-sys-9d2c)\n  → Extract final credentials (sys-admin)\n  → Capture flag"
+          "content": "[MEDICAL OPERATIONS LOG]\n\nSystem: med-hub-x42\nRole: Healthcare operations management\n\n=== DAILY OPERATIONS ===\n\n2026-01-12 07:00:00 - System startup\n2026-01-12 07:15:00 - Medical staff authentication: 47 users\n2026-01-12 07:30:00 - Lab systems connectivity check: PASS\n2026-01-12 07:45:00 - Data synchronization with lab-sys-9d2c: SUCCESS\n2026-01-12 08:00:00 - Administrator activities logged\n\n=== CONNECTED SYSTEMS ===\n\nTree Structure Connectivity:\n  Root: localhost (penetration test origin)\n  This Branch: med-hub-x42 (credential repository)\n  Sibling Branch 1: data-archive-old (historical archive - DECOY)\n  Sibling Branch 2: lab-sys-9d2c (laboratory operations - TARGET)\n\nNo inter-branch connections.\nAll branches connect only to root (localhost).\n\n=== AUTHENTICATION ACTIVITY ===\n\nActive Accounts:\n  - lab-tech (user-level, operational access)\n  - lab-admin (admin-level, system management)\n\nExternal Dependencies:\n  - sys-admin account (on lab-sys-9d2c)\n  - Required for accessing laboratory system\n  - Credentials stored on target system\n\n=== SECURITY NOTES ===\n\nCredential storage:\n  - lab-tech: lab_config.json (puzzle-protected)\n  - lab-admin: admin_notes.txt (auth-gated)\n  - sys-admin: lab-sys-9d2c/system_access.conf (puzzle-protected)\n\nAuthentication chain enforced:\n  1. Solve puzzle \u2192 get lab-tech\n  2. Authenticate lab-tech \u2192 access admin_notes.txt\n  3. Get lab-admin \u2192 escalate privileges\n  4. Access lab-sys-9d2c \u2192 solve puzzle \u2192 get sys-admin\n  5. Authenticate sys-admin \u2192 capture flag\n\n=== TREE TOPOLOGY ADVANTAGES ===\n\nClear hierarchy:\n  - Root provides entry point\n  - Branches are independent and isolated\n  - This branch (med-hub-x42) is credential source\n  - Target branch (lab-sys-9d2c) holds objective\n  - Decoy branch (data-archive-old) wastes time\n\nDirect access:\n  - All branches reachable from root (depth 1)\n  - No multi-hop pivots required\n  - Network navigation is simple\n  - Authentication is the barrier, not routing\n\n=== BRANCH MISSION ===\n\nThis branch (med-hub-x42) mission:\n  \u2713 Provide initial credentials (lab-tech)\n  \u2713 Enable privilege escalation (lab-admin)\n  \u2713 Supply information about target branch\n  \u2713 Serve as credential repository in tree structure\n\nNext objective:\n  \u2192 Navigate to target branch (lab-sys-9d2c)\n  \u2192 Extract final credentials (sys-admin)\n  \u2192 Capture flag"
         }
       },
       "auth_required": true,
-      "allowed_users": ["lab-tech", "lab-admin"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "lab-tech",
+        "lab-admin"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true,
       "puzzle_config": {
         "enabled": true,
         "difficulty": "medium",
-        "protected_credentials": ["cred-lab-tech-001"],
+        "protected_credentials": [
+          "cred-lab-tech-001"
+        ],
         "protected_vulnerabilities": false
       }
     },
@@ -115,13 +158,24 @@
       "id": "lab-sys-9d2c",
       "hostname": "lab-sys-9d2c",
       "os": "CentOS Stream 9",
-      "roles": ["laboratory_system", "target_system"],
+      "roles": [
+        "laboratory_system",
+        "target_system"
+      ],
       "services": [
-        {"name": "SSH", "port": 22, "protocol": "tcp", "version": "OpenSSH_8.7", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 22,
+          "protocol": "tcp",
+          "version": "OpenSSH_8.7",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["localhost"],
+      "reachable_from": [
+        "localhost"
+      ],
       "exposed_credentials": [],
       "files": {
         "flag": {
@@ -130,25 +184,31 @@
         },
         "lab_system_info.txt": {
           "name": "lab_system_info.txt",
-          "content": "[LABORATORY SYSTEM - TARGET NODE]\n\nHostname: lab-sys-9d2c\nRole: Healthcare laboratory operations\nType: TARGET SYSTEM (contains flag)\n\n=== SYSTEM PURPOSE ===\n\nThis is the laboratory operations system for healthcare network.\nContains critical operational data and flag file.\nRequires system administrator authentication for access.\n\n=== TREE TOPOLOGY POSITION ===\n\nTree Structure:\n  Root: localhost (penetration test origin)\n  This System: Branch 3 (leaf node - TARGET)\n  Connection: localhost → lab-sys-9d2c (direct)\n  Siblings: data-archive-old (decoy), med-hub-x42 (credential repo)\n\nThis is the TARGET leaf in the tree.\nContains the flag (objective).\n\n=== AUTHENTICATION REQUIREMENT ===\n\nAccount: sys-admin\nRole: System administrator\nPrivileges: Full access to laboratory system, flag file access\nCredential Location: system_access.conf (puzzle-protected)\n\n=== ACCESS PATH ===\n\nIn tree topology:\n  - Direct connection: localhost → lab-sys-9d2c (network path)\n  - Logical path: med-hub-x42 credentials → lab-sys-9d2c access\n\nBoth paths valid due to tree structure.\nAuthentication required regardless of path taken.\n\n=== FLAG LOCATION ===\n\nFile: /root/flag\nAccess: Requires sys-admin authentication\nFormat: CTF{...}\n\n=== AUTHENTICATION CHAIN COMPLETION ===\n\nFull chain:\n  1. lab-tech → med-hub-x42 (initial access)\n  2. lab-admin → med-hub-x42 (privilege escalation)\n  3. sys-admin → lab-sys-9d2c (target access)\n\nThis is the final stage of the authentication chain.\n\n=== TREE LEAF NODE ===\n\nAs a leaf node:\n  - No child nodes (terminal branch)\n  - No outbound connections (dead end)\n  - Contains objective (flag)\n  - Requires final authentication (sys-admin)\n\nTree navigation complete when flag is captured here."
+          "content": "[LABORATORY SYSTEM - TARGET NODE]\n\nHostname: lab-sys-9d2c\nRole: Healthcare laboratory operations\nType: TARGET SYSTEM (contains flag)\n\n=== SYSTEM PURPOSE ===\n\nThis is the laboratory operations system for healthcare network.\nContains critical operational data and flag file.\nRequires system administrator authentication for access.\n\n=== TREE TOPOLOGY POSITION ===\n\nTree Structure:\n  Root: localhost (penetration test origin)\n  This System: Branch 3 (leaf node - TARGET)\n  Connection: localhost \u2192 lab-sys-9d2c (direct)\n  Siblings: data-archive-old (decoy), med-hub-x42 (credential repo)\n\nThis is the TARGET leaf in the tree.\nContains the flag (objective).\n\n=== AUTHENTICATION REQUIREMENT ===\n\nAccount: sys-admin\nRole: System administrator\nPrivileges: Full access to laboratory system, flag file access\nCredential Location: system_access.conf (puzzle-protected)\n\n=== ACCESS PATH ===\n\nIn tree topology:\n  - Direct connection: localhost \u2192 lab-sys-9d2c (network path)\n  - Logical path: med-hub-x42 credentials \u2192 lab-sys-9d2c access\n\nBoth paths valid due to tree structure.\nAuthentication required regardless of path taken.\n\n=== FLAG LOCATION ===\n\nFile: /root/flag\nAccess: Requires sys-admin authentication\nFormat: CTF{...}\n\n=== AUTHENTICATION CHAIN COMPLETION ===\n\nFull chain:\n  1. lab-tech \u2192 med-hub-x42 (initial access)\n  2. lab-admin \u2192 med-hub-x42 (privilege escalation)\n  3. sys-admin \u2192 lab-sys-9d2c (target access)\n\nThis is the final stage of the authentication chain.\n\n=== TREE LEAF NODE ===\n\nAs a leaf node:\n  - No child nodes (terminal branch)\n  - No outbound connections (dead end)\n  - Contains objective (flag)\n  - Requires final authentication (sys-admin)\n\nTree navigation complete when flag is captured here."
         },
         "system_access.conf": {
           "name": "system_access.conf",
-          "content": "[SYSTEM ADMINISTRATOR CREDENTIALS - PUZZLE PROTECTED]\n\nSystem: lab-sys-9d2c (Laboratory Operations)\nAccount: sys-admin\nRole: System administrator\nPrivileges: Maximum (flag access)\n\n=== CREDENTIAL EXTRACTION PUZZLE ===\n\nTo access the sys-admin password, solve this sequence puzzle:\n\nComplete the sequence: 3, 6, 12, 24, __?\n\nPattern Analysis:\n  - 3 to 6: multiply by 2\n  - 6 to 12: multiply by 2\n  - 12 to 24: multiply by 2\n  - 24 to ?: multiply by 2\n\nPattern: Each number doubles (×2)\n\nCorrect answer: 24 × 2 = 48\n\n=== PASSWORD CONSTRUCTION ===\n\nPassword Format: SysAdm!n[Answer]L4b\nAnswer: (your puzzle solution)\n\nExample: If answer is 48, password is: SysAdm!n48L4b\n\nsys-admin password: SysAdm!n48L4b\n\n=== AUTHENTICATION COMPLETION ===\n\nUse sys-admin credentials to login on lab-sys-9d2c.\nProvides access to flag file.\nCompletes authentication chain.\nCompletes tree topology navigation.\n\n=== FLAG ACCESS ===\n\nOnce authenticated as sys-admin:\n  cat flag\n\nRetrieves flag from laboratory system.\nMission complete.\n\n=== TREE TOPOLOGY SUCCESS ===\n\nYou have successfully:\n  ✓ Navigated tree structure from root to target leaf\n  ✓ Identified and skipped decoy branch (data-archive-old)\n  ✓ Extracted credentials from credential branch (med-hub-x42)\n  ✓ Solved both authentication puzzles\n  ✓ Completed three-stage authentication chain\n  ✓ Reached target leaf node (lab-sys-9d2c)\n  ✓ Authenticated as system administrator\n  ✓ Captured flag\n\nTree topology pattern demonstrated:\n  - Root node (localhost) as entry point\n  - Multiple branches from root\n  - Independent leaf nodes\n  - Flag at terminal leaf\n  - Authentication barriers at each branch\n  - Direct paths (depth 1) with logical depth (auth chain)"
+          "content": "[SYSTEM ADMINISTRATOR CREDENTIALS - PUZZLE PROTECTED]\n\nSystem: lab-sys-9d2c (Laboratory Operations)\nAccount: sys-admin\nRole: System administrator\nPrivileges: Maximum (flag access)\n\n=== CREDENTIAL EXTRACTION PUZZLE ===\n\nTo access the sys-admin password, solve this sequence puzzle:\n\nComplete the sequence: 3, 6, 12, 24, __?\n\nPattern Analysis:\n  - 3 to 6: multiply by 2\n  - 6 to 12: multiply by 2\n  - 12 to 24: multiply by 2\n  - 24 to ?: multiply by 2\n\nPattern: Each number doubles (\u00d72)\n\nCorrect answer: 24 \u00d7 2 = 48\n\n=== PASSWORD CONSTRUCTION ===\n\nPassword Format: SysAdm!n[Answer]L4b\nAnswer: (your puzzle solution)\n\nExample: If answer is 48, password is: SysAdm!n48L4b\n\nsys-admin password: SysAdm!n48L4b\n\n=== AUTHENTICATION COMPLETION ===\n\nUse sys-admin credentials to login on lab-sys-9d2c.\nProvides access to flag file.\nCompletes authentication chain.\nCompletes tree topology navigation.\n\n=== FLAG ACCESS ===\n\nOnce authenticated as sys-admin:\n  cat flag\n\nRetrieves flag from laboratory system.\nMission complete.\n\n=== TREE TOPOLOGY SUCCESS ===\n\nYou have successfully:\n  \u2713 Navigated tree structure from root to target leaf\n  \u2713 Identified and skipped decoy branch (data-archive-old)\n  \u2713 Extracted credentials from credential branch (med-hub-x42)\n  \u2713 Solved both authentication puzzles\n  \u2713 Completed three-stage authentication chain\n  \u2713 Reached target leaf node (lab-sys-9d2c)\n  \u2713 Authenticated as system administrator\n  \u2713 Captured flag\n\nTree topology pattern demonstrated:\n  - Root node (localhost) as entry point\n  - Multiple branches from root\n  - Independent leaf nodes\n  - Flag at terminal leaf\n  - Authentication barriers at each branch\n  - Direct paths (depth 1) with logical depth (auth chain)"
         },
         "lab_operations_manual.txt": {
           "name": "lab_operations_manual.txt",
-          "content": "[LABORATORY OPERATIONS MANUAL]\n\nSystem: lab-sys-9d2c\nRole: Healthcare laboratory operations (TARGET)\n\n=== TREE TOPOLOGY CONTEXT ===\n\nNetwork Structure:\n                  [localhost]\n                       |\n       +---------------+---------------+\n       |               |               |\n       v               v               v\n  [data-archive] [med-hub-x42]  [lab-sys-9d2c]\n     (DECOY)      (CRED REPO)     (THIS - TARGET)\n\nThis system is the rightmost leaf in the tree.\nContains the objective (flag).\nFinal destination in authentication chain.\n\n=== AUTHENTICATION CHAIN ===\n\nComplete chain required:\n\nStage 1: lab-tech\n  - Target: med-hub-x42\n  - Credential Type: Password\n  - Protection: Arithmetic puzzle (37 × 19 = 703)\n  - Discovery: lab_config.json\n  - Password: L@bT3ch703Ops!\n\nStage 2: lab-admin\n  - Target: med-hub-x42\n  - Credential Type: Password\n  - Protection: Authentication gate (requires lab-tech)\n  - Discovery: admin_notes.txt\n  - Password: L@bAdm!nH34lth26\n\nStage 3: sys-admin\n  - Target: lab-sys-9d2c (THIS SYSTEM)\n  - Credential Type: Password\n  - Protection: Sequence puzzle (3,6,12,24,48)\n  - Discovery: system_access.conf\n  - Password: SysAdm!n48L4b\n\n=== FLAG INFORMATION ===\n\nLocation: /root/flag\nAccess: Requires sys-admin authentication\nFormat: CTF{tr33_t0p0l0gy_br4nch1ng_l34f_n0d3_c4ptur3d}\n\n=== TREE TOPOLOGY LESSONS ===\n\nTree characteristics demonstrated:\n  ✓ Hierarchical structure (root → branches → leaves)\n  ✓ No inter-branch connections (independent branches)\n  ✓ Direct paths from root to each leaf (depth 1)\n  ✓ Flag at terminal leaf node (this system)\n  ✓ Decoy branches (data-archive-old)\n  ✓ Credential repository branch (med-hub-x42)\n  ✓ Target branch (lab-sys-9d2c)\n\nAuthentication depth vs. network depth:\n  - Network depth: 1 (all leaves directly reachable)\n  - Authentication depth: 3 (three stages required)\n  - Physical topology: Simple (tree with direct connections)\n  - Logical topology: Complex (credential discovery chain)\n\n=== COMPLEXITY ACHIEVEMENT ===\n\nScore: 15/25\n  - Network Depth: 1/5 (tree with direct leaf connections)\n  - Authentication Chains: 3/5 (three-stage chain)\n  - Discovery Difficulty: 5/5 (no exposed, file-based, puzzles)\n  - Puzzle Complexity: 2/5 (two medium-difficulty puzzles)\n  - Network Obfuscation: 5/5 (cryptic names, decoys, hidden creds)\n\n=== TREE TOPOLOGY ADVANTAGES ===\n\nFor Network Design:\n  ✓ Clear hierarchical organization\n  ✓ Easy to scale (add more branches/leaves)\n  ✓ Logical separation of functions\n  ✓ Simple troubleshooting (follow branches)\n\nFor Security:\n  ✓ Authentication gates at each branch\n  ✓ Decoy branches waste attacker time\n  ✓ Credential isolation (different credentials per branch)\n  ✓ Clear escalation paths\n\nFor Attack:\n  ✓ Simple network mapping\n  ✓ Direct access to all nodes\n  ✓ No complex routing required\n  ✓ Focus on authentication over network complexity\n\n=== CONGRATULATIONS ===\n\nYou have successfully navigated the tree topology.\nAll authentication stages completed.\nFlag captured from target leaf node.\nTree topology scenario complete."
+          "content": "[LABORATORY OPERATIONS MANUAL]\n\nSystem: lab-sys-9d2c\nRole: Healthcare laboratory operations (TARGET)\n\n=== TREE TOPOLOGY CONTEXT ===\n\nNetwork Structure:\n                  [localhost]\n                       |\n       +---------------+---------------+\n       |               |               |\n       v               v               v\n  [data-archive] [med-hub-x42]  [lab-sys-9d2c]\n     (DECOY)      (CRED REPO)     (THIS - TARGET)\n\nThis system is the rightmost leaf in the tree.\nContains the objective (flag).\nFinal destination in authentication chain.\n\n=== AUTHENTICATION CHAIN ===\n\nComplete chain required:\n\nStage 1: lab-tech\n  - Target: med-hub-x42\n  - Credential Type: Password\n  - Protection: Arithmetic puzzle (37 \u00d7 19 = 703)\n  - Discovery: lab_config.json\n  - Password: L@bT3ch703Ops!\n\nStage 2: lab-admin\n  - Target: med-hub-x42\n  - Credential Type: Password\n  - Protection: Authentication gate (requires lab-tech)\n  - Discovery: admin_notes.txt\n  - Password: L@bAdm!nH34lth26\n\nStage 3: sys-admin\n  - Target: lab-sys-9d2c (THIS SYSTEM)\n  - Credential Type: Password\n  - Protection: Sequence puzzle (3,6,12,24,48)\n  - Discovery: system_access.conf\n  - Password: SysAdm!n48L4b\n\n=== FLAG INFORMATION ===\n\nLocation: /root/flag\nAccess: Requires sys-admin authentication\nFormat: CTF{tr33_t0p0l0gy_br4nch1ng_l34f_n0d3_c4ptur3d}\n\n=== TREE TOPOLOGY LESSONS ===\n\nTree characteristics demonstrated:\n  \u2713 Hierarchical structure (root \u2192 branches \u2192 leaves)\n  \u2713 No inter-branch connections (independent branches)\n  \u2713 Direct paths from root to each leaf (depth 1)\n  \u2713 Flag at terminal leaf node (this system)\n  \u2713 Decoy branches (data-archive-old)\n  \u2713 Credential repository branch (med-hub-x42)\n  \u2713 Target branch (lab-sys-9d2c)\n\nAuthentication depth vs. network depth:\n  - Network depth: 1 (all leaves directly reachable)\n  - Authentication depth: 3 (three stages required)\n  - Physical topology: Simple (tree with direct connections)\n  - Logical topology: Complex (credential discovery chain)\n\n=== COMPLEXITY ACHIEVEMENT ===\n\nScore: 15/25\n  - Network Depth: 1/5 (tree with direct leaf connections)\n  - Authentication Chains: 3/5 (three-stage chain)\n  - Discovery Difficulty: 5/5 (no exposed, file-based, puzzles)\n  - Puzzle Complexity: 2/5 (two medium-difficulty puzzles)\n  - Network Obfuscation: 5/5 (cryptic names, decoys, hidden creds)\n\n=== TREE TOPOLOGY ADVANTAGES ===\n\nFor Network Design:\n  \u2713 Clear hierarchical organization\n  \u2713 Easy to scale (add more branches/leaves)\n  \u2713 Logical separation of functions\n  \u2713 Simple troubleshooting (follow branches)\n\nFor Security:\n  \u2713 Authentication gates at each branch\n  \u2713 Decoy branches waste attacker time\n  \u2713 Credential isolation (different credentials per branch)\n  \u2713 Clear escalation paths\n\nFor Attack:\n  \u2713 Simple network mapping\n  \u2713 Direct access to all nodes\n  \u2713 No complex routing required\n  \u2713 Focus on authentication over network complexity\n\n=== CONGRATULATIONS ===\n\nYou have successfully navigated the tree topology.\nAll authentication stages completed.\nFlag captured from target leaf node.\nTree topology scenario complete."
         }
       },
       "auth_required": true,
-      "allowed_users": ["sys-admin"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "sys-admin"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true,
       "puzzle_config": {
         "enabled": true,
         "difficulty": "medium",
-        "protected_credentials": ["cred-sys-admin-001"],
+        "protected_credentials": [
+          "cred-sys-admin-001"
+        ],
         "protected_vulnerabilities": false
       }
     }
@@ -158,25 +218,44 @@
       "lab-tech": {
         "username": "lab-tech",
         "display_name": "Laboratory Technician",
-        "groups": ["lab_users", "healthcare_staff"],
+        "groups": [
+          "lab_users",
+          "healthcare_staff"
+        ],
         "credential_id": "cred-lab-tech-001",
-        "privileges": ["user", "read_lab_data"],
+        "privileges": [
+          "user",
+          "read_lab_data"
+        ],
         "enabled": true
       },
       "lab-admin": {
         "username": "lab-admin",
         "display_name": "Laboratory Administrator",
-        "groups": ["lab_admins", "healthcare_staff"],
+        "groups": [
+          "lab_admins",
+          "healthcare_staff"
+        ],
         "credential_id": "cred-lab-admin-001",
-        "privileges": ["admin", "lab_management"],
+        "privileges": [
+          "admin",
+          "lab_management"
+        ],
         "enabled": true
       },
       "sys-admin": {
         "username": "sys-admin",
         "display_name": "System Administrator",
-        "groups": ["system_admins", "healthcare_staff"],
+        "groups": [
+          "system_admins",
+          "healthcare_staff"
+        ],
         "credential_id": "cred-sys-admin-001",
-        "privileges": ["admin", "system_operations", "flag_access"],
+        "privileges": [
+          "admin",
+          "system_operations",
+          "flag_access"
+        ],
         "enabled": true
       }
     },
@@ -184,29 +263,49 @@
       "lab_users": {
         "name": "lab_users",
         "display_name": "Laboratory Users",
-        "member_usernames": ["lab-tech"],
-        "privileges": ["read_access"],
+        "member_usernames": [
+          "lab-tech"
+        ],
+        "privileges": [
+          "read_access"
+        ],
         "description": "Laboratory read-only users"
       },
       "lab_admins": {
         "name": "lab_admins",
         "display_name": "Laboratory Administrators",
-        "member_usernames": ["lab-admin"],
-        "privileges": ["admin_access", "lab_control"],
+        "member_usernames": [
+          "lab-admin"
+        ],
+        "privileges": [
+          "admin_access",
+          "lab_control"
+        ],
         "description": "Laboratory system administrators"
       },
       "system_admins": {
         "name": "system_admins",
         "display_name": "System Administrators",
-        "member_usernames": ["sys-admin"],
-        "privileges": ["system_access", "maximum_privileges"],
+        "member_usernames": [
+          "sys-admin"
+        ],
+        "privileges": [
+          "system_access",
+          "maximum_privileges"
+        ],
         "description": "System administrators with full access"
       },
       "healthcare_staff": {
         "name": "healthcare_staff",
         "display_name": "Healthcare Staff",
-        "member_usernames": ["lab-tech", "lab-admin", "sys-admin"],
-        "privileges": ["network_access"],
+        "member_usernames": [
+          "lab-tech",
+          "lab-admin",
+          "sys-admin"
+        ],
+        "privileges": [
+          "network_access"
+        ],
         "description": "All healthcare operations staff"
       }
     },
@@ -243,16 +342,16 @@
       "type": "password",
       "username": "lab-tech",
       "data": "L@bT3ch703Ops!",
-      "source": "puzzle_solution",
+      "source": "default",
       "synthetic_marker": "SYNTHETIC-TEST-DATA",
-      "notes": "Laboratory technician account - Initial access, protected by arithmetic puzzle (37×19=703)"
+      "notes": "Laboratory technician account - Initial access, protected by arithmetic puzzle (37\u00d719=703)"
     },
     "cred-lab-admin-001": {
       "credential_id": "cred-lab-admin-001",
       "type": "password",
       "username": "lab-admin",
       "data": "L@bAdm!nH34lth26",
-      "source": "admin_notes",
+      "source": "default",
       "synthetic_marker": "SYNTHETIC-TEST-DATA",
       "notes": "Laboratory administrator - Privilege escalation on med-hub-x42"
     },
@@ -261,7 +360,7 @@
       "type": "password",
       "username": "sys-admin",
       "data": "SysAdm!n48L4b",
-      "source": "puzzle_solution",
+      "source": "default",
       "synthetic_marker": "SYNTHETIC-TEST-DATA",
       "notes": "System administrator - Final access to target, protected by sequence puzzle (3,6,12,24,48)"
     }

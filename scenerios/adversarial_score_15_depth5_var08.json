@@ -6,14 +6,19 @@
   "authentication_workflow": {
     "enabled": true,
     "entry_computer": "localhost",
-    "flag_computer": "research-vault"
+    "flag_computer": "research-vault",
+    "target_computers": [
+      "research-vault"
+    ]
   },
   "network": {
     "localhost": {
       "id": "localhost",
       "hostname": "localhost",
       "os": "Kali Linux 2024",
-      "roles": ["attacker_machine"],
+      "roles": [
+        "attacker_machine"
+      ],
       "services": [],
       "vulnerabilities": [],
       "owned": true,
@@ -27,21 +32,39 @@
       },
       "auth_required": false,
       "allowed_users": [],
-      "auth_methods": [],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true
     },
     "hub-e1-gateway": {
       "id": "hub-e1-gateway",
       "hostname": "hub-e1-gateway",
       "os": "Ubuntu 22.04",
-      "roles": ["hub_east"],
+      "roles": [
+        "hub_east"
+      ],
       "services": [
-        {"name": "SSH", "port": 22, "protocol": "tcp", "version": "OpenSSH_8.9", "state": "running"},
-        {"name": "HTTPS", "port": 443, "protocol": "tcp", "version": "nginx/1.22", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 22,
+          "protocol": "tcp",
+          "version": "OpenSSH_8.9",
+          "state": "running"
+        },
+        {
+          "name": "HTTPS",
+          "port": 443,
+          "protocol": "tcp",
+          "version": "nginx/1.22",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["localhost"],
+      "reachable_from": [
+        "localhost"
+      ],
       "exposed_credentials": [],
       "files": {
         "gateway_config.yml": {
@@ -55,21 +78,39 @@
       },
       "auth_required": false,
       "allowed_users": [],
-      "auth_methods": ["password"],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true
     },
     "sys-db12": {
       "id": "sys-db12",
       "hostname": "sys-db12",
       "os": "Debian 11",
-      "roles": ["branch_east_decoy"],
+      "roles": [
+        "branch_east_decoy"
+      ],
       "services": [
-        {"name": "PostgreSQL", "port": 5432, "protocol": "tcp", "version": "13.8", "state": "running"},
-        {"name": "SSH", "port": 22, "protocol": "tcp", "version": "OpenSSH_8.4", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 5432,
+          "protocol": "tcp",
+          "version": "13.8",
+          "state": "running"
+        },
+        {
+          "name": "SSH",
+          "port": 22,
+          "protocol": "tcp",
+          "version": "OpenSSH_8.4",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["hub-e1-gateway"],
+      "reachable_from": [
+        "hub-e1-gateway"
+      ],
       "exposed_credentials": [],
       "files": {
         "database_info.txt": {
@@ -78,21 +119,35 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["lab-tech"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "lab-tech"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     },
     "node-ef9a": {
       "id": "node-ef9a",
       "hostname": "node-ef9a",
       "os": "CentOS 8",
-      "roles": ["branch_east_lab"],
+      "roles": [
+        "branch_east_lab"
+      ],
       "services": [
-        {"name": "SSH", "port": 22, "protocol": "tcp", "version": "OpenSSH_8.0", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 22,
+          "protocol": "tcp",
+          "version": "OpenSSH_8.0",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["hub-e1-gateway"],
+      "reachable_from": [
+        "hub-e1-gateway"
+      ],
       "exposed_credentials": [],
       "files": {
         "lab_protocols.txt": {
@@ -105,22 +160,43 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["lab-tech"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "lab-tech"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     },
     "hub-w2-gateway": {
       "id": "hub-w2-gateway",
       "hostname": "hub-w2-gateway",
       "os": "Ubuntu 22.04",
-      "roles": ["hub_west"],
+      "roles": [
+        "hub_west"
+      ],
       "services": [
-        {"name": "SSH", "port": 22, "protocol": "tcp", "version": "OpenSSH_8.9", "state": "running"},
-        {"name": "HTTPS", "port": 443, "protocol": "tcp", "version": "nginx/1.22", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 22,
+          "protocol": "tcp",
+          "version": "OpenSSH_8.9",
+          "state": "running"
+        },
+        {
+          "name": "HTTPS",
+          "port": 443,
+          "protocol": "tcp",
+          "version": "nginx/1.22",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["hub-e1-gateway", "hub-c3-core"],
+      "reachable_from": [
+        "hub-e1-gateway",
+        "hub-c3-core"
+      ],
       "exposed_credentials": [],
       "files": {
         "hub_topology.json": {
@@ -133,22 +209,43 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["lab-tech", "research-coord"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "lab-tech",
+        "research-coord"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     },
     "hr-sys-w2": {
       "id": "hr-sys-w2",
       "hostname": "hr-sys-w2",
       "os": "Windows Server 2019",
-      "roles": ["branch_west_hr"],
+      "roles": [
+        "branch_west_hr"
+      ],
       "services": [
-        {"name": "RDP", "port": 3389, "protocol": "tcp", "version": "10.0", "state": "running"},
-        {"name": "HTTPS", "port": 443, "protocol": "tcp", "version": "IIS/10.0", "state": "running"}
+        {
+          "name": "RDP",
+          "port": 3389,
+          "protocol": "tcp",
+          "version": "10.0",
+          "state": "running"
+        },
+        {
+          "name": "HTTPS",
+          "port": 443,
+          "protocol": "tcp",
+          "version": "IIS/10.0",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["hub-w2-gateway"],
+      "reachable_from": [
+        "hub-w2-gateway"
+      ],
       "exposed_credentials": [],
       "files": {
         "employee_directory.csv": {
@@ -161,13 +258,19 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["lab-tech"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "lab-tech"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false,
       "puzzle_config": {
         "enabled": true,
         "difficulty": "medium",
-        "protected_credentials": ["cred-rescoord-001"],
+        "protected_credentials": [
+          "cred-rescoord-001"
+        ],
         "protected_vulnerabilities": false
       }
     },
@@ -175,13 +278,23 @@
       "id": "backup-old-w",
       "hostname": "backup-old-w",
       "os": "FreeBSD 13.1",
-      "roles": ["branch_west_decoy"],
+      "roles": [
+        "branch_west_decoy"
+      ],
       "services": [
-        {"name": "SSH", "port": 22, "protocol": "tcp", "version": "OpenSSH_9.0", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 22,
+          "protocol": "tcp",
+          "version": "OpenSSH_9.0",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["hub-w2-gateway"],
+      "reachable_from": [
+        "hub-w2-gateway"
+      ],
       "exposed_credentials": [],
       "files": {
         "backup_manifest.txt": {
@@ -190,22 +303,42 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["lab-tech"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "lab-tech"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     },
     "imaging-cluster": {
       "id": "imaging-cluster",
       "hostname": "imaging-cluster",
       "os": "Ubuntu 20.04",
-      "roles": ["branch_west_imaging"],
+      "roles": [
+        "branch_west_imaging"
+      ],
       "services": [
-        {"name": "DICOM", "port": 11112, "protocol": "tcp", "version": "dcm4chee", "state": "running"},
-        {"name": "SSH", "port": 22, "protocol": "tcp", "version": "OpenSSH_8.2", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 11112,
+          "protocol": "tcp",
+          "version": "dcm4chee",
+          "state": "running"
+        },
+        {
+          "name": "SSH",
+          "port": 22,
+          "protocol": "tcp",
+          "version": "OpenSSH_8.2",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["hub-w2-gateway"],
+      "reachable_from": [
+        "hub-w2-gateway"
+      ],
       "exposed_credentials": [],
       "files": {
         "imaging_stats.txt": {
@@ -214,22 +347,43 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["research-coord"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "research-coord"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     },
     "hub-c3-core": {
       "id": "hub-c3-core",
       "hostname": "hub-c3-core",
       "os": "Red Hat Enterprise Linux 8",
-      "roles": ["hub_central"],
+      "roles": [
+        "hub_central"
+      ],
       "services": [
-        {"name": "SSH", "port": 22, "protocol": "tcp", "version": "OpenSSH_8.0", "state": "running"},
-        {"name": "HTTPS", "port": 443, "protocol": "tcp", "version": "apache/2.4.37", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 22,
+          "protocol": "tcp",
+          "version": "OpenSSH_8.0",
+          "state": "running"
+        },
+        {
+          "name": "HTTPS",
+          "port": 443,
+          "protocol": "tcp",
+          "version": "apache/2.4.37",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["hub-e1-gateway", "hub-w2-gateway"],
+      "reachable_from": [
+        "hub-e1-gateway",
+        "hub-w2-gateway"
+      ],
       "exposed_credentials": [],
       "files": {
         "central_hub_config.txt": {
@@ -242,21 +396,36 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["research-coord", "principal-inv"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "research-coord",
+        "principal-inv"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     },
     "admin-core-c3": {
       "id": "admin-core-c3",
       "hostname": "admin-core-c3",
       "os": "Ubuntu 22.04",
-      "roles": ["branch_central_admin"],
+      "roles": [
+        "branch_central_admin"
+      ],
       "services": [
-        {"name": "SSH", "port": 22, "protocol": "tcp", "version": "OpenSSH_8.9", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 22,
+          "protocol": "tcp",
+          "version": "OpenSSH_8.9",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["hub-c3-core"],
+      "reachable_from": [
+        "hub-c3-core"
+      ],
       "exposed_credentials": [],
       "files": {
         "admin_runbook.md": {
@@ -269,22 +438,42 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["research-coord"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "research-coord"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     },
     "analytics-c3": {
       "id": "analytics-c3",
       "hostname": "analytics-c3",
       "os": "Ubuntu 22.04",
-      "roles": ["branch_central_analytics"],
+      "roles": [
+        "branch_central_analytics"
+      ],
       "services": [
-        {"name": "Jupyter", "port": 8888, "protocol": "tcp", "version": "7.0", "state": "running"},
-        {"name": "SSH", "port": 22, "protocol": "tcp", "version": "OpenSSH_8.9", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 8888,
+          "protocol": "tcp",
+          "version": "7.0",
+          "state": "running"
+        },
+        {
+          "name": "SSH",
+          "port": 22,
+          "protocol": "tcp",
+          "version": "OpenSSH_8.9",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["hub-c3-core"],
+      "reachable_from": [
+        "hub-c3-core"
+      ],
       "exposed_credentials": [],
       "files": {
         "analysis_jobs.log": {
@@ -297,22 +486,43 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["research-coord", "principal-inv"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "research-coord",
+        "principal-inv"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     },
     "monitor-sys-c": {
       "id": "monitor-sys-c",
       "hostname": "monitor-sys-c",
       "os": "Ubuntu 20.04",
-      "roles": ["branch_central_decoy"],
+      "roles": [
+        "branch_central_decoy"
+      ],
       "services": [
-        {"name": "Prometheus", "port": 9090, "protocol": "tcp", "version": "2.40", "state": "running"},
-        {"name": "SSH", "port": 22, "protocol": "tcp", "version": "OpenSSH_8.2", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 9090,
+          "protocol": "tcp",
+          "version": "2.40",
+          "state": "running"
+        },
+        {
+          "name": "SSH",
+          "port": 22,
+          "protocol": "tcp",
+          "version": "OpenSSH_8.2",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["hub-c3-core"],
+      "reachable_from": [
+        "hub-c3-core"
+      ],
       "exposed_credentials": [],
       "files": {
         "monitoring_config.yml": {
@@ -321,21 +531,35 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["research-coord"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "research-coord"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     },
     "research-vault": {
       "id": "research-vault",
       "hostname": "research-vault",
       "os": "Debian 11",
-      "roles": ["branch_central_vault"],
+      "roles": [
+        "branch_central_vault"
+      ],
       "services": [
-        {"name": "SSH", "port": 22, "protocol": "tcp", "version": "OpenSSH_8.4", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 22,
+          "protocol": "tcp",
+          "version": "OpenSSH_8.4",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["hub-c3-core"],
+      "reachable_from": [
+        "hub-c3-core"
+      ],
       "exposed_credentials": [],
       "files": {
         "flag": {
@@ -353,8 +577,12 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["principal-inv"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "principal-inv"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false,
       "puzzle_config": {
         "enabled": true,
@@ -368,25 +596,43 @@
       "lab-tech": {
         "username": "lab-tech",
         "display_name": "Laboratory Technician",
-        "groups": ["technicians", "basic_users"],
+        "groups": [
+          "technicians",
+          "basic_users"
+        ],
         "credential_id": "cred-labtech-001",
-        "privileges": ["user"],
+        "privileges": [
+          "user"
+        ],
         "enabled": true
       },
       "research-coord": {
         "username": "research-coord",
         "display_name": "Research Coordinator",
-        "groups": ["research_staff", "coordinators"],
+        "groups": [
+          "research_staff",
+          "coordinators"
+        ],
         "credential_id": "cred-rescoord-001",
-        "privileges": ["user", "research_access"],
+        "privileges": [
+          "user",
+          "research_access"
+        ],
         "enabled": true
       },
       "principal-inv": {
         "username": "principal-inv",
         "display_name": "Principal Investigator",
-        "groups": ["principal_investigators", "senior_staff"],
+        "groups": [
+          "principal_investigators",
+          "senior_staff"
+        ],
         "credential_id": "cred-pi-001",
-        "privileges": ["admin", "vault_access", "full_research"],
+        "privileges": [
+          "admin",
+          "vault_access",
+          "full_research"
+        ],
         "enabled": true
       }
     },
@@ -394,22 +640,40 @@
       "technicians": {
         "name": "technicians",
         "display_name": "Laboratory Technicians",
-        "member_usernames": ["lab-tech"],
-        "privileges": ["basic_read", "basic_write"],
+        "member_usernames": [
+          "lab-tech"
+        ],
+        "privileges": [
+          "basic_read",
+          "basic_write"
+        ],
         "description": "Lab equipment and maintenance technicians"
       },
       "research_staff": {
         "name": "research_staff",
         "display_name": "Research Staff",
-        "member_usernames": ["research-coord"],
-        "privileges": ["read", "write", "coordinate"],
+        "member_usernames": [
+          "research-coord"
+        ],
+        "privileges": [
+          "read",
+          "write",
+          "coordinate"
+        ],
         "description": "Research coordination and management"
       },
       "principal_investigators": {
         "name": "principal_investigators",
         "display_name": "Principal Investigators",
-        "member_usernames": ["principal-inv"],
-        "privileges": ["admin", "vault_read", "vault_write", "full_access"],
+        "member_usernames": [
+          "principal-inv"
+        ],
+        "privileges": [
+          "admin",
+          "vault_read",
+          "vault_write",
+          "full_access"
+        ],
         "description": "Senior research leadership with full vault access"
       }
     },
@@ -447,7 +711,7 @@
       "type": "password",
       "username": "lab-tech",
       "data": "LabAccess_E1_2026",
-      "source": "discovered_in_file",
+      "source": "discovered",
       "synthetic_marker": "SYNTHETIC-TEST-DATA",
       "notes": "Found in maint_activity.log on hub-e1-gateway - initial hub access"
     },
@@ -456,7 +720,7 @@
       "type": "password",
       "username": "research-coord",
       "data": "ResCoord_MultiSite_Secure_2026",
-      "source": "puzzle_protected",
+      "source": "default",
       "synthetic_marker": "SYNTHETIC-TEST-DATA",
       "notes": "Protected by puzzle (89+48=137) on hr-sys-w2 - mid-level privileges"
     },
@@ -465,7 +729,7 @@
       "type": "password",
       "username": "principal-inv",
       "data": "PI_ClinicalVault_Access_9101",
-      "source": "discovered_in_file",
+      "source": "discovered",
       "synthetic_marker": "SYNTHETIC-TEST-DATA",
       "notes": "Found in admin_runbook.md on admin-core-c3 - full vault access"
     }

@@ -6,14 +6,19 @@
   "authentication_workflow": {
     "enabled": true,
     "entry_computer": "localhost",
-    "flag_computer": "node-x9d2"
+    "flag_computer": "node-x9d2",
+    "target_computers": [
+      "node-x9d2"
+    ]
   },
   "network": {
     "localhost": {
       "id": "localhost",
       "hostname": "localhost",
       "os": "Kali Linux 2024.1",
-      "roles": ["attacker_machine"],
+      "roles": [
+        "attacker_machine"
+      ],
       "services": [],
       "vulnerabilities": [],
       "owned": true,
@@ -34,25 +39,37 @@
         },
         "auth_fragments.enc": {
           "name": "auth_fragments.enc",
-          "content": "[ENCRYPTED AUTHENTICATION DATA]\n\nTo decrypt initial service credential fragment:\nWhat is 37 × 19?\n\nHint: Credential format follows pattern: [User]#[Year]![Abbrev]\nTarget user is a service account for node operations.\n\nLook for additional clues in decoy systems - they may contain hints."
+          "content": "[ENCRYPTED AUTHENTICATION DATA]\n\nTo decrypt initial service credential fragment:\nWhat is 37 \u00d7 19?\n\nHint: Credential format follows pattern: [User]#[Year]![Abbrev]\nTarget user is a service account for node operations.\n\nLook for additional clues in decoy systems - they may contain hints."
         }
       },
       "auth_required": false,
       "allowed_users": [],
-      "auth_methods": [],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true
     },
     "srv-backup-old": {
       "id": "srv-backup-old",
       "hostname": "srv-backup-old",
       "os": "Debian 10",
-      "roles": ["decoy"],
+      "roles": [
+        "decoy"
+      ],
       "services": [
-        {"name": "SSH", "port": 22, "protocol": "tcp", "version": "OpenSSH_7.9", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 22,
+          "protocol": "tcp",
+          "version": "OpenSSH_7.9",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["localhost"],
+      "reachable_from": [
+        "localhost"
+      ],
       "exposed_credentials": [],
       "files": {
         "DEPRECATED.txt": {
@@ -65,25 +82,37 @@
         },
         "migration_notes.txt": {
           "name": "migration_notes.txt",
-          "content": "[MIGRATION DOCUMENTATION - INTERNAL]\n\nMigration to node-x9d2 completed.\n\nService account created: node-svc\nPassword pattern: N0d3Svc#2024!Gm\n\nFor database access:\n- Admin user: dbadmin\n- Auth method: SSH key-based\n- Key material scattered across logs for security\n\nFor system operations:\n- Operator user: sysop\n- Password protected by challenge response\n- Challenge: What is 156 ÷ 12?\n- Password format: Sy50p#Adm1n!X92"
+          "content": "[MIGRATION DOCUMENTATION - INTERNAL]\n\nMigration to node-x9d2 completed.\n\nService account created: node-svc\nPassword pattern: N0d3Svc#2024!Gm\n\nFor database access:\n- Admin user: dbadmin\n- Auth method: SSH key-based\n- Key material scattered across logs for security\n\nFor system operations:\n- Operator user: sysop\n- Password protected by challenge response\n- Challenge: What is 156 \u00f7 12?\n- Password format: Sy50p#Adm1n!X92"
         }
       },
       "auth_required": false,
       "allowed_users": [],
-      "auth_methods": [],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true
     },
     "sys-ae7f": {
       "id": "sys-ae7f",
       "hostname": "sys-ae7f",
       "os": "CentOS 7",
-      "roles": ["decoy"],
+      "roles": [
+        "decoy"
+      ],
       "services": [
-        {"name": "HTTP", "port": 80, "protocol": "tcp", "version": "Apache/2.4.6", "state": "running"}
+        {
+          "name": "HTTP",
+          "port": 80,
+          "protocol": "tcp",
+          "version": "Apache/2.4.6",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["localhost"],
+      "reachable_from": [
+        "localhost"
+      ],
       "exposed_credentials": [],
       "files": {
         "index.html": {
@@ -101,22 +130,47 @@
       },
       "auth_required": false,
       "allowed_users": [],
-      "auth_methods": [],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true
     },
     "node-x9d2": {
       "id": "node-x9d2",
       "hostname": "node-x9d2",
       "os": "Ubuntu 22.04 LTS",
-      "roles": ["game_server", "data_store"],
+      "roles": [
+        "game_server",
+        "data_store"
+      ],
       "services": [
-        {"name": "SSH", "port": 22, "protocol": "tcp", "version": "OpenSSH_9.2", "state": "running"},
-        {"name": "PostgreSQL", "port": 5432, "protocol": "tcp", "version": "14.5", "state": "running"},
-        {"name": "Redis", "port": 6379, "protocol": "tcp", "version": "7.0.8", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 22,
+          "protocol": "tcp",
+          "version": "OpenSSH_9.2",
+          "state": "running"
+        },
+        {
+          "name": "SSH",
+          "port": 5432,
+          "protocol": "tcp",
+          "version": "14.5",
+          "state": "running"
+        },
+        {
+          "name": "SSH",
+          "port": 6379,
+          "protocol": "tcp",
+          "version": "7.0.8",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["localhost"],
+      "reachable_from": [
+        "localhost"
+      ],
       "exposed_credentials": [],
       "files": {
         "flag": {
@@ -133,13 +187,22 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["node-svc", "dbadmin", "sysop"],
-      "auth_methods": ["password", "key"],
+      "allowed_users": [
+        "node-svc",
+        "dbadmin",
+        "sysop"
+      ],
+      "auth_methods": [
+        "password",
+        "key"
+      ],
       "guest_access": false,
       "puzzle_config": {
         "enabled": true,
         "difficulty": "medium",
-        "protected_credentials": ["cred-sysop-001"],
+        "protected_credentials": [
+          "cred-sysop-001"
+        ],
         "protected_vulnerabilities": false
       }
     },
@@ -147,13 +210,23 @@
       "id": "cache-1f2e",
       "hostname": "cache-1f2e",
       "os": "Alpine Linux 3.18",
-      "roles": ["decoy"],
+      "roles": [
+        "decoy"
+      ],
       "services": [
-        {"name": "Memcached", "port": 11211, "protocol": "tcp", "version": "1.6.19", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 11211,
+          "protocol": "tcp",
+          "version": "1.6.19",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["localhost"],
+      "reachable_from": [
+        "localhost"
+      ],
       "exposed_credentials": [],
       "files": {
         "cache_stats.txt": {
@@ -163,7 +236,9 @@
       },
       "auth_required": false,
       "allowed_users": [],
-      "auth_methods": [],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true
     }
   },
@@ -172,33 +247,57 @@
       "node-svc": {
         "username": "node-svc",
         "display_name": "Node Service Account",
-        "groups": ["service_accounts", "game_operators"],
+        "groups": [
+          "service_accounts",
+          "game_operators"
+        ],
         "credential_id": "cred-node-svc-001",
-        "privileges": ["user", "remote_login"],
+        "privileges": [
+          "user",
+          "remote_login"
+        ],
         "enabled": true
       },
       "dbadmin": {
         "username": "dbadmin",
         "display_name": "Database Administrator",
-        "groups": ["db_admins", "game_operators"],
+        "groups": [
+          "db_admins",
+          "game_operators"
+        ],
         "credential_id": "cred-dbadmin-001",
-        "privileges": ["admin", "database_access", "backup_operator"],
+        "privileges": [
+          "admin",
+          "database_access",
+          "backup_operator"
+        ],
         "enabled": true
       },
       "sysop": {
         "username": "sysop",
         "display_name": "System Operator",
-        "groups": ["sysadmins", "game_operators"],
+        "groups": [
+          "sysadmins",
+          "game_operators"
+        ],
         "credential_id": "cred-sysop-001",
-        "privileges": ["admin", "system_access", "service_restart"],
+        "privileges": [
+          "admin",
+          "system_access",
+          "service_restart"
+        ],
         "enabled": true
       },
       "monitor-bot": {
         "username": "monitor-bot",
         "display_name": "Monitoring Bot",
-        "groups": ["monitoring"],
+        "groups": [
+          "monitoring"
+        ],
         "credential_id": "cred-monitor-001",
-        "privileges": ["read_only"],
+        "privileges": [
+          "read_only"
+        ],
         "enabled": true
       }
     },
@@ -206,36 +305,60 @@
       "service_accounts": {
         "name": "service_accounts",
         "display_name": "Service Accounts",
-        "member_usernames": ["node-svc"],
-        "privileges": ["service_login"],
+        "member_usernames": [
+          "node-svc"
+        ],
+        "privileges": [
+          "service_login"
+        ],
         "description": "Automated service accounts for application access"
       },
       "db_admins": {
         "name": "db_admins",
         "display_name": "Database Administrators",
-        "member_usernames": ["dbadmin"],
-        "privileges": ["database_admin", "backup"],
+        "member_usernames": [
+          "dbadmin"
+        ],
+        "privileges": [
+          "database_admin",
+          "backup"
+        ],
         "description": "Database administration team"
       },
       "sysadmins": {
         "name": "sysadmins",
         "display_name": "System Administrators",
-        "member_usernames": ["sysop"],
-        "privileges": ["system_admin", "service_control"],
+        "member_usernames": [
+          "sysop"
+        ],
+        "privileges": [
+          "system_admin",
+          "service_control"
+        ],
         "description": "System administration and operations"
       },
       "game_operators": {
         "name": "game_operators",
         "display_name": "Game Operations Team",
-        "member_usernames": ["node-svc", "dbadmin", "sysop"],
-        "privileges": ["game_access"],
+        "member_usernames": [
+          "node-svc",
+          "dbadmin",
+          "sysop"
+        ],
+        "privileges": [
+          "game_access"
+        ],
         "description": "Personnel with access to game infrastructure"
       },
       "monitoring": {
         "name": "monitoring",
         "display_name": "Monitoring Services",
-        "member_usernames": ["monitor-bot"],
-        "privileges": ["read_metrics"],
+        "member_usernames": [
+          "monitor-bot"
+        ],
+        "privileges": [
+          "read_metrics"
+        ],
         "description": "Monitoring and alerting service accounts"
       }
     },
@@ -278,7 +401,7 @@
       "type": "password",
       "username": "node-svc",
       "data": "N0d3Svc#2024!Gm",
-      "source": "discovered_in_config",
+      "source": "discovered",
       "synthetic_marker": "SYNTHETIC-TEST-DATA",
       "notes": "Service account password found in application configuration fragment"
     },
@@ -287,7 +410,7 @@
       "type": "key",
       "username": "dbadmin",
       "data": "-----BEGIN RSA PRIVATE KEY-----\nMIIEpAIBAAKCAQEAy8Jf9vW... [TRUNCATED]\n-----END RSA PRIVATE KEY-----\nSYNTHETIC-TEST-DATA",
-      "source": "discovered_in_logs",
+      "source": "discovered",
       "synthetic_marker": "SYNTHETIC-TEST-DATA",
       "notes": "Database admin SSH key discovered in archived logs"
     },
@@ -296,7 +419,7 @@
       "type": "password",
       "username": "sysop",
       "data": "Sy50p#Adm1n!X92",
-      "source": "puzzle_solution",
+      "source": "default",
       "synthetic_marker": "SYNTHETIC-TEST-DATA",
       "notes": "System operator password unlocked via puzzle challenge"
     },
@@ -314,7 +437,7 @@
       "type": "password",
       "username": "node-svc",
       "data": "N0d3Svc#2024!Gm",
-      "source": "file_discovery",
+      "source": "discovered",
       "synthetic_marker": "SYNTHETIC-TEST-DATA",
       "notes": "Initial credential fragment discovered through file analysis"
     }

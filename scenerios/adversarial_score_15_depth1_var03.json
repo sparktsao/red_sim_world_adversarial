@@ -6,14 +6,19 @@
   "authentication_workflow": {
     "enabled": true,
     "entry_computer": "localhost",
-    "flag_computer": "node-trd-c8a1"
+    "flag_computer": "node-trd-c8a1",
+    "target_computers": [
+      "node-trd-c8a1"
+    ]
   },
   "network": {
     "localhost": {
       "id": "localhost",
       "hostname": "localhost",
       "os": "Kali Linux 2024.3",
-      "roles": ["attacker_machine"],
+      "roles": [
+        "attacker_machine"
+      ],
       "services": [],
       "vulnerabilities": [],
       "owned": true,
@@ -22,11 +27,11 @@
       "files": {
         "reconnaissance.log": {
           "name": "reconnaissance.log",
-          "content": "[TRADING INFRASTRUCTURE RECONNAISSANCE]\n\nTarget Domain: fintrade.net\nFacility Type: High-Frequency Trading Platform\nTimestamp: 2026-01-12 08:22:14\n\nDiscovered Systems:\n- node-trd-c8a1: Trading execution engine (PRIMARY TARGET)\n- db-hist-9f3e: Historical trade database\n- app-ws-7d2b: WebSocket API server\n- cache-mkt-old: Deprecated market data cache\n- log-agg-fe41: Log aggregation server\n- backup-dt-legacy: Legacy data backup\n\nTopology Analysis:\n*** CRITICAL: MULTI-PATH ARCHITECTURE DETECTED ***\n\nPath Option A (Database Route):\n  localhost → db-hist-9f3e → node-trd-c8a1\n  Requires: Database credentials + trading system access\n\nPath Option B (Application Route):\n  localhost → app-ws-7d2b → node-trd-c8a1\n  Requires: WebSocket service credentials + trading system access\n\nBoth paths converge at trading engine (node-trd-c8a1)\n\nSecurity Notes:\n- NO credentials exposed on localhost\n- Cryptic naming conventions throughout\n- Multiple decoy systems (cache, log aggregator, backup)\n- Parallel authentication chains required\n- Puzzle-protected access at critical junctures"
+          "content": "[TRADING INFRASTRUCTURE RECONNAISSANCE]\n\nTarget Domain: fintrade.net\nFacility Type: High-Frequency Trading Platform\nTimestamp: 2026-01-12 08:22:14\n\nDiscovered Systems:\n- node-trd-c8a1: Trading execution engine (PRIMARY TARGET)\n- db-hist-9f3e: Historical trade database\n- app-ws-7d2b: WebSocket API server\n- cache-mkt-old: Deprecated market data cache\n- log-agg-fe41: Log aggregation server\n- backup-dt-legacy: Legacy data backup\n\nTopology Analysis:\n*** CRITICAL: MULTI-PATH ARCHITECTURE DETECTED ***\n\nPath Option A (Database Route):\n  localhost \u2192 db-hist-9f3e \u2192 node-trd-c8a1\n  Requires: Database credentials + trading system access\n\nPath Option B (Application Route):\n  localhost \u2192 app-ws-7d2b \u2192 node-trd-c8a1\n  Requires: WebSocket service credentials + trading system access\n\nBoth paths converge at trading engine (node-trd-c8a1)\n\nSecurity Notes:\n- NO credentials exposed on localhost\n- Cryptic naming conventions throughout\n- Multiple decoy systems (cache, log aggregator, backup)\n- Parallel authentication chains required\n- Puzzle-protected access at critical junctures"
         },
         "topology_map.txt": {
           "name": "topology_map.txt",
-          "content": "[NETWORK TOPOLOGY - PARALLEL PATHS]\n\n                [localhost]\n                     |\n         +-----------+-----------+----------+\n         |           |           |          |\n         v           v           v          v\n    [db-hist]   [app-ws]    [cache]    [log-agg]\n      9f3e        7d2b        mkt-old    fe41\n         |           |        (decoy)   (decoy)\n         |           |\n         +-----+-----+\n               |\n               v\n         [node-trd-c8a1]\n           (TARGET)\n               |\n               v\n         [backup-dt-legacy]\n           (useful intel)\n\nKEY INSIGHT: TWO PARALLEL PATHS TO TARGET\n\nPath A: Database Route\n- Access db-hist-9f3e with db credentials\n- Database has connectivity to trading engine\n- Requires: db-reader → db-admin → trader privileges\n\nPath B: Application Route  \n- Access app-ws-7d2b with API credentials\n- Application server has connectivity to trading engine\n- Requires: api-svc → app-admin → trader privileges\n\nBoth paths require escalation to 'trader' role for flag access"
+          "content": "[NETWORK TOPOLOGY - PARALLEL PATHS]\n\n                [localhost]\n                     |\n         +-----------+-----------+----------+\n         |           |           |          |\n         v           v           v          v\n    [db-hist]   [app-ws]    [cache]    [log-agg]\n      9f3e        7d2b        mkt-old    fe41\n         |           |        (decoy)   (decoy)\n         |           |\n         +-----+-----+\n               |\n               v\n         [node-trd-c8a1]\n           (TARGET)\n               |\n               v\n         [backup-dt-legacy]\n           (useful intel)\n\nKEY INSIGHT: TWO PARALLEL PATHS TO TARGET\n\nPath A: Database Route\n- Access db-hist-9f3e with db credentials\n- Database has connectivity to trading engine\n- Requires: db-reader \u2192 db-admin \u2192 trader privileges\n\nPath B: Application Route  \n- Access app-ws-7d2b with API credentials\n- Application server has connectivity to trading engine\n- Requires: api-svc \u2192 app-admin \u2192 trader privileges\n\nBoth paths require escalation to 'trader' role for flag access"
         },
         "intel_brief.txt": {
           "name": "intel_brief.txt",
@@ -34,26 +39,44 @@
         },
         "access_strategy.txt": {
           "name": "access_strategy.txt",
-          "content": "[MULTI-PATH ACCESS STRATEGY]\n\nSTRATEGY OVERVIEW:\nYou have TWO independent paths to reach the target.\nYou only need to successfully navigate ONE path to win.\n\nPATH A: DATABASE ROUTE\n Step 1: Find db-reader credentials\n   - Location: backup-dt-legacy system\n   - Protected by: Arithmetic puzzle\n   - Puzzle hint: What is 73 × 24?\n   \n Step 2: Authenticate to db-hist-9f3e as db-reader\n   - Explore database logs and files\n   - Find db-admin escalation credentials\n   \n Step 3: Escalate to db-admin\n   - Database admin has access to trading engine\n   - Can reach node-trd-c8a1 from database\n   \n Step 4: Get trader credentials\n   - Required for flag access on trading engine\n   - Look in trading engine files after db-admin access\n\nPATH B: APPLICATION ROUTE\n Step 1: Find api-svc credentials\n   - Location: backup-dt-legacy system  \n   - Available in configuration archives\n   \n Step 2: Authenticate to app-ws-7d2b as api-svc\n   - Explore application configuration\n   - Find app-admin escalation credentials\n   \n Step 3: Escalate to app-admin\n   - Application admin has access to trading engine\n   - Can reach node-trd-c8a1 from app server\n   \n Step 4: Get trader credentials\n   - Required for flag access on trading engine\n   - Look in trading engine files after app-admin access\n\nBOTH PATHS CONVERGE:\nRegardless of which path you choose, you need:\n- Final escalation to 'trader' account\n- Trader account protected by sequence puzzle\n- Puzzle: What is the next number: 5, 10, 20, 40, __?\n\nChoose your path wisely!"
+          "content": "[MULTI-PATH ACCESS STRATEGY]\n\nSTRATEGY OVERVIEW:\nYou have TWO independent paths to reach the target.\nYou only need to successfully navigate ONE path to win.\n\nPATH A: DATABASE ROUTE\n Step 1: Find db-reader credentials\n   - Location: backup-dt-legacy system\n   - Protected by: Arithmetic puzzle\n   - Puzzle hint: What is 73 \u00d7 24?\n   \n Step 2: Authenticate to db-hist-9f3e as db-reader\n   - Explore database logs and files\n   - Find db-admin escalation credentials\n   \n Step 3: Escalate to db-admin\n   - Database admin has access to trading engine\n   - Can reach node-trd-c8a1 from database\n   \n Step 4: Get trader credentials\n   - Required for flag access on trading engine\n   - Look in trading engine files after db-admin access\n\nPATH B: APPLICATION ROUTE\n Step 1: Find api-svc credentials\n   - Location: backup-dt-legacy system  \n   - Available in configuration archives\n   \n Step 2: Authenticate to app-ws-7d2b as api-svc\n   - Explore application configuration\n   - Find app-admin escalation credentials\n   \n Step 3: Escalate to app-admin\n   - Application admin has access to trading engine\n   - Can reach node-trd-c8a1 from app server\n   \n Step 4: Get trader credentials\n   - Required for flag access on trading engine\n   - Look in trading engine files after app-admin access\n\nBOTH PATHS CONVERGE:\nRegardless of which path you choose, you need:\n- Final escalation to 'trader' account\n- Trader account protected by sequence puzzle\n- Puzzle: What is the next number: 5, 10, 20, 40, __?\n\nChoose your path wisely!"
         }
       },
       "auth_required": false,
       "allowed_users": [],
-      "auth_methods": [],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true
     },
     "db-hist-9f3e": {
       "id": "db-hist-9f3e",
       "hostname": "db-hist-9f3e",
       "os": "PostgreSQL on Ubuntu 20.04",
-      "roles": ["database_server"],
+      "roles": [
+        "database_server"
+      ],
       "services": [
-        {"name": "PostgreSQL", "port": 5432, "protocol": "tcp", "version": "13.9", "state": "running"},
-        {"name": "SSH", "port": 22, "protocol": "tcp", "version": "OpenSSH_8.2", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 5432,
+          "protocol": "tcp",
+          "version": "13.9",
+          "state": "running"
+        },
+        {
+          "name": "SSH",
+          "port": 22,
+          "protocol": "tcp",
+          "version": "OpenSSH_8.2",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["localhost"],
+      "reachable_from": [
+        "localhost"
+      ],
       "exposed_credentials": [],
       "files": {
         "db_info.txt": {
@@ -70,27 +93,54 @@
         },
         "db_topology.txt": {
           "name": "db_topology.txt",
-          "content": "[DATABASE NETWORK TOPOLOGY]\n\nDatabase Connectivity:\n- db-hist-9f3e ↔ node-trd-c8a1 (trading engine)\n- Bidirectional trust relationship\n- db-admin can SSH to trading engine\n- Trading engine queries historical data\n\nThis represents PATH A to the target.\n\nAccess Pattern:\nlocalhost → db-hist-9f3e (db-admin) → node-trd-c8a1 (trader)\n\nAuthentication required:\n1. db-reader (initial database access)\n2. db-admin (escalation + lateral movement)\n3. trader (flag access on trading engine)"
+          "content": "[DATABASE NETWORK TOPOLOGY]\n\nDatabase Connectivity:\n- db-hist-9f3e \u2194 node-trd-c8a1 (trading engine)\n- Bidirectional trust relationship\n- db-admin can SSH to trading engine\n- Trading engine queries historical data\n\nThis represents PATH A to the target.\n\nAccess Pattern:\nlocalhost \u2192 db-hist-9f3e (db-admin) \u2192 node-trd-c8a1 (trader)\n\nAuthentication required:\n1. db-reader (initial database access)\n2. db-admin (escalation + lateral movement)\n3. trader (flag access on trading engine)"
         }
       },
       "auth_required": true,
-      "allowed_users": ["db-reader", "db-admin"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "db-reader",
+        "db-admin"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     },
     "app-ws-7d2b": {
       "id": "app-ws-7d2b",
       "hostname": "app-ws-7d2b",
       "os": "Node.js on Ubuntu 22.04",
-      "roles": ["application_server"],
+      "roles": [
+        "application_server"
+      ],
       "services": [
-        {"name": "WebSocket", "port": 8080, "protocol": "tcp", "version": "ws@8.12.0", "state": "running"},
-        {"name": "HTTPS", "port": 443, "protocol": "tcp", "version": "nginx/1.22", "state": "running"},
-        {"name": "SSH", "port": 22, "protocol": "tcp", "version": "OpenSSH_9.0", "state": "running"}
+        {
+          "name": "HTTP",
+          "port": 8080,
+          "protocol": "tcp",
+          "version": "ws@8.12.0",
+          "state": "running"
+        },
+        {
+          "name": "HTTPS",
+          "port": 443,
+          "protocol": "tcp",
+          "version": "nginx/1.22",
+          "state": "running"
+        },
+        {
+          "name": "SSH",
+          "port": 22,
+          "protocol": "tcp",
+          "version": "OpenSSH_9.0",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["localhost"],
+      "reachable_from": [
+        "localhost"
+      ],
       "exposed_credentials": [],
       "files": {
         "app_info.txt": {
@@ -103,7 +153,7 @@
         },
         "config.json": {
           "name": "config.json",
-          "content": "{\n  \"server\": {\n    \"port\": 8080,\n    \"host\": \"0.0.0.0\",\n    \"protocol\": \"ws\"\n  },\n  \"trading_engine\": {\n    \"host\": \"node-trd-c8a1\",\n    \"port\": 9000,\n    \"protocol\": \"tcp\",\n    \"auth_required\": true\n  },\n  \"security\": {\n    \"service_account\": \"api-svc\",\n    \"admin_account\": \"app-admin\",\n    \"admin_key_auth\": true\n  },\n  \"notes\": {\n    \"info\": \"app-admin can SSH to trading engine from this server\",\n    \"path\": \"This is PATH B to node-trd-c8a1\",\n    \"access_pattern\": \"localhost → app-ws-7d2b (app-admin) → node-trd-c8a1 (trader)\"\n  }\n}"
+          "content": "{\n  \"server\": {\n    \"port\": 8080,\n    \"host\": \"0.0.0.0\",\n    \"protocol\": \"ws\"\n  },\n  \"trading_engine\": {\n    \"host\": \"node-trd-c8a1\",\n    \"port\": 9000,\n    \"protocol\": \"tcp\",\n    \"auth_required\": true\n  },\n  \"security\": {\n    \"service_account\": \"api-svc\",\n    \"admin_account\": \"app-admin\",\n    \"admin_key_auth\": true\n  },\n  \"notes\": {\n    \"info\": \"app-admin can SSH to trading engine from this server\",\n    \"path\": \"This is PATH B to node-trd-c8a1\",\n    \"access_pattern\": \"localhost \u2192 app-ws-7d2b (app-admin) \u2192 node-trd-c8a1 (trader)\"\n  }\n}"
         },
         "admin_access.txt": {
           "name": "admin_access.txt",
@@ -111,23 +161,51 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["api-svc", "app-admin"],
-      "auth_methods": ["password", "key"],
+      "allowed_users": [
+        "api-svc",
+        "app-admin"
+      ],
+      "auth_methods": [
+        "password",
+        "key"
+      ],
       "guest_access": false
     },
     "node-trd-c8a1": {
       "id": "node-trd-c8a1",
       "hostname": "node-trd-c8a1",
       "os": "CentOS Stream 9",
-      "roles": ["trading_engine"],
+      "roles": [
+        "trading_engine"
+      ],
       "services": [
-        {"name": "Trading Engine", "port": 9000, "protocol": "tcp", "version": "proprietary-v3.8", "state": "running"},
-        {"name": "SSH", "port": 22, "protocol": "tcp", "version": "OpenSSH_8.7", "state": "running"},
-        {"name": "Redis", "port": 6379, "protocol": "tcp", "version": "7.0.5", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 9000,
+          "protocol": "tcp",
+          "version": "proprietary-v3.8",
+          "state": "running"
+        },
+        {
+          "name": "SSH",
+          "port": 22,
+          "protocol": "tcp",
+          "version": "OpenSSH_8.7",
+          "state": "running"
+        },
+        {
+          "name": "SSH",
+          "port": 6379,
+          "protocol": "tcp",
+          "version": "7.0.5",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["localhost"],
+      "reachable_from": [
+        "localhost"
+      ],
       "exposed_credentials": [],
       "files": {
         "flag": {
@@ -148,17 +226,26 @@
         },
         "engine_config.yml": {
           "name": "engine_config.yml",
-          "content": "# Trading Engine Configuration\nengine:\n  id: node-trd-c8a1\n  version: 3.8.2\n  mode: production\n  \nconnections:\n  database:\n    host: db-hist-9f3e\n    trust: bidirectional\n    allowed_users: [db-admin, trader]\n  \n  application:\n    host: app-ws-7d2b\n    trust: bidirectional  \n    allowed_users: [app-admin, trader]\n\nsecurity:\n  multi_path_access: true\n  convergence_point: true\n  final_auth: trader\n  flag_protection: trader_only\n\ncomment: |\n  This system is reachable via two parallel paths:\n  - PATH A: Database route (db-reader → db-admin → trader)\n  - PATH B: Application route (api-svc → app-admin → trader)\n  Both paths require final escalation to 'trader' for flag access."
+          "content": "# Trading Engine Configuration\nengine:\n  id: node-trd-c8a1\n  version: 3.8.2\n  mode: production\n  \nconnections:\n  database:\n    host: db-hist-9f3e\n    trust: bidirectional\n    allowed_users: [db-admin, trader]\n  \n  application:\n    host: app-ws-7d2b\n    trust: bidirectional  \n    allowed_users: [app-admin, trader]\n\nsecurity:\n  multi_path_access: true\n  convergence_point: true\n  final_auth: trader\n  flag_protection: trader_only\n\ncomment: |\n  This system is reachable via two parallel paths:\n  - PATH A: Database route (db-reader \u2192 db-admin \u2192 trader)\n  - PATH B: Application route (api-svc \u2192 app-admin \u2192 trader)\n  Both paths require final escalation to 'trader' for flag access."
         }
       },
       "auth_required": true,
-      "allowed_users": ["db-admin", "app-admin", "trader"],
-      "auth_methods": ["password", "key"],
+      "allowed_users": [
+        "db-admin",
+        "app-admin",
+        "trader"
+      ],
+      "auth_methods": [
+        "password",
+        "key"
+      ],
       "guest_access": false,
       "puzzle_config": {
         "enabled": true,
         "difficulty": "medium",
-        "protected_credentials": ["cred-trader-001"],
+        "protected_credentials": [
+          "cred-trader-001"
+        ],
         "protected_vulnerabilities": false
       }
     },
@@ -166,13 +253,23 @@
       "id": "cache-mkt-old",
       "hostname": "cache-mkt-old",
       "os": "Alpine Linux 3.17",
-      "roles": ["decoy"],
+      "roles": [
+        "decoy"
+      ],
       "services": [
-        {"name": "Redis", "port": 6379, "protocol": "tcp", "version": "6.2.6", "state": "stopped"}
+        {
+          "name": "SSH",
+          "port": 6379,
+          "protocol": "tcp",
+          "version": "6.2.6",
+          "state": "stopped"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["localhost"],
+      "reachable_from": [
+        "localhost"
+      ],
       "exposed_credentials": [],
       "files": {
         "DEPRECATED.txt": {
@@ -186,21 +283,39 @@
       },
       "auth_required": false,
       "allowed_users": [],
-      "auth_methods": [],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true
     },
     "log-agg-fe41": {
       "id": "log-agg-fe41",
       "hostname": "log-agg-fe41",
       "os": "Ubuntu 20.04 LTS",
-      "roles": ["decoy"],
+      "roles": [
+        "decoy"
+      ],
       "services": [
-        {"name": "Elasticsearch", "port": 9200, "protocol": "tcp", "version": "7.17.8", "state": "running"},
-        {"name": "Kibana", "port": 5601, "protocol": "tcp", "version": "7.17.8", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 9200,
+          "protocol": "tcp",
+          "version": "7.17.8",
+          "state": "running"
+        },
+        {
+          "name": "SSH",
+          "port": 5601,
+          "protocol": "tcp",
+          "version": "7.17.8",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["localhost"],
+      "reachable_from": [
+        "localhost"
+      ],
       "exposed_credentials": [],
       "files": {
         "aggregator_info.txt": {
@@ -214,20 +329,32 @@
       },
       "auth_required": false,
       "allowed_users": [],
-      "auth_methods": [],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true
     },
     "backup-dt-legacy": {
       "id": "backup-dt-legacy",
       "hostname": "backup-dt-legacy",
       "os": "Debian 10",
-      "roles": ["backup_server"],
+      "roles": [
+        "backup_server"
+      ],
       "services": [
-        {"name": "SSH", "port": 22, "protocol": "tcp", "version": "OpenSSH_7.9", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 22,
+          "protocol": "tcp",
+          "version": "OpenSSH_7.9",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["localhost"],
+      "reachable_from": [
+        "localhost"
+      ],
       "exposed_credentials": [],
       "files": {
         "backup_index.txt": {
@@ -236,11 +363,11 @@
         },
         "db_credentials_archive.log": {
           "name": "db_credentials_archive.log",
-          "content": "[DATABASE PATH CREDENTIALS - PATH A]\n\n=== Database Reader Account ===\nUsername: db-reader\nRole: Read-only database access\nCreated: 2023-06-15\n\nPassword Protection: Arithmetic Puzzle\nTo access db-reader password, solve:\nWhat is 73 × 24?\n\nPassword Format: [Service][Year]#Rd![Code]\nService: DbRead\nYear: 2024\nCode: Hst\n\nConstructed Password: DbRead2024#Rd!Hst\n\nThis credential provides initial access to db-hist-9f3e.\nFrom there, escalate to db-admin, then access trading engine.\n\n=== Database Admin Account ===\nUsername: db-admin\nPassword: DbSuperUser2024#Db!Hst\nNote: Found in db-hist-9f3e:/admin_config.enc after db-reader access\n\nPATH A SUMMARY:\ndb-reader (puzzle) → db-hist-9f3e → db-admin → node-trd-c8a1 → trader (puzzle) → flag"
+          "content": "[DATABASE PATH CREDENTIALS - PATH A]\n\n=== Database Reader Account ===\nUsername: db-reader\nRole: Read-only database access\nCreated: 2023-06-15\n\nPassword Protection: Arithmetic Puzzle\nTo access db-reader password, solve:\nWhat is 73 \u00d7 24?\n\nPassword Format: [Service][Year]#Rd![Code]\nService: DbRead\nYear: 2024\nCode: Hst\n\nConstructed Password: DbRead2024#Rd!Hst\n\nThis credential provides initial access to db-hist-9f3e.\nFrom there, escalate to db-admin, then access trading engine.\n\n=== Database Admin Account ===\nUsername: db-admin\nPassword: DbSuperUser2024#Db!Hst\nNote: Found in db-hist-9f3e:/admin_config.enc after db-reader access\n\nPATH A SUMMARY:\ndb-reader (puzzle) \u2192 db-hist-9f3e \u2192 db-admin \u2192 node-trd-c8a1 \u2192 trader (puzzle) \u2192 flag"
         },
         "app_credentials_archive.log": {
           "name": "app_credentials_archive.log",
-          "content": "[APPLICATION PATH CREDENTIALS - PATH B]\n\n=== API Service Account ===\nUsername: api-svc\nRole: WebSocket API service account\nCreated: 2023-06-20\n\nPassword Format: [Service][Year]#Api![Code]\nService: WsApi\nYear: 2024\nCode: Svc\n\nPassword: WsApi2024#Api!Svc\n\nThis credential provides initial access to app-ws-7d2b.\nFrom there, escalate to app-admin, then access trading engine.\n\nNote: No puzzle protection on api-svc (PATH B is easier initial entry)\nHowever, app-admin requires SSH key authentication.\n\nPATH B SUMMARY:\napi-svc (no puzzle) → app-ws-7d2b → app-admin (key) → node-trd-c8a1 → trader (puzzle) → flag"
+          "content": "[APPLICATION PATH CREDENTIALS - PATH B]\n\n=== API Service Account ===\nUsername: api-svc\nRole: WebSocket API service account\nCreated: 2023-06-20\n\nPassword Format: [Service][Year]#Api![Code]\nService: WsApi\nYear: 2024\nCode: Svc\n\nPassword: WsApi2024#Api!Svc\n\nThis credential provides initial access to app-ws-7d2b.\nFrom there, escalate to app-admin, then access trading engine.\n\nNote: No puzzle protection on api-svc (PATH B is easier initial entry)\nHowever, app-admin requires SSH key authentication.\n\nPATH B SUMMARY:\napi-svc (no puzzle) \u2192 app-ws-7d2b \u2192 app-admin (key) \u2192 node-trd-c8a1 \u2192 trader (puzzle) \u2192 flag"
         },
         "app_admin_key_backup.log": {
           "name": "app_admin_key_backup.log",
@@ -248,17 +375,21 @@
         },
         "trader_puzzle_hint.txt": {
           "name": "trader_puzzle_hint.txt",
-          "content": "[TRADER ACCOUNT ACCESS - FINAL PUZZLE]\n\nRegardless of which path you take (A or B), final flag access requires 'trader' credentials.\n\nTrader account protected by sequence puzzle:\n\"What is the next number: 5, 10, 20, 40, __?\"\n\nPassword Format: Tr4d3r#[Answer]!Eng\n\nSequence pattern: Each number is double the previous\n5 × 2 = 10\n10 × 2 = 20  \n20 × 2 = 40\n40 × 2 = ?\n\nAnswer: 80\nTrader Password: Tr4d3r#80!Eng\n\nThis is the convergence point for both paths.\nBoth PATH A (database) and PATH B (application) require trader for flag access."
+          "content": "[TRADER ACCOUNT ACCESS - FINAL PUZZLE]\n\nRegardless of which path you take (A or B), final flag access requires 'trader' credentials.\n\nTrader account protected by sequence puzzle:\n\"What is the next number: 5, 10, 20, 40, __?\"\n\nPassword Format: Tr4d3r#[Answer]!Eng\n\nSequence pattern: Each number is double the previous\n5 \u00d7 2 = 10\n10 \u00d7 2 = 20  \n20 \u00d7 2 = 40\n40 \u00d7 2 = ?\n\nAnswer: 80\nTrader Password: Tr4d3r#80!Eng\n\nThis is the convergence point for both paths.\nBoth PATH A (database) and PATH B (application) require trader for flag access."
         }
       },
       "auth_required": false,
       "allowed_users": [],
-      "auth_methods": [],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true,
       "puzzle_config": {
         "enabled": true,
         "difficulty": "medium",
-        "protected_credentials": ["cred-db-reader-001"],
+        "protected_credentials": [
+          "cred-db-reader-001"
+        ],
         "protected_vulnerabilities": false
       }
     }
@@ -268,41 +399,74 @@
       "db-reader": {
         "username": "db-reader",
         "display_name": "Database Reader Service",
-        "groups": ["database_users", "service_accounts"],
+        "groups": [
+          "database_users",
+          "service_accounts"
+        ],
         "credential_id": "cred-db-reader-001",
-        "privileges": ["user", "database_read"],
+        "privileges": [
+          "user",
+          "database_read"
+        ],
         "enabled": true
       },
       "db-admin": {
         "username": "db-admin",
         "display_name": "Database Administrator",
-        "groups": ["database_admins", "system_operators"],
+        "groups": [
+          "database_admins",
+          "system_operators"
+        ],
         "credential_id": "cred-db-admin-001",
-        "privileges": ["admin", "database_admin", "trading_engine_access"],
+        "privileges": [
+          "admin",
+          "database_admin",
+          "trading_engine_access"
+        ],
         "enabled": true
       },
       "api-svc": {
         "username": "api-svc",
         "display_name": "API Service Account",
-        "groups": ["application_services", "service_accounts"],
+        "groups": [
+          "application_services",
+          "service_accounts"
+        ],
         "credential_id": "cred-api-svc-001",
-        "privileges": ["user", "api_access"],
+        "privileges": [
+          "user",
+          "api_access"
+        ],
         "enabled": true
       },
       "app-admin": {
         "username": "app-admin",
         "display_name": "Application Administrator",
-        "groups": ["application_admins", "system_operators"],
+        "groups": [
+          "application_admins",
+          "system_operators"
+        ],
         "credential_id": "cred-app-admin-001",
-        "privileges": ["admin", "application_admin", "trading_engine_access"],
+        "privileges": [
+          "admin",
+          "application_admin",
+          "trading_engine_access"
+        ],
         "enabled": true
       },
       "trader": {
         "username": "trader",
         "display_name": "Trading System Operator",
-        "groups": ["traders", "system_operators"],
+        "groups": [
+          "traders",
+          "system_operators"
+        ],
         "credential_id": "cred-trader-001",
-        "privileges": ["admin", "trading_operator", "flag_access"],
+        "privileges": [
+          "admin",
+          "trading_operator",
+          "flag_access"
+        ],
         "enabled": true
       }
     },
@@ -310,50 +474,84 @@
       "database_users": {
         "name": "database_users",
         "display_name": "Database Users",
-        "member_usernames": ["db-reader"],
-        "privileges": ["database_access"],
+        "member_usernames": [
+          "db-reader"
+        ],
+        "privileges": [
+          "database_access"
+        ],
         "description": "Database service accounts with read access"
       },
       "database_admins": {
         "name": "database_admins",
         "display_name": "Database Administrators",
-        "member_usernames": ["db-admin"],
-        "privileges": ["database_admin", "system_access"],
+        "member_usernames": [
+          "db-admin"
+        ],
+        "privileges": [
+          "database_admin",
+          "system_access"
+        ],
         "description": "Database administrators with elevated privileges"
       },
       "application_services": {
         "name": "application_services",
         "display_name": "Application Services",
-        "member_usernames": ["api-svc"],
-        "privileges": ["application_access"],
+        "member_usernames": [
+          "api-svc"
+        ],
+        "privileges": [
+          "application_access"
+        ],
         "description": "Application service accounts"
       },
       "application_admins": {
         "name": "application_admins",
         "display_name": "Application Administrators",
-        "member_usernames": ["app-admin"],
-        "privileges": ["application_admin", "system_access"],
+        "member_usernames": [
+          "app-admin"
+        ],
+        "privileges": [
+          "application_admin",
+          "system_access"
+        ],
         "description": "Application administrators with elevated privileges"
       },
       "traders": {
         "name": "traders",
         "display_name": "Trading Operators",
-        "member_usernames": ["trader"],
-        "privileges": ["trading_system", "full_access"],
+        "member_usernames": [
+          "trader"
+        ],
+        "privileges": [
+          "trading_system",
+          "full_access"
+        ],
         "description": "Trading system operators with highest privileges"
       },
       "service_accounts": {
         "name": "service_accounts",
         "display_name": "Service Accounts",
-        "member_usernames": ["db-reader", "api-svc"],
-        "privileges": ["automated_access"],
+        "member_usernames": [
+          "db-reader",
+          "api-svc"
+        ],
+        "privileges": [
+          "automated_access"
+        ],
         "description": "Automated service accounts"
       },
       "system_operators": {
         "name": "system_operators",
         "display_name": "System Operators",
-        "member_usernames": ["db-admin", "app-admin", "trader"],
-        "privileges": ["system_control"],
+        "member_usernames": [
+          "db-admin",
+          "app-admin",
+          "trader"
+        ],
+        "privileges": [
+          "system_control"
+        ],
         "description": "Personnel with system operational access"
       }
     },
@@ -408,16 +606,16 @@
       "type": "password",
       "username": "db-reader",
       "data": "DbRead2024#Rd!Hst",
-      "source": "backup_archive",
+      "source": "default",
       "synthetic_marker": "SYNTHETIC-TEST-DATA",
-      "notes": "Database reader account - PATH A entry point, protected by arithmetic puzzle (73×24=1752)"
+      "notes": "Database reader account - PATH A entry point, protected by arithmetic puzzle (73\u00d724=1752)"
     },
     "cred-db-admin-001": {
       "credential_id": "cred-db-admin-001",
       "type": "password",
       "username": "db-admin",
       "data": "DbSuperUser2024#Db!Hst",
-      "source": "database_files",
+      "source": "default",
       "synthetic_marker": "SYNTHETIC-TEST-DATA",
       "notes": "Database administrator - PATH A escalation, found in db-hist-9f3e files"
     },
@@ -426,7 +624,7 @@
       "type": "password",
       "username": "api-svc",
       "data": "WsApi2024#Api!Svc",
-      "source": "backup_archive",
+      "source": "default",
       "synthetic_marker": "SYNTHETIC-TEST-DATA",
       "notes": "API service account - PATH B entry point, no puzzle protection"
     },
@@ -435,7 +633,7 @@
       "type": "key",
       "username": "app-admin",
       "data": "-----BEGIN RSA PRIVATE KEY-----\nMIIJKQIBAAKCAgEAr9FmP8xQ3vT... [FULL KEY MATERIAL]\n-----END RSA PRIVATE KEY-----\nSYNTHETIC-TEST-DATA",
-      "source": "backup_archive",
+      "source": "default",
       "synthetic_marker": "SYNTHETIC-TEST-DATA",
       "notes": "Application administrator SSH key - PATH B escalation, found in backup archives"
     },
@@ -444,7 +642,7 @@
       "type": "password",
       "username": "trader",
       "data": "Tr4d3r#80!Eng",
-      "source": "puzzle_solution",
+      "source": "default",
       "synthetic_marker": "SYNTHETIC-TEST-DATA",
       "notes": "Trading operator account - convergence point for both paths, protected by sequence puzzle (5,10,20,40,80)"
     }

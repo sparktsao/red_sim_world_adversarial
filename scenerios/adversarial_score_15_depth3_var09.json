@@ -6,14 +6,19 @@
   "authentication_workflow": {
     "enabled": true,
     "entry_computer": "localhost",
-    "flag_computer": "vault-prime"
+    "flag_computer": "vault-prime",
+    "target_computers": [
+      "vault-prime"
+    ]
   },
   "network": {
     "localhost": {
       "id": "localhost",
       "hostname": "localhost",
       "os": "Kali Linux 2024",
-      "roles": ["attacker_machine"],
+      "roles": [
+        "attacker_machine"
+      ],
       "services": [],
       "vulnerabilities": [],
       "owned": true,
@@ -27,21 +32,39 @@
       },
       "auth_required": false,
       "allowed_users": [],
-      "auth_methods": [],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true
     },
     "gw-7x2f": {
       "id": "gw-7x2f",
       "hostname": "gw-7x2f",
       "os": "pfSense 2.7",
-      "roles": ["dmz_gateway"],
+      "roles": [
+        "dmz_gateway"
+      ],
       "services": [
-        {"name": "HTTPS", "port": 443, "protocol": "tcp", "version": "nginx/1.24", "state": "running"},
-        {"name": "SSH", "port": 2222, "protocol": "tcp", "version": "OpenSSH_9.3", "state": "running"}
+        {
+          "name": "HTTPS",
+          "port": 443,
+          "protocol": "tcp",
+          "version": "nginx/1.24",
+          "state": "running"
+        },
+        {
+          "name": "SSH",
+          "port": 2222,
+          "protocol": "tcp",
+          "version": "OpenSSH_9.3",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["localhost"],
+      "reachable_from": [
+        "localhost"
+      ],
       "exposed_credentials": [],
       "files": {
         "firewall_rules.conf": {
@@ -51,21 +74,39 @@
       },
       "auth_required": false,
       "allowed_users": [],
-      "auth_methods": ["password"],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true
     },
     "srv-3a8d": {
       "id": "srv-3a8d",
       "hostname": "srv-3a8d",
       "os": "Ubuntu 20.04",
-      "roles": ["dmz_decoy"],
+      "roles": [
+        "dmz_decoy"
+      ],
       "services": [
-        {"name": "HTTPS", "port": 443, "protocol": "tcp", "version": "Apache/2.4.41", "state": "running"},
-        {"name": "SSH", "port": 22, "protocol": "tcp", "version": "OpenSSH_8.2", "state": "running"}
+        {
+          "name": "HTTPS",
+          "port": 443,
+          "protocol": "tcp",
+          "version": "Apache/2.4.41",
+          "state": "running"
+        },
+        {
+          "name": "SSH",
+          "port": 22,
+          "protocol": "tcp",
+          "version": "OpenSSH_8.2",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["gw-7x2f"],
+      "reachable_from": [
+        "gw-7x2f"
+      ],
       "exposed_credentials": [],
       "files": {
         "web_portal_info.txt": {
@@ -75,21 +116,39 @@
       },
       "auth_required": false,
       "allowed_users": [],
-      "auth_methods": ["password"],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true
     },
     "node-m9k1": {
       "id": "node-m9k1",
       "hostname": "node-m9k1",
       "os": "Debian 11",
-      "roles": ["dmz_logging"],
+      "roles": [
+        "dmz_logging"
+      ],
       "services": [
-        {"name": "Syslog", "port": 514, "protocol": "udp", "version": "rsyslog-8.2", "state": "running"},
-        {"name": "SSH", "port": 22, "protocol": "tcp", "version": "OpenSSH_8.4", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 514,
+          "protocol": "udp",
+          "version": "rsyslog-8.2",
+          "state": "running"
+        },
+        {
+          "name": "SSH",
+          "port": 22,
+          "protocol": "tcp",
+          "version": "OpenSSH_8.4",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["gw-7x2f"],
+      "reachable_from": [
+        "gw-7x2f"
+      ],
       "exposed_credentials": [],
       "files": {
         "backup_logs_2026-01.log": {
@@ -99,12 +158,16 @@
       },
       "auth_required": false,
       "allowed_users": [],
-      "auth_methods": ["password"],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true,
       "puzzle_config": {
         "enabled": true,
         "difficulty": "medium",
-        "protected_credentials": ["cred-trader-svc-001"],
+        "protected_credentials": [
+          "cred-trader-svc-001"
+        ],
         "protected_vulnerabilities": false
       }
     },
@@ -112,10 +175,24 @@
       "id": "trade-sys-01",
       "hostname": "trade-sys-01",
       "os": "RHEL 8.6",
-      "roles": ["trading_segment_gateway"],
+      "roles": [
+        "trading_segment_gateway"
+      ],
       "services": [
-        {"name": "SSH", "port": 22, "protocol": "tcp", "version": "OpenSSH_8.0", "state": "running"},
-        {"name": "Trading API", "port": 8443, "protocol": "tcp", "version": "custom", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 22,
+          "protocol": "tcp",
+          "version": "OpenSSH_8.0",
+          "state": "running"
+        },
+        {
+          "name": "SSH",
+          "port": 8443,
+          "protocol": "tcp",
+          "version": "custom",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
@@ -128,22 +205,43 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["trader-svc", "senior-trader"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "trader-svc",
+        "senior-trader"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     },
     "sys-algo-x7": {
       "id": "sys-algo-x7",
       "hostname": "sys-algo-x7",
       "os": "Ubuntu 22.04",
-      "roles": ["trading_algorithm_dev"],
+      "roles": [
+        "trading_algorithm_dev"
+      ],
       "services": [
-        {"name": "SSH", "port": 22, "protocol": "tcp", "version": "OpenSSH_8.9", "state": "running"},
-        {"name": "Jupyter", "port": 8888, "protocol": "tcp", "version": "7.0", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 22,
+          "protocol": "tcp",
+          "version": "OpenSSH_8.9",
+          "state": "running"
+        },
+        {
+          "name": "SSH",
+          "port": 8888,
+          "protocol": "tcp",
+          "version": "7.0",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["trade-sys-01"],
+      "reachable_from": [
+        "trade-sys-01"
+      ],
       "exposed_credentials": [],
       "files": {
         "algo_dev_notes.txt": {
@@ -152,21 +250,36 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["trader-svc", "senior-trader"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "trader-svc",
+        "senior-trader"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     },
     "node-trade-bak": {
       "id": "node-trade-bak",
       "hostname": "node-trade-bak",
       "os": "CentOS 7",
-      "roles": ["trading_decoy"],
+      "roles": [
+        "trading_decoy"
+      ],
       "services": [
-        {"name": "SSH", "port": 22, "protocol": "tcp", "version": "OpenSSH_7.4", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 22,
+          "protocol": "tcp",
+          "version": "OpenSSH_7.4",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["trade-sys-01"],
+      "reachable_from": [
+        "trade-sys-01"
+      ],
       "exposed_credentials": [],
       "files": {
         "backup_status.txt": {
@@ -175,17 +288,29 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["trader-svc"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "trader-svc"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     },
     "vault-prime": {
       "id": "vault-prime",
       "hostname": "vault-prime",
       "os": "FreeBSD 13.2",
-      "roles": ["vault_segment_target"],
+      "roles": [
+        "vault_segment_target"
+      ],
       "services": [
-        {"name": "SSH", "port": 22, "protocol": "tcp", "version": "OpenSSH_9.5", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 22,
+          "protocol": "tcp",
+          "version": "OpenSSH_9.5",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
@@ -203,8 +328,12 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["senior-trader"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "senior-trader"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false,
       "puzzle_config": {
         "enabled": true,
@@ -219,17 +348,30 @@
       "trader-svc": {
         "username": "trader-svc",
         "display_name": "Trading Service Account",
-        "groups": ["trading_services", "backup_operators"],
+        "groups": [
+          "trading_services",
+          "backup_operators"
+        ],
         "credential_id": "cred-trader-svc-001",
-        "privileges": ["trading_floor_access", "backup_access"],
+        "privileges": [
+          "trading_floor_access",
+          "backup_access"
+        ],
         "enabled": true
       },
       "senior-trader": {
         "username": "senior-trader",
         "display_name": "Senior Trading Officer",
-        "groups": ["senior_traders", "vault_access"],
+        "groups": [
+          "senior_traders",
+          "vault_access"
+        ],
         "credential_id": "cred-senior-trader-001",
-        "privileges": ["trading_floor_access", "vault_access", "algorithm_development"],
+        "privileges": [
+          "trading_floor_access",
+          "vault_access",
+          "algorithm_development"
+        ],
         "enabled": true
       }
     },
@@ -237,22 +379,35 @@
       "trading_services": {
         "name": "trading_services",
         "display_name": "Trading Services",
-        "member_usernames": ["trader-svc"],
-        "privileges": ["trading_floor_access"],
+        "member_usernames": [
+          "trader-svc"
+        ],
+        "privileges": [
+          "trading_floor_access"
+        ],
         "description": "Service accounts for trading floor automation"
       },
       "senior_traders": {
         "name": "senior_traders",
         "display_name": "Senior Traders",
-        "member_usernames": ["senior-trader"],
-        "privileges": ["trading_floor_access", "vault_access"],
+        "member_usernames": [
+          "senior-trader"
+        ],
+        "privileges": [
+          "trading_floor_access",
+          "vault_access"
+        ],
         "description": "Senior trading team with vault access"
       },
       "vault_access": {
         "name": "vault_access",
         "display_name": "Vault Access Group",
-        "member_usernames": ["senior-trader"],
-        "privileges": ["vault_access"],
+        "member_usernames": [
+          "senior-trader"
+        ],
+        "privileges": [
+          "vault_access"
+        ],
         "description": "Authorized for proprietary algorithm vault access"
       }
     },

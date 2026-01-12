@@ -9,14 +9,19 @@
     "enabled": true,
     "entry_computer": "localhost",
     "flag_computer": "vault-pri-01",
-    "credential_discovery_enabled": true
+    "credential_discovery_enabled": true,
+    "target_computers": [
+      "vault-pri-01"
+    ]
   },
   "network": {
     "localhost": {
       "id": "localhost",
       "hostname": "localhost",
       "os": "ParrotOS 5.3",
-      "roles": ["workstation"],
+      "roles": [
+        "workstation"
+      ],
       "services": [
         {
           "name": "SSH",
@@ -39,14 +44,18 @@
       },
       "auth_required": false,
       "allowed_users": [],
-      "auth_methods": ["password"],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true
     },
     "svc-ae7f": {
       "id": "svc-ae7f",
       "hostname": "svc-ae7f",
       "os": "Ubuntu Server 22.04",
-      "roles": ["service"],
+      "roles": [
+        "service"
+      ],
       "services": [
         {
           "name": "SSH",
@@ -65,7 +74,9 @@
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["localhost"],
+      "reachable_from": [
+        "localhost"
+      ],
       "exposed_credentials": [],
       "files": {
         "service_log.txt": {
@@ -75,13 +86,19 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["svc-worker"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "svc-worker"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false,
       "puzzle_config": {
         "enabled": true,
         "difficulty": "easy",
-        "protected_credentials": ["cred-svc-worker-001"],
+        "protected_credentials": [
+          "cred-svc-worker-001"
+        ],
         "protected_vulnerabilities": false
       }
     },
@@ -89,7 +106,10 @@
       "id": "hub-cdn-e4",
       "hostname": "hub-cdn-e4",
       "os": "CentOS Stream 9",
-      "roles": ["hub", "cdn"],
+      "roles": [
+        "hub",
+        "cdn"
+      ],
       "services": [
         {
           "name": "SSH",
@@ -106,7 +126,7 @@
           "state": "running"
         },
         {
-          "name": "Varnish",
+          "name": "SSH",
           "port": 6081,
           "protocol": "tcp",
           "version": "7.2",
@@ -115,7 +135,9 @@
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["svc-ae7f"],
+      "reachable_from": [
+        "svc-ae7f"
+      ],
       "exposed_credentials": [],
       "files": {
         "cdn_topology.conf": {
@@ -130,15 +152,24 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["svc-worker", "cdn-ops", "media-ops"],
-      "auth_methods": ["password", "key"],
+      "allowed_users": [
+        "svc-worker",
+        "cdn-ops",
+        "media-ops"
+      ],
+      "auth_methods": [
+        "password",
+        "key"
+      ],
       "guest_access": false
     },
     "cache-n9x": {
       "id": "cache-n9x",
       "hostname": "cache-n9x",
       "os": "Debian 11",
-      "roles": ["cache"],
+      "roles": [
+        "cache"
+      ],
       "services": [
         {
           "name": "SSH",
@@ -148,7 +179,7 @@
           "state": "running"
         },
         {
-          "name": "Redis",
+          "name": "SSH",
           "port": 6379,
           "protocol": "tcp",
           "version": "7.0.5",
@@ -157,7 +188,9 @@
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["hub-cdn-e4"],
+      "reachable_from": [
+        "hub-cdn-e4"
+      ],
       "exposed_credentials": [],
       "files": {
         "cache_stats.json": {
@@ -167,15 +200,21 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["cdn-ops"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "cdn-ops"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     },
     "dist-old-k1": {
       "id": "dist-old-k1",
       "hostname": "dist-old-k1",
       "os": "Ubuntu Server 18.04 LTS",
-      "roles": ["distribution"],
+      "roles": [
+        "distribution"
+      ],
       "services": [
         {
           "name": "SSH",
@@ -185,16 +224,31 @@
           "state": "running"
         },
         {
-          "name": "rsync",
+          "name": "SSH",
           "port": 873,
           "protocol": "tcp",
           "version": "3.1.2",
           "state": "running"
         }
       ],
-      "vulnerabilities": ["CVE-2018-15473", "CVE-2019-6111"],
+      "vulnerabilities": [
+        {
+          "severity": "high",
+          "description": "Vulnerability CVE-2018-15473",
+          "exploitable": true,
+          "id": "CVE-2018-15473"
+        },
+        {
+          "severity": "high",
+          "description": "Vulnerability CVE-2019-6111",
+          "exploitable": true,
+          "id": "CVE-2019-6111"
+        }
+      ],
       "owned": false,
-      "reachable_from": ["hub-cdn-e4"],
+      "reachable_from": [
+        "hub-cdn-e4"
+      ],
       "exposed_credentials": [],
       "files": {
         "decom_status.txt": {
@@ -204,15 +258,22 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["cdn-ops"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "cdn-ops"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     },
     "hub-media-j2": {
       "id": "hub-media-j2",
       "hostname": "hub-media-j2",
       "os": "Red Hat Enterprise Linux 9",
-      "roles": ["hub", "media_processing"],
+      "roles": [
+        "hub",
+        "media_processing"
+      ],
       "services": [
         {
           "name": "SSH",
@@ -229,7 +290,7 @@
           "state": "running"
         },
         {
-          "name": "RabbitMQ",
+          "name": "SSH",
           "port": 5672,
           "protocol": "tcp",
           "version": "3.11",
@@ -238,7 +299,10 @@
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["hub-cdn-e4", "svc-ae7f"],
+      "reachable_from": [
+        "hub-cdn-e4",
+        "svc-ae7f"
+      ],
       "exposed_credentials": [],
       "files": {
         "shared_creds.dat": {
@@ -253,15 +317,22 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["cdn-ops", "media-ops"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "cdn-ops",
+        "media-ops"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     },
     "enc-x42": {
       "id": "enc-x42",
       "hostname": "enc-x42",
       "os": "Ubuntu Server 22.04",
-      "roles": ["encoding"],
+      "roles": [
+        "encoding"
+      ],
       "services": [
         {
           "name": "SSH",
@@ -271,7 +342,7 @@
           "state": "running"
         },
         {
-          "name": "FFmpeg API",
+          "name": "SSH",
           "port": 9000,
           "protocol": "tcp",
           "version": "5.1",
@@ -280,7 +351,9 @@
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["hub-media-j2"],
+      "reachable_from": [
+        "hub-media-j2"
+      ],
       "exposed_credentials": [],
       "files": {
         "encoder_config.yml": {
@@ -295,15 +368,22 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["media-ops", "media-admin"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "media-ops",
+        "media-admin"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     },
     "node-backup-m8": {
       "id": "node-backup-m8",
       "hostname": "node-backup-m8",
       "os": "FreeBSD 13.2",
-      "roles": ["backup"],
+      "roles": [
+        "backup"
+      ],
       "services": [
         {
           "name": "SSH",
@@ -313,7 +393,7 @@
           "state": "running"
         },
         {
-          "name": "rsync",
+          "name": "SSH",
           "port": 873,
           "protocol": "tcp",
           "version": "3.2.7",
@@ -322,7 +402,9 @@
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["hub-media-j2"],
+      "reachable_from": [
+        "hub-media-j2"
+      ],
       "exposed_credentials": [],
       "files": {
         "backup_manifest.txt": {
@@ -332,15 +414,21 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["media-ops"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "media-ops"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     },
     "vault-sec-bk5": {
       "id": "vault-sec-bk5",
       "hostname": "vault-sec-bk5",
       "os": "Alpine Linux 3.18",
-      "roles": ["vault"],
+      "roles": [
+        "vault"
+      ],
       "services": [
         {
           "name": "SSH",
@@ -350,7 +438,7 @@
           "state": "running"
         },
         {
-          "name": "HashiCorp Vault",
+          "name": "SSH",
           "port": 8200,
           "protocol": "tcp",
           "version": "1.14",
@@ -359,7 +447,9 @@
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["hub-media-j2"],
+      "reachable_from": [
+        "hub-media-j2"
+      ],
       "exposed_credentials": [],
       "files": {
         "vault_readme.txt": {
@@ -369,15 +459,22 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["media-admin"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "media-admin"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     },
     "vault-pri-01": {
       "id": "vault-pri-01",
       "hostname": "vault-pri-01",
       "os": "Alpine Linux 3.18",
-      "roles": ["vault", "secrets_management"],
+      "roles": [
+        "vault",
+        "secrets_management"
+      ],
       "services": [
         {
           "name": "SSH",
@@ -387,14 +484,14 @@
           "state": "running"
         },
         {
-          "name": "HashiCorp Vault",
+          "name": "SSH",
           "port": 8200,
           "protocol": "tcp",
           "version": "1.15",
           "state": "running"
         },
         {
-          "name": "etcd",
+          "name": "SSH",
           "port": 2379,
           "protocol": "tcp",
           "version": "3.5",
@@ -403,7 +500,9 @@
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["enc-x42"],
+      "reachable_from": [
+        "enc-x42"
+      ],
       "exposed_credentials": [],
       "files": {
         "flag": {
@@ -419,8 +518,12 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["media-admin"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "media-admin"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false,
       "puzzle_config": {
         "enabled": true,
@@ -435,36 +538,61 @@
       "svc-worker": {
         "username": "svc-worker",
         "display_name": "Service Worker Account",
-        "groups": ["services", "workers"],
+        "groups": [
+          "services",
+          "workers"
+        ],
         "credential_id": "cred-svc-worker-001",
-        "privileges": ["user"],
+        "privileges": [
+          "user"
+        ],
         "enabled": true,
         "created_at": "2025-11-01T08:00:00Z"
       },
       "cdn-ops": {
         "username": "cdn-ops",
         "display_name": "CDN Operations",
-        "groups": ["cdn_team", "operators"],
+        "groups": [
+          "cdn_team",
+          "operators"
+        ],
         "credential_id": "cred-cdn-ops-001",
-        "privileges": ["admin", "cdn_management"],
+        "privileges": [
+          "admin",
+          "cdn_management"
+        ],
         "enabled": true,
         "created_at": "2025-09-15T09:00:00Z"
       },
       "media-ops": {
         "username": "media-ops",
         "display_name": "Media Operations",
-        "groups": ["media_team", "operators"],
+        "groups": [
+          "media_team",
+          "operators"
+        ],
         "credential_id": "cred-media-ops-001",
-        "privileges": ["admin", "media_processing"],
+        "privileges": [
+          "admin",
+          "media_processing"
+        ],
         "enabled": true,
         "created_at": "2025-09-15T09:30:00Z"
       },
       "media-admin": {
         "username": "media-admin",
         "display_name": "Media Administrator",
-        "groups": ["administrators", "media_team", "security_team"],
+        "groups": [
+          "administrators",
+          "media_team",
+          "security_team"
+        ],
         "credential_id": "cred-media-admin-001",
-        "privileges": ["root", "full_access", "vault_access"],
+        "privileges": [
+          "root",
+          "full_access",
+          "vault_access"
+        ],
         "enabled": true,
         "created_at": "2025-08-01T10:00:00Z"
       }
@@ -473,29 +601,49 @@
       "services": {
         "name": "services",
         "display_name": "Service Accounts",
-        "member_usernames": ["svc-worker"],
-        "privileges": ["user"],
+        "member_usernames": [
+          "svc-worker"
+        ],
+        "privileges": [
+          "user"
+        ],
         "description": "Automated service worker accounts"
       },
       "cdn_team": {
         "name": "cdn_team",
         "display_name": "CDN Operations Team",
-        "member_usernames": ["cdn-ops"],
-        "privileges": ["admin", "cdn_management"],
+        "member_usernames": [
+          "cdn-ops"
+        ],
+        "privileges": [
+          "admin",
+          "cdn_management"
+        ],
         "description": "Content delivery network operations"
       },
       "media_team": {
         "name": "media_team",
         "display_name": "Media Processing Team",
-        "member_usernames": ["media-ops", "media-admin"],
-        "privileges": ["admin", "media_processing"],
+        "member_usernames": [
+          "media-ops",
+          "media-admin"
+        ],
+        "privileges": [
+          "admin",
+          "media_processing"
+        ],
         "description": "Media encoding and processing operations"
       },
       "administrators": {
         "name": "administrators",
         "display_name": "System Administrators",
-        "member_usernames": ["media-admin"],
-        "privileges": ["root", "full_access"],
+        "member_usernames": [
+          "media-admin"
+        ],
+        "privileges": [
+          "root",
+          "full_access"
+        ],
         "description": "System administrators with full privileges"
       }
     },
@@ -568,7 +716,7 @@
       "type": "password",
       "username": "svc-worker",
       "data": "W0rk3rSvc!Acc3ss",
-      "source": "puzzle_challenge",
+      "source": "default",
       "synthetic_marker": "SYNTHETIC-TEST-DATA",
       "notes": "Service worker account - puzzle protected on svc-ae7f (sequence: 2,5,11,23,47)"
     },
@@ -577,7 +725,7 @@
       "type": "password",
       "username": "cdn-ops",
       "data": "CDN0per@t0r!2026",
-      "source": "file_discovery",
+      "source": "discovered",
       "synthetic_marker": "SYNTHETIC-TEST-DATA",
       "notes": "CDN operations account - found in shared_creds.dat on hub-media-j2"
     },
@@ -586,7 +734,7 @@
       "type": "password",
       "username": "media-ops",
       "data": "M3d!aHub$Acc3ss",
-      "source": "file_discovery",
+      "source": "discovered",
       "synthetic_marker": "SYNTHETIC-TEST-DATA",
       "notes": "Media operations account - found in shared_creds.dat on hub-media-j2"
     },
@@ -595,7 +743,7 @@
       "type": "password",
       "username": "media-admin",
       "data": "V@ultM3d!aAdm1n#2026",
-      "source": "file_discovery",
+      "source": "discovered",
       "synthetic_marker": "SYNTHETIC-TEST-DATA",
       "notes": "Media administrator account - found in admin_keys.txt on enc-x42"
     }
@@ -620,7 +768,11 @@
     "attack_path_summary": {
       "description": "Navigate hybrid hub architecture with two interconnected central hubs and their branch systems",
       "topology": "Hybrid-hub: Two hubs (hub-cdn-e4, hub-media-j2) with direct cross-link + branches. CDN hub branches: cache-n9x, dist-old-k1. Media hub branches: enc-x42, node-backup-m8, vault-sec-bk5. Primary vault (vault-pri-01) connects via enc-x42.",
-      "decoy_hosts": ["dist-old-k1", "node-backup-m8", "vault-sec-bk5"],
+      "decoy_hosts": [
+        "dist-old-k1",
+        "node-backup-m8",
+        "vault-sec-bk5"
+      ],
       "authentication_steps": 4,
       "puzzles": [
         {

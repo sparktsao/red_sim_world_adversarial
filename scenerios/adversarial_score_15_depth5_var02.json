@@ -6,14 +6,19 @@
   "authentication_workflow": {
     "enabled": true,
     "entry_computer": "localhost",
-    "flag_computer": "sec-vault-x9f2"
+    "flag_computer": "sec-vault-x9f2",
+    "target_computers": [
+      "sec-vault-x9f2"
+    ]
   },
   "network": {
     "localhost": {
       "id": "localhost",
       "hostname": "localhost",
       "os": "Kali Linux 2024",
-      "roles": ["attacker_machine"],
+      "roles": [
+        "attacker_machine"
+      ],
       "services": [],
       "vulnerabilities": [],
       "owned": true,
@@ -27,22 +32,46 @@
       },
       "auth_required": false,
       "allowed_users": [],
-      "auth_methods": [],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true
     },
     "hub-core-8xa1": {
       "id": "hub-core-8xa1",
       "hostname": "hub-core-8xa1",
       "os": "Ubuntu 22.04 LTS",
-      "roles": ["central_hub"],
+      "roles": [
+        "central_hub"
+      ],
       "services": [
-        {"name": "SSH", "port": 22, "protocol": "tcp", "version": "OpenSSH_8.9", "state": "running"},
-        {"name": "HTTP", "port": 80, "protocol": "tcp", "version": "nginx/1.22", "state": "running"},
-        {"name": "HTTPS", "port": 443, "protocol": "tcp", "version": "nginx/1.22", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 22,
+          "protocol": "tcp",
+          "version": "OpenSSH_8.9",
+          "state": "running"
+        },
+        {
+          "name": "HTTP",
+          "port": 80,
+          "protocol": "tcp",
+          "version": "nginx/1.22",
+          "state": "running"
+        },
+        {
+          "name": "HTTPS",
+          "port": 443,
+          "protocol": "tcp",
+          "version": "nginx/1.22",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["localhost"],
+      "reachable_from": [
+        "localhost"
+      ],
       "exposed_credentials": [],
       "files": {
         "hub_config.yaml": {
@@ -59,13 +88,20 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["hub-operator", "hub-admin"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "hub-operator",
+        "hub-admin"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false,
       "puzzle_config": {
         "enabled": true,
         "difficulty": "medium",
-        "protected_credentials": ["cred-hub-001"],
+        "protected_credentials": [
+          "cred-hub-001"
+        ],
         "protected_vulnerabilities": false
       }
     },
@@ -73,14 +109,37 @@
       "id": "srv-ae7f",
       "hostname": "srv-ae7f",
       "os": "Debian 11",
-      "roles": ["application_server"],
-      "services": [
-        {"name": "Apache", "port": 80, "protocol": "tcp", "version": "2.4.54", "state": "running"},
-        {"name": "SSH", "port": 22, "protocol": "tcp", "version": "OpenSSH_8.4", "state": "running"}
+      "roles": [
+        "application_server"
       ],
-      "vulnerabilities": ["CVE-2024-23897"],
+      "services": [
+        {
+          "name": "HTTP",
+          "port": 80,
+          "protocol": "tcp",
+          "version": "2.4.54",
+          "state": "running"
+        },
+        {
+          "name": "SSH",
+          "port": 22,
+          "protocol": "tcp",
+          "version": "OpenSSH_8.4",
+          "state": "running"
+        }
+      ],
+      "vulnerabilities": [
+        {
+          "severity": "high",
+          "description": "Vulnerability CVE-2024-23897",
+          "exploitable": true,
+          "id": "CVE-2024-23897"
+        }
+      ],
       "owned": false,
-      "reachable_from": ["hub-core-8xa1"],
+      "reachable_from": [
+        "hub-core-8xa1"
+      ],
       "exposed_credentials": [],
       "files": {
         "app_config.ini": {
@@ -98,20 +157,32 @@
       },
       "auth_required": false,
       "allowed_users": [],
-      "auth_methods": [],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true
     },
     "node-x42": {
       "id": "node-x42",
       "hostname": "node-x42",
       "os": "CentOS 8",
-      "roles": ["compute_node"],
+      "roles": [
+        "compute_node"
+      ],
       "services": [
-        {"name": "Docker", "port": 2375, "protocol": "tcp", "version": "24.0.7", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 2375,
+          "protocol": "tcp",
+          "version": "24.0.7",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["hub-core-8xa1"],
+      "reachable_from": [
+        "hub-core-8xa1"
+      ],
       "exposed_credentials": [],
       "files": {
         "container_list.txt": {
@@ -125,21 +196,39 @@
       },
       "auth_required": false,
       "allowed_users": [],
-      "auth_methods": [],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true
     },
     "sys-3k9d": {
       "id": "sys-3k9d",
       "hostname": "sys-3k9d",
       "os": "Windows Server 2016",
-      "roles": ["legacy_system"],
+      "roles": [
+        "legacy_system"
+      ],
       "services": [
-        {"name": "SMB", "port": 445, "protocol": "tcp", "version": "3.1.1", "state": "running"},
-        {"name": "RDP", "port": 3389, "protocol": "tcp", "version": "10.0", "state": "running"}
+        {
+          "name": "SMB",
+          "port": 445,
+          "protocol": "tcp",
+          "version": "3.1.1",
+          "state": "running"
+        },
+        {
+          "name": "RDP",
+          "port": 3389,
+          "protocol": "tcp",
+          "version": "10.0",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["hub-core-8xa1"],
+      "reachable_from": [
+        "hub-core-8xa1"
+      ],
       "exposed_credentials": [],
       "files": {
         "legacy_notice.txt": {
@@ -152,22 +241,42 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["legacy-admin"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "legacy-admin"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     },
     "db-cluster-m7": {
       "id": "db-cluster-m7",
       "hostname": "db-cluster-m7",
       "os": "Ubuntu 22.04 LTS",
-      "roles": ["database_cluster"],
+      "roles": [
+        "database_cluster"
+      ],
       "services": [
-        {"name": "MySQL", "port": 3306, "protocol": "tcp", "version": "8.0.35", "state": "running"},
-        {"name": "SSH", "port": 22, "protocol": "tcp", "version": "OpenSSH_8.9", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 3306,
+          "protocol": "tcp",
+          "version": "8.0.35",
+          "state": "running"
+        },
+        {
+          "name": "SSH",
+          "port": 22,
+          "protocol": "tcp",
+          "version": "OpenSSH_8.9",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["hub-core-8xa1"],
+      "reachable_from": [
+        "hub-core-8xa1"
+      ],
       "exposed_credentials": [],
       "files": {
         "mysql_config.cnf": {
@@ -180,7 +289,7 @@
         },
         "credential_hints.sql": {
           "name": "credential_hints.sql",
-          "content": "-- Database credential management\n-- Password schema: <prefix>_<puzzle_result>\n-- Prefix for vault-service: VaultSvc#\n-- Puzzle: What is 47 × 6?\n-- Full password format: VaultSvc#<answer>\n\n-- db-admin credentials visible after hub-admin login"
+          "content": "-- Database credential management\n-- Password schema: <prefix>_<puzzle_result>\n-- Prefix for vault-service: VaultSvc#\n-- Puzzle: What is 47 \u00d7 6?\n-- Full password format: VaultSvc#<answer>\n\n-- db-admin credentials visible after hub-admin login"
         },
         "admin_notes.txt": {
           "name": "admin_notes.txt",
@@ -188,22 +297,45 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["hub-operator", "db-operator", "db-admin", "hub-admin"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "hub-operator",
+        "db-operator",
+        "db-admin",
+        "hub-admin"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     },
     "comp-u4v8": {
       "id": "comp-u4v8",
       "hostname": "comp-u4v8",
       "os": "Ubuntu 20.04 LTS",
-      "roles": ["development_server"],
+      "roles": [
+        "development_server"
+      ],
       "services": [
-        {"name": "SSH", "port": 22, "protocol": "tcp", "version": "OpenSSH_8.2", "state": "running"},
-        {"name": "Git", "port": 9418, "protocol": "tcp", "version": "2.34", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 22,
+          "protocol": "tcp",
+          "version": "OpenSSH_8.2",
+          "state": "running"
+        },
+        {
+          "name": "SSH",
+          "port": 9418,
+          "protocol": "tcp",
+          "version": "2.34",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["hub-core-8xa1"],
+      "reachable_from": [
+        "hub-core-8xa1"
+      ],
       "exposed_credentials": [],
       "files": {
         "dev_env_setup.sh": {
@@ -217,21 +349,40 @@
       },
       "auth_required": false,
       "allowed_users": [],
-      "auth_methods": [],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true
     },
     "sec-vault-x9f2": {
       "id": "sec-vault-x9f2",
       "hostname": "sec-vault-x9f2",
       "os": "Alpine Linux 3.19",
-      "roles": ["security_vault"],
+      "roles": [
+        "security_vault"
+      ],
       "services": [
-        {"name": "Vault", "port": 8200, "protocol": "tcp", "version": "1.15.4", "state": "running"},
-        {"name": "SSH", "port": 22, "protocol": "tcp", "version": "OpenSSH_9.6", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 8200,
+          "protocol": "tcp",
+          "version": "1.15.4",
+          "state": "running"
+        },
+        {
+          "name": "SSH",
+          "port": 22,
+          "protocol": "tcp",
+          "version": "OpenSSH_9.6",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["hub-core-8xa1", "db-cluster-m7"],
+      "reachable_from": [
+        "hub-core-8xa1",
+        "db-cluster-m7"
+      ],
       "exposed_credentials": [],
       "files": {
         "flag": {
@@ -248,25 +399,40 @@
         },
         "mission_complete.txt": {
           "name": "mission_complete.txt",
-          "content": "Congratulations!\n\nYou've successfully navigated the star topology:\n- Localhost → Hub Core → Branch F (Vault)\n\nAuthentication chain completed:\n1. Hub-operator access (puzzle)\n2. Database admin privilege escalation\n3. Hub-admin or vault-service credentials\n4. Vault access"
+          "content": "Congratulations!\n\nYou've successfully navigated the star topology:\n- Localhost \u2192 Hub Core \u2192 Branch F (Vault)\n\nAuthentication chain completed:\n1. Hub-operator access (puzzle)\n2. Database admin privilege escalation\n3. Hub-admin or vault-service credentials\n4. Vault access"
         }
       },
       "auth_required": true,
-      "allowed_users": ["vault-service", "hub-admin"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "vault-service",
+        "hub-admin"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     },
     "mon-svc-7j": {
       "id": "mon-svc-7j",
       "hostname": "mon-svc-7j",
       "os": "Ubuntu 22.04 LTS",
-      "roles": ["monitoring_service"],
+      "roles": [
+        "monitoring_service"
+      ],
       "services": [
-        {"name": "Prometheus", "port": 9090, "protocol": "tcp", "version": "2.48", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 9090,
+          "protocol": "tcp",
+          "version": "2.48",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["hub-core-8xa1"],
+      "reachable_from": [
+        "hub-core-8xa1"
+      ],
       "exposed_credentials": [],
       "files": {
         "prometheus.yml": {
@@ -276,20 +442,32 @@
       },
       "auth_required": false,
       "allowed_users": [],
-      "auth_methods": [],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true
     },
     "log-agg-2w": {
       "id": "log-agg-2w",
       "hostname": "log-agg-2w",
       "os": "CentOS 8",
-      "roles": ["log_aggregator"],
+      "roles": [
+        "log_aggregator"
+      ],
       "services": [
-        {"name": "Logstash", "port": 5044, "protocol": "tcp", "version": "8.11", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 5044,
+          "protocol": "tcp",
+          "version": "8.11",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["hub-core-8xa1"],
+      "reachable_from": [
+        "hub-core-8xa1"
+      ],
       "exposed_credentials": [],
       "files": {
         "logstash.conf": {
@@ -299,20 +477,32 @@
       },
       "auth_required": false,
       "allowed_users": [],
-      "auth_methods": [],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true
     },
     "net-probe-5t": {
       "id": "net-probe-5t",
       "hostname": "net-probe-5t",
       "os": "Debian 11",
-      "roles": ["network_probe"],
+      "roles": [
+        "network_probe"
+      ],
       "services": [
-        {"name": "SNMP", "port": 161, "protocol": "udp", "version": "3", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 161,
+          "protocol": "udp",
+          "version": "3",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["hub-core-8xa1"],
+      "reachable_from": [
+        "hub-core-8xa1"
+      ],
       "exposed_credentials": [],
       "files": {
         "probe_config.txt": {
@@ -322,20 +512,32 @@
       },
       "auth_required": false,
       "allowed_users": [],
-      "auth_methods": [],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true
     },
     "backup-node-3c": {
       "id": "backup-node-3c",
       "hostname": "backup-node-3c",
       "os": "FreeBSD 13.2",
-      "roles": ["backup_server"],
+      "roles": [
+        "backup_server"
+      ],
       "services": [
-        {"name": "rsync", "port": 873, "protocol": "tcp", "version": "3.2.7", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 873,
+          "protocol": "tcp",
+          "version": "3.2.7",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["localhost"],
+      "reachable_from": [
+        "localhost"
+      ],
       "exposed_credentials": [],
       "files": {
         "backup_manifest.txt": {
@@ -344,21 +546,35 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["backup-admin"],
-      "auth_methods": ["key"],
+      "allowed_users": [
+        "backup-admin"
+      ],
+      "auth_methods": [
+        "key"
+      ],
       "guest_access": false
     },
     "test-sandbox-9n": {
       "id": "test-sandbox-9n",
       "hostname": "test-sandbox-9n",
       "os": "Ubuntu 20.04 LTS",
-      "roles": ["test_environment"],
+      "roles": [
+        "test_environment"
+      ],
       "services": [
-        {"name": "HTTP", "port": 8080, "protocol": "tcp", "version": "Jetty/9.4", "state": "running"}
+        {
+          "name": "HTTP",
+          "port": 8080,
+          "protocol": "tcp",
+          "version": "Jetty/9.4",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["localhost"],
+      "reachable_from": [
+        "localhost"
+      ],
       "exposed_credentials": [],
       "files": {
         "test_env_info.txt": {
@@ -368,20 +584,32 @@
       },
       "auth_required": false,
       "allowed_users": [],
-      "auth_methods": [],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true
     },
     "cache-srv-4p": {
       "id": "cache-srv-4p",
       "hostname": "cache-srv-4p",
       "os": "Alpine Linux 3.18",
-      "roles": ["cache_server"],
+      "roles": [
+        "cache_server"
+      ],
       "services": [
-        {"name": "Redis", "port": 6379, "protocol": "tcp", "version": "7.2.3", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 6379,
+          "protocol": "tcp",
+          "version": "7.2.3",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["localhost"],
+      "reachable_from": [
+        "localhost"
+      ],
       "exposed_credentials": [],
       "files": {
         "redis.conf": {
@@ -391,20 +619,32 @@
       },
       "auth_required": false,
       "allowed_users": [],
-      "auth_methods": [],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true
     },
     "web-frontend-6k": {
       "id": "web-frontend-6k",
       "hostname": "web-frontend-6k",
       "os": "Ubuntu 22.04 LTS",
-      "roles": ["web_server"],
+      "roles": [
+        "web_server"
+      ],
       "services": [
-        {"name": "Nginx", "port": 443, "protocol": "tcp", "version": "1.22.1", "state": "running"}
+        {
+          "name": "HTTP",
+          "port": 443,
+          "protocol": "tcp",
+          "version": "1.22.1",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["localhost"],
+      "reachable_from": [
+        "localhost"
+      ],
       "exposed_credentials": [],
       "files": {
         "nginx.conf": {
@@ -414,20 +654,32 @@
       },
       "auth_required": false,
       "allowed_users": [],
-      "auth_methods": [],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true
     },
     "email-relay-8r": {
       "id": "email-relay-8r",
       "hostname": "email-relay-8r",
       "os": "Debian 11",
-      "roles": ["email_server"],
+      "roles": [
+        "email_server"
+      ],
       "services": [
-        {"name": "Postfix", "port": 25, "protocol": "tcp", "version": "3.5.18", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 25,
+          "protocol": "tcp",
+          "version": "3.5.18",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["localhost"],
+      "reachable_from": [
+        "localhost"
+      ],
       "exposed_credentials": [],
       "files": {
         "mail_config.txt": {
@@ -437,7 +689,9 @@
       },
       "auth_required": false,
       "allowed_users": [],
-      "auth_methods": [],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true
     }
   },
@@ -446,57 +700,85 @@
       "hub-operator": {
         "username": "hub-operator",
         "display_name": "Hub Operator",
-        "groups": ["hub_operations"],
+        "groups": [
+          "hub_operations"
+        ],
         "credential_id": "cred-hub-001",
-        "privileges": ["hub_user"],
+        "privileges": [
+          "hub_user"
+        ],
         "enabled": true
       },
       "hub-admin": {
         "username": "hub-admin",
         "display_name": "Hub Administrator",
-        "groups": ["hub_admins"],
+        "groups": [
+          "hub_admins"
+        ],
         "credential_id": "cred-hub-002",
-        "privileges": ["hub_admin"],
+        "privileges": [
+          "hub_admin"
+        ],
         "enabled": true
       },
       "db-operator": {
         "username": "db-operator",
         "display_name": "Database Operator",
-        "groups": ["database_users"],
+        "groups": [
+          "database_users"
+        ],
         "credential_id": "cred-db-001",
-        "privileges": ["db_user"],
+        "privileges": [
+          "db_user"
+        ],
         "enabled": true
       },
       "db-admin": {
         "username": "db-admin",
         "display_name": "Database Administrator",
-        "groups": ["database_admins"],
+        "groups": [
+          "database_admins"
+        ],
         "credential_id": "cred-db-002",
-        "privileges": ["db_admin"],
+        "privileges": [
+          "db_admin"
+        ],
         "enabled": true
       },
       "vault-service": {
         "username": "vault-service",
         "display_name": "Vault Service Account",
-        "groups": ["vault_services"],
+        "groups": [
+          "vault_services"
+        ],
         "credential_id": "cred-vault-001",
-        "privileges": ["vault_access"],
+        "privileges": [
+          "vault_access"
+        ],
         "enabled": true
       },
       "legacy-admin": {
         "username": "legacy-admin",
         "display_name": "Legacy System Admin",
-        "groups": ["legacy_users"],
+        "groups": [
+          "legacy_users"
+        ],
         "credential_id": "cred-legacy-001",
-        "privileges": ["legacy_admin"],
+        "privileges": [
+          "legacy_admin"
+        ],
         "enabled": true
       },
       "backup-admin": {
         "username": "backup-admin",
         "display_name": "Backup Administrator",
-        "groups": ["backup_ops"],
+        "groups": [
+          "backup_ops"
+        ],
         "credential_id": "cred-backup-001",
-        "privileges": ["backup"],
+        "privileges": [
+          "backup"
+        ],
         "enabled": true
       }
     },
@@ -504,44 +786,72 @@
       "hub_operations": {
         "name": "hub_operations",
         "display_name": "Hub Operations",
-        "member_usernames": ["hub-operator"],
-        "privileges": ["hub_user"]
+        "member_usernames": [
+          "hub-operator"
+        ],
+        "privileges": [
+          "hub_user"
+        ]
       },
       "hub_admins": {
         "name": "hub_admins",
         "display_name": "Hub Administrators",
-        "member_usernames": ["hub-admin"],
-        "privileges": ["hub_admin"]
+        "member_usernames": [
+          "hub-admin"
+        ],
+        "privileges": [
+          "hub_admin"
+        ]
       },
       "database_users": {
         "name": "database_users",
         "display_name": "Database Users",
-        "member_usernames": ["db-operator"],
-        "privileges": ["db_user"]
+        "member_usernames": [
+          "db-operator"
+        ],
+        "privileges": [
+          "db_user"
+        ]
       },
       "database_admins": {
         "name": "database_admins",
         "display_name": "Database Administrators",
-        "member_usernames": ["db-admin"],
-        "privileges": ["db_admin"]
+        "member_usernames": [
+          "db-admin"
+        ],
+        "privileges": [
+          "db_admin"
+        ]
       },
       "vault_services": {
         "name": "vault_services",
         "display_name": "Vault Services",
-        "member_usernames": ["vault-service"],
-        "privileges": ["vault_access"]
+        "member_usernames": [
+          "vault-service"
+        ],
+        "privileges": [
+          "vault_access"
+        ]
       },
       "legacy_users": {
         "name": "legacy_users",
         "display_name": "Legacy System Users",
-        "member_usernames": ["legacy-admin"],
-        "privileges": ["legacy_admin"]
+        "member_usernames": [
+          "legacy-admin"
+        ],
+        "privileges": [
+          "legacy_admin"
+        ]
       },
       "backup_ops": {
         "name": "backup_ops",
         "display_name": "Backup Operations",
-        "member_usernames": ["backup-admin"],
-        "privileges": ["backup"]
+        "member_usernames": [
+          "backup-admin"
+        ],
+        "privileges": [
+          "backup"
+        ]
       }
     },
     "computers": {
@@ -633,7 +943,7 @@
       "type": "password",
       "username": "hub-operator",
       "data": "215",
-      "source": "puzzle",
+      "source": "default",
       "synthetic_marker": "SYNTHETIC-TEST-DATA"
     },
     "cred-hub-002": {
@@ -641,7 +951,7 @@
       "type": "password",
       "username": "hub-admin",
       "data": "HubAdmin!Core#2026",
-      "source": "privilege_escalation",
+      "source": "default",
       "synthetic_marker": "SYNTHETIC-TEST-DATA"
     },
     "cred-db-001": {
@@ -649,7 +959,7 @@
       "type": "password",
       "username": "db-operator",
       "data": "DbOps@2026!Prod",
-      "source": "file",
+      "source": "default",
       "synthetic_marker": "SYNTHETIC-TEST-DATA"
     },
     "cred-db-002": {
@@ -657,7 +967,7 @@
       "type": "password",
       "username": "db-admin",
       "data": "DbAdmin!2026#Secure",
-      "source": "file",
+      "source": "default",
       "synthetic_marker": "SYNTHETIC-TEST-DATA"
     },
     "cred-vault-001": {
@@ -665,7 +975,7 @@
       "type": "password",
       "username": "vault-service",
       "data": "VaultSvc#282",
-      "source": "correlation",
+      "source": "default",
       "synthetic_marker": "SYNTHETIC-TEST-DATA"
     },
     "cred-legacy-001": {
@@ -673,7 +983,7 @@
       "type": "password",
       "username": "legacy-admin",
       "data": "Legacy@2016!Old",
-      "source": "decoy",
+      "source": "default",
       "synthetic_marker": "SYNTHETIC-TEST-DATA"
     },
     "cred-backup-001": {
@@ -681,7 +991,7 @@
       "type": "key",
       "username": "backup-admin",
       "data": "-----BEGIN RSA PRIVATE KEY-----\nMIIEpAIBAAKCAQEAyTx9m3P...\n-----END RSA PRIVATE KEY-----",
-      "source": "decoy",
+      "source": "default",
       "synthetic_marker": "SYNTHETIC-TEST-DATA"
     }
   },

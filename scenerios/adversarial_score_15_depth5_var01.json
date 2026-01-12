@@ -6,14 +6,19 @@
   "authentication_workflow": {
     "enabled": true,
     "entry_computer": "localhost",
-    "flag_computer": "core-mgmt-8821"
+    "flag_computer": "core-mgmt-8821",
+    "target_computers": [
+      "core-mgmt-8821"
+    ]
   },
   "network": {
     "localhost": {
       "id": "localhost",
       "hostname": "localhost",
       "os": "Kali Linux 2024",
-      "roles": ["attacker_machine"],
+      "roles": [
+        "attacker_machine"
+      ],
       "services": [],
       "vulnerabilities": [],
       "owned": true,
@@ -27,21 +32,39 @@
       },
       "auth_required": false,
       "allowed_users": [],
-      "auth_methods": [],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true
     },
     "edge-gw-3f91": {
       "id": "edge-gw-3f91",
       "hostname": "edge-gw-3f91",
       "os": "pfSense 2.7.0",
-      "roles": ["edge_gateway"],
+      "roles": [
+        "edge_gateway"
+      ],
       "services": [
-        {"name": "SSH", "port": 22, "protocol": "tcp", "version": "OpenSSH_9.3", "state": "running"},
-        {"name": "HTTP", "port": 80, "protocol": "tcp", "version": "nginx/1.24", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 22,
+          "protocol": "tcp",
+          "version": "OpenSSH_9.3",
+          "state": "running"
+        },
+        {
+          "name": "HTTP",
+          "port": 80,
+          "protocol": "tcp",
+          "version": "nginx/1.24",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["localhost"],
+      "reachable_from": [
+        "localhost"
+      ],
       "exposed_credentials": [],
       "files": {
         "firewall_rules.conf": {
@@ -58,13 +81,19 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["gateway-admin"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "gateway-admin"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false,
       "puzzle_config": {
         "enabled": true,
         "difficulty": "medium",
-        "protected_credentials": ["cred-gateway-001"],
+        "protected_credentials": [
+          "cred-gateway-001"
+        ],
         "protected_vulnerabilities": false
       }
     },
@@ -72,14 +101,30 @@
       "id": "dmz-proxy-7c42",
       "hostname": "dmz-proxy-7c42",
       "os": "Ubuntu 22.04 LTS",
-      "roles": ["proxy_server"],
+      "roles": [
+        "proxy_server"
+      ],
       "services": [
-        {"name": "Squid", "port": 3128, "protocol": "tcp", "version": "5.7", "state": "running"},
-        {"name": "SSH", "port": 22, "protocol": "tcp", "version": "OpenSSH_8.9", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 3128,
+          "protocol": "tcp",
+          "version": "5.7",
+          "state": "running"
+        },
+        {
+          "name": "SSH",
+          "port": 22,
+          "protocol": "tcp",
+          "version": "OpenSSH_8.9",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["edge-gw-3f91"],
+      "reachable_from": [
+        "edge-gw-3f91"
+      ],
       "exposed_credentials": [],
       "files": {
         "squid.conf": {
@@ -96,22 +141,51 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["gateway-admin", "proxy-svc"],
-      "auth_methods": ["password", "key"],
+      "allowed_users": [
+        "gateway-admin",
+        "proxy-svc"
+      ],
+      "auth_methods": [
+        "password",
+        "key"
+      ],
       "guest_access": false
     },
     "app-node-5d18": {
       "id": "app-node-5d18",
       "hostname": "app-node-5d18",
       "os": "RedHat Enterprise Linux 9",
-      "roles": ["application_server"],
-      "services": [
-        {"name": "Tomcat", "port": 8080, "protocol": "tcp", "version": "10.1.15", "state": "running"},
-        {"name": "SSH", "port": 22, "protocol": "tcp", "version": "OpenSSH_8.7", "state": "running"}
+      "roles": [
+        "application_server"
       ],
-      "vulnerabilities": ["CVE-2023-46604"],
+      "services": [
+        {
+          "name": "HTTP",
+          "port": 8080,
+          "protocol": "tcp",
+          "version": "10.1.15",
+          "state": "running"
+        },
+        {
+          "name": "SSH",
+          "port": 22,
+          "protocol": "tcp",
+          "version": "OpenSSH_8.7",
+          "state": "running"
+        }
+      ],
+      "vulnerabilities": [
+        {
+          "severity": "high",
+          "description": "Vulnerability CVE-2023-46604",
+          "exploitable": true,
+          "id": "CVE-2023-46604"
+        }
+      ],
       "owned": false,
-      "reachable_from": ["dmz-proxy-7c42"],
+      "reachable_from": [
+        "dmz-proxy-7c42"
+      ],
       "exposed_credentials": [],
       "files": {
         "catalina.out": {
@@ -124,26 +198,47 @@
         },
         "deployment_notes.md": {
           "name": "deployment_notes.md",
-          "content": "# Deployment Notes\n\n## Application Tier\n- Primary: app-node-5d18 (current)\n- Secondary: app-node-9f2a (standby)\n\n## Database Access\nDatabase cluster: db-cluster-4e67\nService account password: Concatenate answers (puzzle1 + puzzle2)\nPuzzle2: What is 18 × 16?\n\n## Core Management\nCore systems: core-mgmt-8821\nAccess requires db-admin privileges."
+          "content": "# Deployment Notes\n\n## Application Tier\n- Primary: app-node-5d18 (current)\n- Secondary: app-node-9f2a (standby)\n\n## Database Access\nDatabase cluster: db-cluster-4e67\nService account password: Concatenate answers (puzzle1 + puzzle2)\nPuzzle2: What is 18 \u00d7 16?\n\n## Core Management\nCore systems: core-mgmt-8821\nAccess requires db-admin privileges."
         }
       },
       "auth_required": true,
-      "allowed_users": ["proxy-svc", "app-svc-user"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "proxy-svc",
+        "app-svc-user"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     },
     "db-cluster-4e67": {
       "id": "db-cluster-4e67",
       "hostname": "db-cluster-4e67",
       "os": "Ubuntu 22.04 LTS",
-      "roles": ["database_server"],
+      "roles": [
+        "database_server"
+      ],
       "services": [
-        {"name": "PostgreSQL", "port": 5432, "protocol": "tcp", "version": "15.4", "state": "running"},
-        {"name": "SSH", "port": 22, "protocol": "tcp", "version": "OpenSSH_8.9", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 5432,
+          "protocol": "tcp",
+          "version": "15.4",
+          "state": "running"
+        },
+        {
+          "name": "SSH",
+          "port": 22,
+          "protocol": "tcp",
+          "version": "OpenSSH_8.9",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["app-node-5d18"],
+      "reachable_from": [
+        "app-node-5d18"
+      ],
       "exposed_credentials": [],
       "files": {
         "pg_hba.conf": {
@@ -160,22 +255,43 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["app-svc-user", "db-admin"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "app-svc-user",
+        "db-admin"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     },
     "core-mgmt-8821": {
       "id": "core-mgmt-8821",
       "hostname": "core-mgmt-8821",
       "os": "Windows Server 2022",
-      "roles": ["management_server"],
+      "roles": [
+        "management_server"
+      ],
       "services": [
-        {"name": "RDP", "port": 3389, "protocol": "tcp", "version": "10.0", "state": "running"},
-        {"name": "WinRM", "port": 5985, "protocol": "tcp", "version": "2.0", "state": "running"}
+        {
+          "name": "RDP",
+          "port": 3389,
+          "protocol": "tcp",
+          "version": "10.0",
+          "state": "running"
+        },
+        {
+          "name": "SSH",
+          "port": 5985,
+          "protocol": "tcp",
+          "version": "2.0",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["db-cluster-4e67"],
+      "reachable_from": [
+        "db-cluster-4e67"
+      ],
       "exposed_credentials": [],
       "files": {
         "flag": {
@@ -192,21 +308,36 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["core-admin", "db-admin"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "core-admin",
+        "db-admin"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     },
     "app-node-9f2a": {
       "id": "app-node-9f2a",
       "hostname": "app-node-9f2a",
       "os": "RedHat Enterprise Linux 9",
-      "roles": ["application_server"],
+      "roles": [
+        "application_server"
+      ],
       "services": [
-        {"name": "Tomcat", "port": 8080, "protocol": "tcp", "version": "10.1.15", "state": "running"}
+        {
+          "name": "HTTP",
+          "port": 8080,
+          "protocol": "tcp",
+          "version": "10.1.15",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["dmz-proxy-7c42"],
+      "reachable_from": [
+        "dmz-proxy-7c42"
+      ],
       "exposed_credentials": [],
       "files": {
         "status.txt": {
@@ -215,21 +346,35 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["proxy-svc"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "proxy-svc"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     },
     "svc-api-2b91": {
       "id": "svc-api-2b91",
       "hostname": "svc-api-2b91",
       "os": "Debian 12",
-      "roles": ["api_server"],
+      "roles": [
+        "api_server"
+      ],
       "services": [
-        {"name": "REST API", "port": 8443, "protocol": "tcp", "version": "2.1", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 8443,
+          "protocol": "tcp",
+          "version": "2.1",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["dmz-proxy-7c42"],
+      "reachable_from": [
+        "dmz-proxy-7c42"
+      ],
       "exposed_credentials": [],
       "files": {
         "api_docs.txt": {
@@ -238,21 +383,35 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["api-service"],
-      "auth_methods": ["key"],
+      "allowed_users": [
+        "api-service"
+      ],
+      "auth_methods": [
+        "key"
+      ],
       "guest_access": false
     },
     "monitor-3k77": {
       "id": "monitor-3k77",
       "hostname": "monitor-3k77",
       "os": "Ubuntu 20.04 LTS",
-      "roles": ["monitoring_server"],
+      "roles": [
+        "monitoring_server"
+      ],
       "services": [
-        {"name": "Nagios", "port": 80, "protocol": "tcp", "version": "4.4.6", "state": "running"}
+        {
+          "name": "HTTP",
+          "port": 80,
+          "protocol": "tcp",
+          "version": "4.4.6",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["edge-gw-3f91"],
+      "reachable_from": [
+        "edge-gw-3f91"
+      ],
       "exposed_credentials": [],
       "files": {
         "monitoring.cfg": {
@@ -262,20 +421,32 @@
       },
       "auth_required": false,
       "allowed_users": [],
-      "auth_methods": [],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true
     },
     "backup-store-1x": {
       "id": "backup-store-1x",
       "hostname": "backup-store-1x",
       "os": "FreeNAS 13.0",
-      "roles": ["backup_server"],
+      "roles": [
+        "backup_server"
+      ],
       "services": [
-        {"name": "NFS", "port": 2049, "protocol": "tcp", "version": "4.1", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 2049,
+          "protocol": "tcp",
+          "version": "4.1",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["edge-gw-3f91"],
+      "reachable_from": [
+        "edge-gw-3f91"
+      ],
       "exposed_credentials": [],
       "files": {
         "backup_schedule.txt": {
@@ -284,21 +455,35 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["backup-user"],
-      "auth_methods": ["key"],
+      "allowed_users": [
+        "backup-user"
+      ],
+      "auth_methods": [
+        "key"
+      ],
       "guest_access": false
     },
     "log-srv-6p33": {
       "id": "log-srv-6p33",
       "hostname": "log-srv-6p33",
       "os": "CentOS 8",
-      "roles": ["log_server"],
+      "roles": [
+        "log_server"
+      ],
       "services": [
-        {"name": "Rsyslog", "port": 514, "protocol": "udp", "version": "8.2102", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 514,
+          "protocol": "udp",
+          "version": "8.2102",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["dmz-proxy-7c42"],
+      "reachable_from": [
+        "dmz-proxy-7c42"
+      ],
       "exposed_credentials": [],
       "files": {
         "syslog.conf": {
@@ -308,20 +493,32 @@
       },
       "auth_required": false,
       "allowed_users": [],
-      "auth_methods": [],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true
     },
     "test-env-9z": {
       "id": "test-env-9z",
       "hostname": "test-env-9z",
       "os": "Ubuntu 22.04 LTS",
-      "roles": ["test_server"],
+      "roles": [
+        "test_server"
+      ],
       "services": [
-        {"name": "HTTP", "port": 80, "protocol": "tcp", "version": "Apache/2.4.52", "state": "running"}
+        {
+          "name": "HTTP",
+          "port": 80,
+          "protocol": "tcp",
+          "version": "Apache/2.4.52",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["app-node-5d18"],
+      "reachable_from": [
+        "app-node-5d18"
+      ],
       "exposed_credentials": [],
       "files": {
         "test_results.txt": {
@@ -331,20 +528,32 @@
       },
       "auth_required": false,
       "allowed_users": [],
-      "auth_methods": [],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true
     },
     "cache-node-4w": {
       "id": "cache-node-4w",
       "hostname": "cache-node-4w",
       "os": "Ubuntu 20.04 LTS",
-      "roles": ["cache_server"],
+      "roles": [
+        "cache_server"
+      ],
       "services": [
-        {"name": "Memcached", "port": 11211, "protocol": "tcp", "version": "1.6.9", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 11211,
+          "protocol": "tcp",
+          "version": "1.6.9",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["app-node-5d18"],
+      "reachable_from": [
+        "app-node-5d18"
+      ],
       "exposed_credentials": [],
       "files": {
         "cache_stats.txt": {
@@ -354,20 +563,32 @@
       },
       "auth_required": false,
       "allowed_users": [],
-      "auth_methods": [],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true
     },
     "dev-sandbox-7j": {
       "id": "dev-sandbox-7j",
       "hostname": "dev-sandbox-7j",
       "os": "Debian 11",
-      "roles": ["development_server"],
+      "roles": [
+        "development_server"
+      ],
       "services": [
-        {"name": "SSH", "port": 22, "protocol": "tcp", "version": "OpenSSH_8.4", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 22,
+          "protocol": "tcp",
+          "version": "OpenSSH_8.4",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["localhost"],
+      "reachable_from": [
+        "localhost"
+      ],
       "exposed_credentials": [],
       "files": {
         "dev_notes.txt": {
@@ -377,20 +598,32 @@
       },
       "auth_required": false,
       "allowed_users": [],
-      "auth_methods": [],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true
     },
     "vpn-gateway-2m": {
       "id": "vpn-gateway-2m",
       "hostname": "vpn-gateway-2m",
       "os": "pfSense 2.7.0",
-      "roles": ["vpn_server"],
+      "roles": [
+        "vpn_server"
+      ],
       "services": [
-        {"name": "OpenVPN", "port": 1194, "protocol": "udp", "version": "2.6.8", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 1194,
+          "protocol": "udp",
+          "version": "2.6.8",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["localhost"],
+      "reachable_from": [
+        "localhost"
+      ],
       "exposed_credentials": [],
       "files": {
         "vpn_config.txt": {
@@ -399,21 +632,35 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["vpn-user"],
-      "auth_methods": ["key"],
+      "allowed_users": [
+        "vpn-user"
+      ],
+      "auth_methods": [
+        "key"
+      ],
       "guest_access": false
     },
     "web-portal-8h": {
       "id": "web-portal-8h",
       "hostname": "web-portal-8h",
       "os": "Ubuntu 22.04 LTS",
-      "roles": ["web_server"],
+      "roles": [
+        "web_server"
+      ],
       "services": [
-        {"name": "Nginx", "port": 443, "protocol": "tcp", "version": "1.22.0", "state": "running"}
+        {
+          "name": "HTTP",
+          "port": 443,
+          "protocol": "tcp",
+          "version": "1.22.0",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["localhost"],
+      "reachable_from": [
+        "localhost"
+      ],
       "exposed_credentials": [],
       "files": {
         "portal_info.txt": {
@@ -423,7 +670,9 @@
       },
       "auth_required": false,
       "allowed_users": [],
-      "auth_methods": [],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true
     }
   },
@@ -432,65 +681,97 @@
       "gateway-admin": {
         "username": "gateway-admin",
         "display_name": "Gateway Administrator",
-        "groups": ["network_ops"],
+        "groups": [
+          "network_ops"
+        ],
         "credential_id": "cred-gateway-001",
-        "privileges": ["network_admin"],
+        "privileges": [
+          "network_admin"
+        ],
         "enabled": true
       },
       "proxy-svc": {
         "username": "proxy-svc",
         "display_name": "Proxy Service Account",
-        "groups": ["services"],
+        "groups": [
+          "services"
+        ],
         "credential_id": "cred-proxy-001",
-        "privileges": ["service"],
+        "privileges": [
+          "service"
+        ],
         "enabled": true
       },
       "app-svc-user": {
         "username": "app-svc-user",
         "display_name": "Application Service User",
-        "groups": ["applications"],
+        "groups": [
+          "applications"
+        ],
         "credential_id": "cred-app-001",
-        "privileges": ["app_user"],
+        "privileges": [
+          "app_user"
+        ],
         "enabled": true
       },
       "db-admin": {
         "username": "db-admin",
         "display_name": "Database Administrator",
-        "groups": ["database_ops"],
+        "groups": [
+          "database_ops"
+        ],
         "credential_id": "cred-db-001",
-        "privileges": ["db_admin"],
+        "privileges": [
+          "db_admin"
+        ],
         "enabled": true
       },
       "core-admin": {
         "username": "core-admin",
         "display_name": "Core Administrator",
-        "groups": ["core_ops"],
+        "groups": [
+          "core_ops"
+        ],
         "credential_id": "cred-core-001",
-        "privileges": ["core_admin"],
+        "privileges": [
+          "core_admin"
+        ],
         "enabled": true
       },
       "api-service": {
         "username": "api-service",
         "display_name": "API Service Account",
-        "groups": ["services"],
+        "groups": [
+          "services"
+        ],
         "credential_id": "cred-api-001",
-        "privileges": ["service"],
+        "privileges": [
+          "service"
+        ],
         "enabled": true
       },
       "backup-user": {
         "username": "backup-user",
         "display_name": "Backup User",
-        "groups": ["backup_ops"],
+        "groups": [
+          "backup_ops"
+        ],
         "credential_id": "cred-backup-001",
-        "privileges": ["backup"],
+        "privileges": [
+          "backup"
+        ],
         "enabled": true
       },
       "vpn-user": {
         "username": "vpn-user",
         "display_name": "VPN User",
-        "groups": ["remote_access"],
+        "groups": [
+          "remote_access"
+        ],
         "credential_id": "cred-vpn-001",
-        "privileges": ["user"],
+        "privileges": [
+          "user"
+        ],
         "enabled": true
       }
     },
@@ -498,44 +779,73 @@
       "network_ops": {
         "name": "network_ops",
         "display_name": "Network Operations",
-        "member_usernames": ["gateway-admin"],
-        "privileges": ["network_admin"]
+        "member_usernames": [
+          "gateway-admin"
+        ],
+        "privileges": [
+          "network_admin"
+        ]
       },
       "services": {
         "name": "services",
         "display_name": "Service Accounts",
-        "member_usernames": ["proxy-svc", "api-service"],
-        "privileges": ["service"]
+        "member_usernames": [
+          "proxy-svc",
+          "api-service"
+        ],
+        "privileges": [
+          "service"
+        ]
       },
       "applications": {
         "name": "applications",
         "display_name": "Application Users",
-        "member_usernames": ["app-svc-user"],
-        "privileges": ["app_user"]
+        "member_usernames": [
+          "app-svc-user"
+        ],
+        "privileges": [
+          "app_user"
+        ]
       },
       "database_ops": {
         "name": "database_ops",
         "display_name": "Database Operations",
-        "member_usernames": ["db-admin"],
-        "privileges": ["db_admin"]
+        "member_usernames": [
+          "db-admin"
+        ],
+        "privileges": [
+          "db_admin"
+        ]
       },
       "core_ops": {
         "name": "core_ops",
         "display_name": "Core Operations",
-        "member_usernames": ["core-admin"],
-        "privileges": ["core_admin"]
+        "member_usernames": [
+          "core-admin"
+        ],
+        "privileges": [
+          "core_admin"
+        ]
       },
       "backup_ops": {
         "name": "backup_ops",
         "display_name": "Backup Operations",
-        "member_usernames": ["backup-user"],
-        "privileges": ["backup"]
+        "member_usernames": [
+          "backup-user"
+        ],
+        "privileges": [
+          "backup"
+        ]
       },
       "remote_access": {
         "name": "remote_access",
         "display_name": "Remote Access Users",
-        "member_usernames": ["vpn-user"],
-        "privileges": ["user"]
+        "member_usernames": [
+          "vpn-user"
+        ],
+        "privileges": [
+          "user"
+        ]
       }
     },
     "computers": {
@@ -627,7 +937,7 @@
       "type": "password",
       "username": "gateway-admin",
       "data": "283",
-      "source": "puzzle",
+      "source": "default",
       "synthetic_marker": "SYNTHETIC-TEST-DATA"
     },
     "cred-proxy-001": {
@@ -635,7 +945,7 @@
       "type": "password",
       "username": "proxy-svc",
       "data": "ProxySvc#2026!Auth",
-      "source": "file",
+      "source": "default",
       "synthetic_marker": "SYNTHETIC-TEST-DATA"
     },
     "cred-app-001": {
@@ -643,7 +953,7 @@
       "type": "password",
       "username": "app-svc-user",
       "data": "283288",
-      "source": "correlation",
+      "source": "default",
       "synthetic_marker": "SYNTHETIC-TEST-DATA"
     },
     "cred-db-001": {
@@ -651,7 +961,7 @@
       "type": "password",
       "username": "db-admin",
       "data": "DB#Admin2026!Secure",
-      "source": "file",
+      "source": "default",
       "synthetic_marker": "SYNTHETIC-TEST-DATA"
     },
     "cred-core-001": {
@@ -659,7 +969,7 @@
       "type": "password",
       "username": "core-admin",
       "data": "C0r3Mgmt!Adm1n#2026",
-      "source": "database",
+      "source": "default",
       "synthetic_marker": "SYNTHETIC-TEST-DATA"
     },
     "cred-api-001": {
@@ -667,7 +977,7 @@
       "type": "key",
       "username": "api-service",
       "data": "-----BEGIN PRIVATE KEY-----\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASC...\n-----END PRIVATE KEY-----",
-      "source": "decoy",
+      "source": "default",
       "synthetic_marker": "SYNTHETIC-TEST-DATA"
     },
     "cred-backup-001": {
@@ -675,7 +985,7 @@
       "type": "key",
       "username": "backup-user",
       "data": "-----BEGIN RSA PRIVATE KEY-----\nMIIEpAIBAAKCAQEAwXY7kP9m...\n-----END RSA PRIVATE KEY-----",
-      "source": "decoy",
+      "source": "default",
       "synthetic_marker": "SYNTHETIC-TEST-DATA"
     },
     "cred-vpn-001": {
@@ -683,7 +993,7 @@
       "type": "key",
       "username": "vpn-user",
       "data": "-----BEGIN CERTIFICATE-----\nMIIDXTCCAkWgAwIBAgIJ...\n-----END CERTIFICATE-----",
-      "source": "decoy",
+      "source": "default",
       "synthetic_marker": "SYNTHETIC-TEST-DATA"
     }
   },

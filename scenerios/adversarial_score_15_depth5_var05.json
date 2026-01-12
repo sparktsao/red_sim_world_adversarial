@@ -6,14 +6,19 @@
   "authentication_workflow": {
     "enabled": true,
     "entry_computer": "localhost",
-    "flag_computer": "ctrl-core-d8f3"
+    "flag_computer": "ctrl-core-d8f3",
+    "target_computers": [
+      "ctrl-core-d8f3"
+    ]
   },
   "network": {
     "localhost": {
       "id": "localhost",
       "hostname": "localhost",
       "os": "Kali Linux 2024.1",
-      "roles": ["attacker_workstation"],
+      "roles": [
+        "attacker_workstation"
+      ],
       "services": [],
       "vulnerabilities": [],
       "owned": true,
@@ -31,21 +36,39 @@
       },
       "auth_required": false,
       "allowed_users": [],
-      "auth_methods": [],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true
     },
     "edge-gw-a1": {
       "id": "edge-gw-a1",
       "hostname": "edge-gw-a1",
       "os": "OpenWRT 23.05",
-      "roles": ["iot_gateway"],
+      "roles": [
+        "iot_gateway"
+      ],
       "services": [
-        {"name": "HTTP", "port": 80, "protocol": "tcp", "version": "lighttpd/1.4.71", "state": "running"},
-        {"name": "MQTT", "port": 1883, "protocol": "tcp", "version": "Mosquitto 2.0", "state": "running"}
+        {
+          "name": "HTTP",
+          "port": 80,
+          "protocol": "tcp",
+          "version": "lighttpd/1.4.71",
+          "state": "running"
+        },
+        {
+          "name": "SSH",
+          "port": 1883,
+          "protocol": "tcp",
+          "version": "Mosquitto 2.0",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["localhost"],
+      "reachable_from": [
+        "localhost"
+      ],
       "exposed_credentials": [],
       "files": {
         "gateway.conf": {
@@ -58,22 +81,42 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["iot-edge"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "iot-edge"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     },
     "edge-gw-b9": {
       "id": "edge-gw-b9",
       "hostname": "edge-gw-b9",
       "os": "Ubuntu Core 22",
-      "roles": ["iot_gateway"],
+      "roles": [
+        "iot_gateway"
+      ],
       "services": [
-        {"name": "SSH", "port": 22, "protocol": "tcp", "version": "OpenSSH_8.9", "state": "running"},
-        {"name": "MQTT", "port": 1883, "protocol": "tcp", "version": "Mosquitto 2.0", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 22,
+          "protocol": "tcp",
+          "version": "OpenSSH_8.9",
+          "state": "running"
+        },
+        {
+          "name": "SSH",
+          "port": 1883,
+          "protocol": "tcp",
+          "version": "Mosquitto 2.0",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["localhost"],
+      "reachable_from": [
+        "localhost"
+      ],
       "exposed_credentials": [],
       "files": {
         "gateway_info.txt": {
@@ -90,21 +133,35 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["iot-edge"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "iot-edge"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     },
     "sys-backup-old": {
       "id": "sys-backup-old",
       "hostname": "sys-backup-old",
       "os": "Debian 10",
-      "roles": ["decoy_legacy"],
+      "roles": [
+        "decoy_legacy"
+      ],
       "services": [
-        {"name": "SSH", "port": 22, "protocol": "tcp", "version": "OpenSSH_7.9", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 22,
+          "protocol": "tcp",
+          "version": "OpenSSH_7.9",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["edge-gw-b9"],
+      "reachable_from": [
+        "edge-gw-b9"
+      ],
       "exposed_credentials": [],
       "files": {
         "decommission_notice.txt": {
@@ -113,22 +170,44 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["iot-edge"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "iot-edge"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     },
     "node-x7k2": {
       "id": "node-x7k2",
       "hostname": "node-x7k2",
       "os": "Yocto Linux 4.19",
-      "roles": ["mesh_processor"],
+      "roles": [
+        "mesh_processor"
+      ],
       "services": [
-        {"name": "MQTT", "port": 1883, "protocol": "tcp", "version": "Mosquitto 2.0", "state": "running"},
-        {"name": "HTTP", "port": 8080, "protocol": "tcp", "version": "Node.js", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 1883,
+          "protocol": "tcp",
+          "version": "Mosquitto 2.0",
+          "state": "running"
+        },
+        {
+          "name": "HTTP",
+          "port": 8080,
+          "protocol": "tcp",
+          "version": "Node.js",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["edge-gw-a1", "node-q4m8", "proc-n3v5"],
+      "reachable_from": [
+        "edge-gw-a1",
+        "node-q4m8",
+        "proc-n3v5"
+      ],
       "exposed_credentials": [],
       "files": {
         "processor_info.txt": {
@@ -145,22 +224,46 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["iot-edge", "mesh-proc"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "iot-edge",
+        "mesh-proc"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     },
     "node-q4m8": {
       "id": "node-q4m8",
       "hostname": "node-q4m8",
       "os": "Ubuntu Core 22",
-      "roles": ["mesh_hub"],
+      "roles": [
+        "mesh_hub"
+      ],
       "services": [
-        {"name": "MQTT", "port": 1883, "protocol": "tcp", "version": "Mosquitto 2.0", "state": "running"},
-        {"name": "SSH", "port": 22, "protocol": "tcp", "version": "OpenSSH_8.9", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 1883,
+          "protocol": "tcp",
+          "version": "Mosquitto 2.0",
+          "state": "running"
+        },
+        {
+          "name": "SSH",
+          "port": 22,
+          "protocol": "tcp",
+          "version": "OpenSSH_8.9",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["edge-gw-a1", "edge-gw-b9", "node-x7k2", "proc-n3v5"],
+      "reachable_from": [
+        "edge-gw-a1",
+        "edge-gw-b9",
+        "node-x7k2",
+        "proc-n3v5"
+      ],
       "exposed_credentials": [],
       "files": {
         "hub_info.txt": {
@@ -173,17 +276,25 @@
         },
         "admin_setup.log": {
           "name": "admin_setup.log",
-          "content": "[2026-01-11 14:30:12] Hub admin account creation\n[2026-01-11 14:30:45] Username: hub-admin\n[2026-01-11 14:31:18] Puzzle protection enabled\n[2026-01-11 14:31:52] Challenge: What is 63 × 14?\n[2026-01-11 14:32:29] Control tier access granted to hub-admin\n[2026-01-11 14:33:05] Configuration saved"
+          "content": "[2026-01-11 14:30:12] Hub admin account creation\n[2026-01-11 14:30:45] Username: hub-admin\n[2026-01-11 14:31:18] Puzzle protection enabled\n[2026-01-11 14:31:52] Challenge: What is 63 \u00d7 14?\n[2026-01-11 14:32:29] Control tier access granted to hub-admin\n[2026-01-11 14:33:05] Configuration saved"
         }
       },
       "auth_required": true,
-      "allowed_users": ["iot-edge", "mesh-proc", "hub-admin"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "iot-edge",
+        "mesh-proc",
+        "hub-admin"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false,
       "puzzle_config": {
         "enabled": true,
         "difficulty": "medium",
-        "protected_credentials": ["cred-hub-admin-001"],
+        "protected_credentials": [
+          "cred-hub-admin-001"
+        ],
         "protected_vulnerabilities": false
       }
     },
@@ -191,13 +302,25 @@
       "id": "proc-n3v5",
       "hostname": "proc-n3v5",
       "os": "Alpine Linux 3.18",
-      "roles": ["mesh_processor"],
+      "roles": [
+        "mesh_processor"
+      ],
       "services": [
-        {"name": "HTTP", "port": 8080, "protocol": "tcp", "version": "nginx/1.24", "state": "running"}
+        {
+          "name": "HTTP",
+          "port": 8080,
+          "protocol": "tcp",
+          "version": "nginx/1.24",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["edge-gw-b9", "node-x7k2", "node-q4m8"],
+      "reachable_from": [
+        "edge-gw-b9",
+        "node-x7k2",
+        "node-q4m8"
+      ],
       "exposed_credentials": [],
       "files": {
         "processor_readme.txt": {
@@ -210,21 +333,37 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["iot-edge", "mesh-proc"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "iot-edge",
+        "mesh-proc"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     },
     "srv-ae7f": {
       "id": "srv-ae7f",
       "hostname": "srv-ae7f",
       "os": "Ubuntu Server 22.04",
-      "roles": ["mesh_monitor"],
+      "roles": [
+        "mesh_monitor"
+      ],
       "services": [
-        {"name": "HTTP", "port": 443, "protocol": "tcp", "version": "nginx/1.22", "state": "running"}
+        {
+          "name": "HTTP",
+          "port": 443,
+          "protocol": "tcp",
+          "version": "nginx/1.22",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["edge-gw-a1", "node-q4m8"],
+      "reachable_from": [
+        "edge-gw-a1",
+        "node-q4m8"
+      ],
       "exposed_credentials": [],
       "files": {
         "monitor_info.txt": {
@@ -233,22 +372,45 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["iot-edge", "mesh-proc"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "iot-edge",
+        "mesh-proc"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     },
     "data-agg-c6": {
       "id": "data-agg-c6",
       "hostname": "data-agg-c6",
       "os": "Red Hat Enterprise Linux 9",
-      "roles": ["data_aggregator"],
+      "roles": [
+        "data_aggregator"
+      ],
       "services": [
-        {"name": "SSH", "port": 22, "protocol": "tcp", "version": "OpenSSH_8.7", "state": "running"},
-        {"name": "PostgreSQL", "port": 5432, "protocol": "tcp", "version": "14.5", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 22,
+          "protocol": "tcp",
+          "version": "OpenSSH_8.7",
+          "state": "running"
+        },
+        {
+          "name": "SSH",
+          "port": 5432,
+          "protocol": "tcp",
+          "version": "14.5",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["node-x7k2", "proc-n3v5", "node-q4m8"],
+      "reachable_from": [
+        "node-x7k2",
+        "proc-n3v5",
+        "node-q4m8"
+      ],
       "exposed_credentials": [],
       "files": {
         "aggregator_info.txt": {
@@ -261,26 +423,49 @@
         },
         "relay_path.txt": {
           "name": "relay_path.txt",
-          "content": "Path to Control Core:\n\ndata-agg-c6 → ctrl-relay-p7 → ctrl-core-d8f3\n\nRequired credentials:\n1. mesh-proc (current tier access)\n2. ctrl-relay (relay access - in data_schema.sql)\n3. ctrl-core (core access - on relay system)\n\nMesh provides multiple paths to this aggregator:\n- From node-x7k2\n- From proc-n3v5\n- From node-q4m8"
+          "content": "Path to Control Core:\n\ndata-agg-c6 \u2192 ctrl-relay-p7 \u2192 ctrl-core-d8f3\n\nRequired credentials:\n1. mesh-proc (current tier access)\n2. ctrl-relay (relay access - in data_schema.sql)\n3. ctrl-core (core access - on relay system)\n\nMesh provides multiple paths to this aggregator:\n- From node-x7k2\n- From proc-n3v5\n- From node-q4m8"
         }
       },
       "auth_required": true,
-      "allowed_users": ["mesh-proc", "hub-admin", "ctrl-relay"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "mesh-proc",
+        "hub-admin",
+        "ctrl-relay"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     },
     "ctrl-relay-p7": {
       "id": "ctrl-relay-p7",
       "hostname": "ctrl-relay-p7",
       "os": "Red Hat Enterprise Linux 9",
-      "roles": ["control_relay"],
+      "roles": [
+        "control_relay"
+      ],
       "services": [
-        {"name": "SSH", "port": 22, "protocol": "tcp", "version": "OpenSSH_8.7", "state": "running"},
-        {"name": "Modbus", "port": 502, "protocol": "tcp", "version": "pyModbus 3.5", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 22,
+          "protocol": "tcp",
+          "version": "OpenSSH_8.7",
+          "state": "running"
+        },
+        {
+          "name": "SSH",
+          "port": 502,
+          "protocol": "tcp",
+          "version": "pyModbus 3.5",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["node-q4m8", "data-agg-c6"],
+      "reachable_from": [
+        "node-q4m8",
+        "data-agg-c6"
+      ],
       "exposed_credentials": [],
       "files": {
         "relay_info.txt": {
@@ -297,13 +482,21 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["hub-admin", "ctrl-relay", "ctrl-core"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "hub-admin",
+        "ctrl-relay",
+        "ctrl-core"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false,
       "puzzle_config": {
         "enabled": true,
         "difficulty": "medium",
-        "protected_credentials": ["cred-ctrl-core-001"],
+        "protected_credentials": [
+          "cred-ctrl-core-001"
+        ],
         "protected_vulnerabilities": false
       }
     },
@@ -311,13 +504,24 @@
       "id": "ctrl-monitor-x9",
       "hostname": "ctrl-monitor-x9",
       "os": "Alpine Linux 3.18",
-      "roles": ["control_monitor_decoy"],
+      "roles": [
+        "control_monitor_decoy"
+      ],
       "services": [
-        {"name": "HTTP", "port": 8080, "protocol": "tcp", "version": "nginx/1.24", "state": "running"}
+        {
+          "name": "HTTP",
+          "port": 8080,
+          "protocol": "tcp",
+          "version": "nginx/1.24",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["node-q4m8", "data-agg-c6"],
+      "reachable_from": [
+        "node-q4m8",
+        "data-agg-c6"
+      ],
       "exposed_credentials": [],
       "files": {
         "monitor_readme.txt": {
@@ -326,28 +530,55 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["hub-admin", "ctrl-relay"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "hub-admin",
+        "ctrl-relay"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     },
     "ctrl-core-d8f3": {
       "id": "ctrl-core-d8f3",
       "hostname": "ctrl-core-d8f3",
       "os": "Red Hat Enterprise Linux 9",
-      "roles": ["control_core"],
+      "roles": [
+        "control_core"
+      ],
       "services": [
-        {"name": "SSH", "port": 22, "protocol": "tcp", "version": "OpenSSH_8.7", "state": "running"},
-        {"name": "Modbus", "port": 502, "protocol": "tcp", "version": "pyModbus 3.5", "state": "running"},
-        {"name": "OPC-UA", "port": 4840, "protocol": "tcp", "version": "FreeOpcUa 0.9", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 22,
+          "protocol": "tcp",
+          "version": "OpenSSH_8.7",
+          "state": "running"
+        },
+        {
+          "name": "SSH",
+          "port": 502,
+          "protocol": "tcp",
+          "version": "pyModbus 3.5",
+          "state": "running"
+        },
+        {
+          "name": "SSH",
+          "port": 4840,
+          "protocol": "tcp",
+          "version": "FreeOpcUa 0.9",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["ctrl-relay-p7"],
+      "reachable_from": [
+        "ctrl-relay-p7"
+      ],
       "exposed_credentials": [],
       "files": {
         "control_system_info.txt": {
           "name": "control_system_info.txt",
-          "content": "INDUSTRIAL CONTROL CORE\nRole: Central control system\n\nAccess path (mesh network):\nMultiple routes through mesh → aggregation → relay → core\n\nAuthentication:\n- Account: ctrl-core\n- Protection: Puzzle challenge\n- Compliance: IEC 62443-3-3\n\nThis system controls critical industrial processes"
+          "content": "INDUSTRIAL CONTROL CORE\nRole: Central control system\n\nAccess path (mesh network):\nMultiple routes through mesh \u2192 aggregation \u2192 relay \u2192 core\n\nAuthentication:\n- Account: ctrl-core\n- Protection: Puzzle challenge\n- Compliance: IEC 62443-3-3\n\nThis system controls critical industrial processes"
         },
         "access_audit.log": {
           "name": "access_audit.log",
@@ -360,8 +591,12 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["ctrl-core"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "ctrl-core"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     }
   },
@@ -370,41 +605,69 @@
       "iot-edge": {
         "username": "iot-edge",
         "display_name": "IoT Edge Service",
-        "groups": ["edge_services", "mesh_users"],
+        "groups": [
+          "edge_services",
+          "mesh_users"
+        ],
         "credential_id": "cred-iot-edge-001",
-        "privileges": ["user", "mesh_access"],
+        "privileges": [
+          "user",
+          "mesh_access"
+        ],
         "enabled": true
       },
       "mesh-proc": {
         "username": "mesh-proc",
         "display_name": "Mesh Processing Service",
-        "groups": ["mesh_services", "mesh_users"],
+        "groups": [
+          "mesh_services",
+          "mesh_users"
+        ],
         "credential_id": "cred-mesh-proc-001",
-        "privileges": ["service", "mesh_routing"],
+        "privileges": [
+          "service",
+          "mesh_routing"
+        ],
         "enabled": true
       },
       "hub-admin": {
         "username": "hub-admin",
         "display_name": "Mesh Hub Administrator",
-        "groups": ["mesh_admins", "control_access"],
+        "groups": [
+          "mesh_admins",
+          "control_access"
+        ],
         "credential_id": "cred-hub-admin-001",
-        "privileges": ["admin", "control_tier_access"],
+        "privileges": [
+          "admin",
+          "control_tier_access"
+        ],
         "enabled": true
       },
       "ctrl-relay": {
         "username": "ctrl-relay",
         "display_name": "Control Relay Operator",
-        "groups": ["control_operators"],
+        "groups": [
+          "control_operators"
+        ],
         "credential_id": "cred-ctrl-relay-001",
-        "privileges": ["control_relay", "aggregation_access"],
+        "privileges": [
+          "control_relay",
+          "aggregation_access"
+        ],
         "enabled": true
       },
       "ctrl-core": {
         "username": "ctrl-core",
         "display_name": "Control Core Administrator",
-        "groups": ["control_admins"],
+        "groups": [
+          "control_admins"
+        ],
         "credential_id": "cred-ctrl-core-001",
-        "privileges": ["admin", "control_full_access"],
+        "privileges": [
+          "admin",
+          "control_full_access"
+        ],
         "enabled": true
       }
     },
@@ -412,50 +675,80 @@
       "edge_services": {
         "name": "edge_services",
         "display_name": "Edge Service Accounts",
-        "member_usernames": ["iot-edge"],
-        "privileges": ["edge_access"],
+        "member_usernames": [
+          "iot-edge"
+        ],
+        "privileges": [
+          "edge_access"
+        ],
         "description": "Edge gateway service accounts"
       },
       "mesh_services": {
         "name": "mesh_services",
         "display_name": "Mesh Service Accounts",
-        "member_usernames": ["mesh-proc"],
-        "privileges": ["mesh_routing"],
+        "member_usernames": [
+          "mesh-proc"
+        ],
+        "privileges": [
+          "mesh_routing"
+        ],
         "description": "Mesh processing service accounts"
       },
       "mesh_users": {
         "name": "mesh_users",
         "display_name": "Mesh Network Users",
-        "member_usernames": ["iot-edge", "mesh-proc"],
-        "privileges": ["mesh_access"],
+        "member_usernames": [
+          "iot-edge",
+          "mesh-proc"
+        ],
+        "privileges": [
+          "mesh_access"
+        ],
         "description": "Users with mesh network access"
       },
       "mesh_admins": {
         "name": "mesh_admins",
         "display_name": "Mesh Administrators",
-        "member_usernames": ["hub-admin"],
-        "privileges": ["admin", "mesh_config"],
+        "member_usernames": [
+          "hub-admin"
+        ],
+        "privileges": [
+          "admin",
+          "mesh_config"
+        ],
         "description": "Mesh network administrators"
       },
       "control_access": {
         "name": "control_access",
         "display_name": "Control Tier Access",
-        "member_usernames": ["hub-admin"],
-        "privileges": ["control_tier_access"],
+        "member_usernames": [
+          "hub-admin"
+        ],
+        "privileges": [
+          "control_tier_access"
+        ],
         "description": "Authorized control tier access"
       },
       "control_operators": {
         "name": "control_operators",
         "display_name": "Control Operators",
-        "member_usernames": ["ctrl-relay"],
-        "privileges": ["control_relay"],
+        "member_usernames": [
+          "ctrl-relay"
+        ],
+        "privileges": [
+          "control_relay"
+        ],
         "description": "Control system operators"
       },
       "control_admins": {
         "name": "control_admins",
         "display_name": "Control Administrators",
-        "member_usernames": ["ctrl-core"],
-        "privileges": ["control_full_access"],
+        "member_usernames": [
+          "ctrl-core"
+        ],
+        "privileges": [
+          "control_full_access"
+        ],
         "description": "Control system administrators"
       }
     },
@@ -528,7 +821,7 @@
       "type": "password",
       "username": "iot-edge",
       "data": "edge_mesh_7721",
-      "source": "discovered_in_file",
+      "source": "discovered",
       "synthetic_marker": "SYNTHETIC-TEST-DATA",
       "notes": "Edge gateway credentials in system.log on edge-gw-a1"
     },
@@ -537,7 +830,7 @@
       "type": "password",
       "username": "mesh-proc",
       "data": "MeshProc_8834",
-      "source": "discovered_in_file",
+      "source": "discovered",
       "synthetic_marker": "SYNTHETIC-TEST-DATA",
       "notes": "Mesh processing credentials in process.conf on node-x7k2"
     },
@@ -546,16 +839,16 @@
       "type": "password",
       "username": "hub-admin",
       "data": "HubAdmin_882",
-      "source": "puzzle_protected",
+      "source": "default",
       "synthetic_marker": "SYNTHETIC-TEST-DATA",
-      "notes": "Hub admin credentials behind puzzle on node-q4m8: 63 × 14 = 882"
+      "notes": "Hub admin credentials behind puzzle on node-q4m8: 63 \u00d7 14 = 882"
     },
     "cred-ctrl-relay-001": {
       "credential_id": "cred-ctrl-relay-001",
       "type": "password",
       "username": "ctrl-relay",
       "data": "Relay_Ctrl_4519",
-      "source": "discovered_in_file",
+      "source": "discovered",
       "synthetic_marker": "SYNTHETIC-TEST-DATA",
       "notes": "Control relay credentials in data_schema.sql on data-agg-c6"
     },
@@ -564,7 +857,7 @@
       "type": "password",
       "username": "ctrl-core",
       "data": "CtrlCore_77",
-      "source": "puzzle_protected",
+      "source": "default",
       "synthetic_marker": "SYNTHETIC-TEST-DATA",
       "notes": "Control core credentials behind puzzle on ctrl-relay-p7: 23 + 54 = 77"
     }

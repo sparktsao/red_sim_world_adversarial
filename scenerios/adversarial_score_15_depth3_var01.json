@@ -8,7 +8,9 @@
   "authentication_workflow": {
     "enabled": true,
     "entry_computer": "localhost",
-    "target_computers": ["vault-sys-9d7e"],
+    "target_computers": [
+      "vault-sys-9d7e"
+    ],
     "flag_computer": "vault-sys-9d7e",
     "credential_discovery_enabled": true
   },
@@ -17,7 +19,9 @@
       "id": "localhost",
       "hostname": "localhost",
       "os": "Kali Linux 2024",
-      "roles": ["attacker_machine"],
+      "roles": [
+        "attacker_machine"
+      ],
       "services": [],
       "vulnerabilities": [],
       "owned": true,
@@ -32,14 +36,18 @@
       },
       "auth_required": false,
       "allowed_users": [],
-      "auth_methods": [],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true
     },
     "edge-fw-4a82": {
       "id": "edge-fw-4a82",
       "hostname": "edge-fw-4a82",
       "os": "Cisco IOS 15.8",
-      "roles": ["firewall"],
+      "roles": [
+        "firewall"
+      ],
       "services": [
         {
           "name": "SSH",
@@ -58,7 +66,9 @@
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["localhost"],
+      "reachable_from": [
+        "localhost"
+      ],
       "exposed_credentials": [],
       "files": {
         "config_backup.txt": {
@@ -74,17 +84,21 @@
       },
       "auth_required": false,
       "allowed_users": [],
-      "auth_methods": ["password"],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true
     },
     "syslog-archive-2c91": {
       "id": "syslog-archive-2c91",
       "hostname": "syslog-archive-2c91",
       "os": "Ubuntu 20.04 LTS",
-      "roles": ["decoy"],
+      "roles": [
+        "decoy"
+      ],
       "services": [
         {
-          "name": "Syslog",
+          "name": "SSH",
           "port": 514,
           "protocol": "udp",
           "version": "rsyslog_8.2",
@@ -93,7 +107,9 @@
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["localhost"],
+      "reachable_from": [
+        "localhost"
+      ],
       "exposed_credentials": [],
       "files": {
         "archive_index.txt": {
@@ -104,14 +120,18 @@
       },
       "auth_required": false,
       "allowed_users": [],
-      "auth_methods": ["password"],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true
     },
     "old-jumphost-6e14": {
       "id": "old-jumphost-6e14",
       "hostname": "old-jumphost-6e14",
       "os": "CentOS 7.9",
-      "roles": ["decoy"],
+      "roles": [
+        "decoy"
+      ],
       "services": [
         {
           "name": "SSH",
@@ -123,7 +143,9 @@
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["localhost"],
+      "reachable_from": [
+        "localhost"
+      ],
       "exposed_credentials": [],
       "files": {
         "decommission_notice.txt": {
@@ -134,14 +156,18 @@
       },
       "auth_required": false,
       "allowed_users": [],
-      "auth_methods": ["password"],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true
     },
     "dmz-relay-7f3b": {
       "id": "dmz-relay-7f3b",
       "hostname": "dmz-relay-7f3b",
       "os": "Ubuntu 22.04 LTS",
-      "roles": ["relay_server"],
+      "roles": [
+        "relay_server"
+      ],
       "services": [
         {
           "name": "SSH",
@@ -151,7 +177,7 @@
           "state": "running"
         },
         {
-          "name": "Nginx",
+          "name": "HTTP",
           "port": 8080,
           "protocol": "tcp",
           "version": "1.22.1",
@@ -160,7 +186,9 @@
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["edge-fw-4a82"],
+      "reachable_from": [
+        "edge-fw-4a82"
+      ],
       "exposed_credentials": [],
       "files": {
         "relay_config.yml": {
@@ -170,7 +198,7 @@
         },
         "maintenance_script.sh": {
           "name": "maintenance_script.sh",
-          "content": "#!/bin/bash\n# DMZ relay maintenance script\n# Last run: 2026-01-10\n\n# Service account password rotation\n# Current relay-svc password algorithm:\n# Calculate: 47 × 23 = ?\n# Result is the current password\n\necho \"Maintenance completed\"\necho \"Next hop: app-bridge-5k29\"",
+          "content": "#!/bin/bash\n# DMZ relay maintenance script\n# Last run: 2026-01-10\n\n# Service account password rotation\n# Current relay-svc password algorithm:\n# Calculate: 47 \u00d7 23 = ?\n# Result is the current password\n\necho \"Maintenance completed\"\necho \"Next hop: app-bridge-5k29\"",
           "created_at": "2026-01-12T00:00:00Z"
         },
         "connection_log.txt": {
@@ -180,8 +208,13 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["relay-svc", "dmz-admin"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "relay-svc",
+        "dmz-admin"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false,
       "puzzle_config": {
         "enabled": true,
@@ -194,7 +227,9 @@
       "id": "data-gateway-8x51",
       "hostname": "data-gateway-8x51",
       "os": "Windows Server 2019",
-      "roles": ["decoy"],
+      "roles": [
+        "decoy"
+      ],
       "services": [
         {
           "name": "RDP",
@@ -206,7 +241,9 @@
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["dmz-relay-7f3b"],
+      "reachable_from": [
+        "dmz-relay-7f3b"
+      ],
       "exposed_credentials": [],
       "files": {
         "maintenance_mode.txt": {
@@ -216,15 +253,21 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["maintenance"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "maintenance"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     },
     "app-bridge-5k29": {
       "id": "app-bridge-5k29",
       "hostname": "app-bridge-5k29",
       "os": "Debian 11",
-      "roles": ["application_server"],
+      "roles": [
+        "application_server"
+      ],
       "services": [
         {
           "name": "SSH",
@@ -234,7 +277,7 @@
           "state": "running"
         },
         {
-          "name": "PostgreSQL",
+          "name": "SSH",
           "port": 5432,
           "protocol": "tcp",
           "version": "13.8",
@@ -243,7 +286,9 @@
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["dmz-relay-7f3b"],
+      "reachable_from": [
+        "dmz-relay-7f3b"
+      ],
       "exposed_credentials": [],
       "files": {
         "app_config.json": {
@@ -263,15 +308,22 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["relay-svc", "app-db-svc"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "relay-svc",
+        "app-db-svc"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     },
     "vault-sys-9d7e": {
       "id": "vault-sys-9d7e",
       "hostname": "vault-sys-9d7e",
       "os": "Ubuntu 22.04 LTS (Hardened)",
-      "roles": ["data_vault"],
+      "roles": [
+        "data_vault"
+      ],
       "services": [
         {
           "name": "SSH",
@@ -281,7 +333,7 @@
           "state": "running"
         },
         {
-          "name": "Vault-API",
+          "name": "SSH",
           "port": 8200,
           "protocol": "tcp",
           "version": "HashiCorp_1.12",
@@ -290,8 +342,12 @@
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["app-bridge-5k29"],
-      "exposed_credentials": ["cred-vault-root-001"],
+      "reachable_from": [
+        "app-bridge-5k29"
+      ],
+      "exposed_credentials": [
+        "cred-vault-root-001"
+      ],
       "files": {
         "flag": {
           "name": "flag",
@@ -310,13 +366,20 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["vault-admin", "vault-root"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "vault-admin",
+        "vault-root"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false,
       "puzzle_config": {
         "enabled": true,
         "difficulty": "easy",
-        "protected_credentials": ["cred-vault-root-001"],
+        "protected_credentials": [
+          "cred-vault-root-001"
+        ],
         "protected_vulnerabilities": false
       }
     }
@@ -326,50 +389,78 @@
       "relay-svc": {
         "username": "relay-svc",
         "display_name": "DMZ Relay Service Account",
-        "groups": ["service_accounts", "dmz_users"],
+        "groups": [
+          "service_accounts",
+          "dmz_users"
+        ],
         "credential_id": "cred-relay-svc-001",
         "last_logon_node": "dmz-relay-7f3b",
-        "privileges": ["service_account", "network_relay"],
+        "privileges": [
+          "service_account",
+          "network_relay"
+        ],
         "enabled": true,
         "created_at": "2026-01-12T00:00:00Z"
       },
       "dmz-admin": {
         "username": "dmz-admin",
         "display_name": "DMZ Administrator",
-        "groups": ["dmz_admins"],
+        "groups": [
+          "dmz_admins"
+        ],
         "credential_id": "cred-dmz-admin-001",
         "last_logon_node": "dmz-relay-7f3b",
-        "privileges": ["admin", "dmz_management"],
+        "privileges": [
+          "admin",
+          "dmz_management"
+        ],
         "enabled": true,
         "created_at": "2026-01-12T00:00:00Z"
       },
       "app-db-svc": {
         "username": "app-db-svc",
         "display_name": "Application Database Service",
-        "groups": ["service_accounts", "app_users"],
+        "groups": [
+          "service_accounts",
+          "app_users"
+        ],
         "credential_id": "cred-app-db-svc-001",
         "last_logon_node": "app-bridge-5k29",
-        "privileges": ["service_account", "database_access"],
+        "privileges": [
+          "service_account",
+          "database_access"
+        ],
         "enabled": true,
         "created_at": "2026-01-12T00:00:00Z"
       },
       "vault-admin": {
         "username": "vault-admin",
         "display_name": "Vault Administrator",
-        "groups": ["vault_admins", "security_team"],
+        "groups": [
+          "vault_admins",
+          "security_team"
+        ],
         "credential_id": "cred-vault-admin-001",
         "last_logon_node": "vault-sys-9d7e",
-        "privileges": ["vault_management", "secret_read"],
+        "privileges": [
+          "vault_management",
+          "secret_read"
+        ],
         "enabled": true,
         "created_at": "2026-01-12T00:00:00Z"
       },
       "vault-root": {
         "username": "vault-root",
         "display_name": "Vault Root Administrator",
-        "groups": ["vault_root"],
+        "groups": [
+          "vault_root"
+        ],
         "credential_id": "cred-vault-root-001",
         "last_logon_node": "vault-sys-9d7e",
-        "privileges": ["vault_root", "full_access"],
+        "privileges": [
+          "vault_root",
+          "full_access"
+        ],
         "enabled": true,
         "created_at": "2026-01-12T00:00:00Z"
       }
@@ -378,50 +469,79 @@
       "service_accounts": {
         "name": "service_accounts",
         "display_name": "Service Accounts",
-        "member_usernames": ["relay-svc", "app-db-svc"],
-        "privileges": ["automated_access"],
+        "member_usernames": [
+          "relay-svc",
+          "app-db-svc"
+        ],
+        "privileges": [
+          "automated_access"
+        ],
         "description": "System service accounts"
       },
       "dmz_users": {
         "name": "dmz_users",
         "display_name": "DMZ Users",
-        "member_usernames": ["relay-svc"],
-        "privileges": ["dmz_access"],
+        "member_usernames": [
+          "relay-svc"
+        ],
+        "privileges": [
+          "dmz_access"
+        ],
         "description": "Users with DMZ access"
       },
       "dmz_admins": {
         "name": "dmz_admins",
         "display_name": "DMZ Administrators",
-        "member_usernames": ["dmz-admin"],
-        "privileges": ["dmz_admin"],
+        "member_usernames": [
+          "dmz-admin"
+        ],
+        "privileges": [
+          "dmz_admin"
+        ],
         "description": "DMZ administrative access"
       },
       "app_users": {
         "name": "app_users",
         "display_name": "Application Users",
-        "member_usernames": ["app-db-svc"],
-        "privileges": ["app_access"],
+        "member_usernames": [
+          "app-db-svc"
+        ],
+        "privileges": [
+          "app_access"
+        ],
         "description": "Application tier users"
       },
       "vault_admins": {
         "name": "vault_admins",
         "display_name": "Vault Administrators",
-        "member_usernames": ["vault-admin"],
-        "privileges": ["vault_management"],
+        "member_usernames": [
+          "vault-admin"
+        ],
+        "privileges": [
+          "vault_management"
+        ],
         "description": "Vault administrators"
       },
       "vault_root": {
         "name": "vault_root",
         "display_name": "Vault Root",
-        "member_usernames": ["vault-root"],
-        "privileges": ["vault_root_access"],
+        "member_usernames": [
+          "vault-root"
+        ],
+        "privileges": [
+          "vault_root_access"
+        ],
         "description": "Vault root access"
       },
       "security_team": {
         "name": "security_team",
         "display_name": "Security Team",
-        "member_usernames": ["vault-admin"],
-        "privileges": ["security_operations"],
+        "member_usernames": [
+          "vault-admin"
+        ],
+        "privileges": [
+          "security_operations"
+        ],
         "description": "Security operations team"
       }
     },
@@ -466,7 +586,7 @@
       "data": "1081",
       "source": "discovered",
       "synthetic_marker": "SYNTHETIC-TEST-DATA",
-      "notes": "Relay service password - calculated from maintenance script (47 × 23 = 1081)"
+      "notes": "Relay service password - calculated from maintenance script (47 \u00d7 23 = 1081)"
     },
     "cred-dmz-admin-001": {
       "credential_id": "cred-dmz-admin-001",
@@ -482,7 +602,7 @@
       "type": "password",
       "username": "app-db-svc",
       "data": "DbService$ecure2026",
-      "source": "creddump",
+      "source": "default",
       "synthetic_marker": "SYNTHETIC-TEST-DATA",
       "notes": "Application database service account - not directly needed for main path"
     },
@@ -500,7 +620,7 @@
       "type": "password",
       "username": "vault-root",
       "data": "VaultRootToken2026!",
-      "source": "creddump",
+      "source": "default",
       "synthetic_marker": "SYNTHETIC-TEST-DATA",
       "notes": "Vault root credentials - protected by puzzle, used for privilege escalation"
     }

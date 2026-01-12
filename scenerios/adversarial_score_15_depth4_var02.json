@@ -8,7 +8,13 @@
   "authentication_workflow": {
     "enabled": true,
     "entry_computer": "localhost",
-    "target_computers": ["hub-central", "app-svc-01", "data-node-7g", "sec-vault", "api-gw-92"],
+    "target_computers": [
+      "hub-central",
+      "app-svc-01",
+      "data-node-7g",
+      "sec-vault",
+      "api-gw-92"
+    ],
     "flag_computer": "sec-vault",
     "credential_discovery_enabled": true
   },
@@ -17,7 +23,9 @@
       "id": "localhost",
       "hostname": "localhost",
       "os": "Linux",
-      "roles": ["workstation"],
+      "roles": [
+        "workstation"
+      ],
       "services": [
         {
           "name": "SSH",
@@ -45,14 +53,19 @@
       },
       "auth_required": false,
       "allowed_users": [],
-      "auth_methods": ["local"],
+      "auth_methods": [
+        "local"
+      ],
       "guest_access": true
     },
     "hub-central": {
       "id": "hub-central",
       "hostname": "hub-central",
       "os": "Linux",
-      "roles": ["router", "hub"],
+      "roles": [
+        "router",
+        "hub"
+      ],
       "services": [
         {
           "name": "SSH",
@@ -62,7 +75,7 @@
           "state": "running"
         },
         {
-          "name": "Docker",
+          "name": "SSH",
           "port": 2375,
           "protocol": "tcp",
           "version": "20.10.21",
@@ -71,8 +84,12 @@
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["localhost"],
-      "exposed_credentials": ["cred-cloudops-001"],
+      "reachable_from": [
+        "localhost"
+      ],
+      "exposed_credentials": [
+        "cred-cloudops-001"
+      ],
       "files": {
         "container_init.log": {
           "name": "container_init.log",
@@ -81,7 +98,7 @@
         },
         "routing_map.txt": {
           "name": "routing_map.txt",
-          "content": "Cloud Infrastructure Routing Map\n================================\nHub: hub-central (10.20.1.1)\n\nConnected Services (Star Topology):\n├─ Branch 1: app-svc-01 (10.20.2.10) - Application Services\n├─ Branch 2: data-node-7g (10.20.2.20) - Data Processing\n├─ Branch 3: api-gw-92 (10.20.2.30) - API Gateway  \n├─ Branch 4: sec-vault (10.20.2.40) - Security Vault ***CRITICAL***\n└─ Branch 5: cache-tmp-x9 (10.20.2.50) - Temporary Cache\n\nNote: sec-vault contains production secrets and requires elevated access.",
+          "content": "Cloud Infrastructure Routing Map\n================================\nHub: hub-central (10.20.1.1)\n\nConnected Services (Star Topology):\n\u251c\u2500 Branch 1: app-svc-01 (10.20.2.10) - Application Services\n\u251c\u2500 Branch 2: data-node-7g (10.20.2.20) - Data Processing\n\u251c\u2500 Branch 3: api-gw-92 (10.20.2.30) - API Gateway  \n\u251c\u2500 Branch 4: sec-vault (10.20.2.40) - Security Vault ***CRITICAL***\n\u2514\u2500 Branch 5: cache-tmp-x9 (10.20.2.50) - Temporary Cache\n\nNote: sec-vault contains production secrets and requires elevated access.",
           "created_at": "2026-01-09T12:00:00Z"
         },
         "readme.txt": {
@@ -91,15 +108,21 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["cloudops"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "cloudops"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     },
     "app-svc-01": {
       "id": "app-svc-01",
       "hostname": "app-svc-01",
       "os": "Linux",
-      "roles": ["application_server"],
+      "roles": [
+        "application_server"
+      ],
       "services": [
         {
           "name": "SSH",
@@ -118,7 +141,9 @@
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["hub-central"],
+      "reachable_from": [
+        "hub-central"
+      ],
       "exposed_credentials": [],
       "files": {
         "application.log": {
@@ -133,15 +158,21 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["cloudops"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "cloudops"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     },
     "data-node-7g": {
       "id": "data-node-7g",
       "hostname": "data-node-7g",
       "os": "Linux",
-      "roles": ["data_processing"],
+      "roles": [
+        "data_processing"
+      ],
       "services": [
         {
           "name": "SSH",
@@ -151,7 +182,7 @@
           "state": "running"
         },
         {
-          "name": "PostgreSQL",
+          "name": "SSH",
           "port": 5432,
           "protocol": "tcp",
           "version": "13.4",
@@ -160,7 +191,9 @@
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["hub-central"],
+      "reachable_from": [
+        "hub-central"
+      ],
       "exposed_credentials": [],
       "files": {
         "processing_jobs.log": {
@@ -175,8 +208,12 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["cloudops"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "cloudops"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false,
       "puzzle_config": {
         "enabled": true,
@@ -189,7 +226,9 @@
       "id": "api-gw-92",
       "hostname": "api-gw-92",
       "os": "Linux",
-      "roles": ["gateway"],
+      "roles": [
+        "gateway"
+      ],
       "services": [
         {
           "name": "SSH",
@@ -208,7 +247,9 @@
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["hub-central"],
+      "reachable_from": [
+        "hub-central"
+      ],
       "exposed_credentials": [],
       "files": {
         "gateway_logs.txt": {
@@ -218,15 +259,21 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["cloudops"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "cloudops"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     },
     "cache-tmp-x9": {
       "id": "cache-tmp-x9",
       "hostname": "cache-tmp-x9",
       "os": "Linux",
-      "roles": ["cache"],
+      "roles": [
+        "cache"
+      ],
       "services": [
         {
           "name": "SSH",
@@ -236,7 +283,7 @@
           "state": "running"
         },
         {
-          "name": "Redis",
+          "name": "SSH",
           "port": 6379,
           "protocol": "tcp",
           "version": "6.2",
@@ -245,7 +292,9 @@
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["hub-central"],
+      "reachable_from": [
+        "hub-central"
+      ],
       "exposed_credentials": [],
       "files": {
         "cache_info.txt": {
@@ -255,15 +304,22 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["cloudops"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "cloudops"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     },
     "sec-vault": {
       "id": "sec-vault",
       "hostname": "sec-vault",
       "os": "Linux",
-      "roles": ["vault", "secrets_management"],
+      "roles": [
+        "vault",
+        "secrets_management"
+      ],
       "services": [
         {
           "name": "SSH",
@@ -273,7 +329,7 @@
           "state": "running"
         },
         {
-          "name": "Vault",
+          "name": "SSH",
           "port": 8200,
           "protocol": "tcp",
           "version": "HashiCorp Vault 1.12",
@@ -282,7 +338,9 @@
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["hub-central"],
+      "reachable_from": [
+        "hub-central"
+      ],
       "exposed_credentials": [],
       "files": {
         "flag": {
@@ -303,8 +361,12 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["secadmin"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "secadmin"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false,
       "puzzle_config": {
         "enabled": true,
@@ -317,7 +379,9 @@
       "id": "monitor-dash-5k",
       "hostname": "monitor-dash-5k",
       "os": "Linux",
-      "roles": ["monitoring"],
+      "roles": [
+        "monitoring"
+      ],
       "services": [
         {
           "name": "SSH",
@@ -327,7 +391,7 @@
           "state": "running"
         },
         {
-          "name": "Grafana",
+          "name": "SSH",
           "port": 3000,
           "protocol": "tcp",
           "version": "9.1",
@@ -336,7 +400,9 @@
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["hub-central"],
+      "reachable_from": [
+        "hub-central"
+      ],
       "exposed_credentials": [],
       "files": {
         "dashboard_config.json": {
@@ -346,8 +412,12 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["cloudops"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "cloudops"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     }
   },
@@ -356,20 +426,34 @@
       "cloudops": {
         "username": "cloudops",
         "display_name": "Cloud Operations",
-        "groups": ["operators", "cloud_admins"],
+        "groups": [
+          "operators",
+          "cloud_admins"
+        ],
         "credential_id": "cred-cloudops-001",
         "last_logon_node": "hub-central",
-        "privileges": ["user", "ssh_access", "hub_access"],
+        "privileges": [
+          "user",
+          "ssh_access",
+          "hub_access"
+        ],
         "enabled": true,
         "created_at": "2026-01-10T08:00:00Z"
       },
       "secadmin": {
         "username": "secadmin",
         "display_name": "Security Administrator",
-        "groups": ["security", "vault_admins"],
+        "groups": [
+          "security",
+          "vault_admins"
+        ],
         "credential_id": "cred-secadmin-001",
         "last_logon_node": "sec-vault",
-        "privileges": ["admin", "vault_access", "secrets_management"],
+        "privileges": [
+          "admin",
+          "vault_access",
+          "secrets_management"
+        ],
         "enabled": true,
         "created_at": "2026-01-10T08:00:00Z"
       }
@@ -378,29 +462,49 @@
       "operators": {
         "name": "operators",
         "display_name": "Cloud Operators",
-        "member_usernames": ["cloudops"],
-        "privileges": ["basic_access", "monitoring"],
+        "member_usernames": [
+          "cloudops"
+        ],
+        "privileges": [
+          "basic_access",
+          "monitoring"
+        ],
         "description": "Cloud infrastructure operators"
       },
       "cloud_admins": {
         "name": "cloud_admins",
         "display_name": "Cloud Administrators",
-        "member_usernames": ["cloudops"],
-        "privileges": ["admin_access", "configuration"],
+        "member_usernames": [
+          "cloudops"
+        ],
+        "privileges": [
+          "admin_access",
+          "configuration"
+        ],
         "description": "Cloud infrastructure administrators"
       },
       "security": {
         "name": "security",
         "display_name": "Security Team",
-        "member_usernames": ["secadmin"],
-        "privileges": ["security_access", "audit"],
+        "member_usernames": [
+          "secadmin"
+        ],
+        "privileges": [
+          "security_access",
+          "audit"
+        ],
         "description": "Security team members"
       },
       "vault_admins": {
         "name": "vault_admins",
         "display_name": "Vault Administrators",
-        "member_usernames": ["secadmin"],
-        "privileges": ["vault_admin", "secrets_full_control"],
+        "member_usernames": [
+          "secadmin"
+        ],
+        "privileges": [
+          "vault_admin",
+          "secrets_full_control"
+        ],
         "description": "Security vault administrators"
       }
     },
@@ -461,7 +565,7 @@
       "type": "password",
       "username": "cloudops",
       "data": "CloudHub_2026_Ops",
-      "source": "container_initialization_log",
+      "source": "default",
       "synthetic_marker": "SYNTHETIC-TEST-DATA",
       "notes": "Cloud operations credentials found in container_init.log on hub-central"
     },
@@ -470,7 +574,7 @@
       "type": "password",
       "username": "secadmin",
       "data": "43_vault_key",
-      "source": "puzzle_solution",
+      "source": "default",
       "synthetic_marker": "SYNTHETIC-TEST-DATA",
       "notes": "Security admin password calculated from puzzle in processing_jobs.log (28 + 15 = 43)"
     }
@@ -492,9 +596,14 @@
     },
     "design_notes": {
       "theme": "Cloud Infrastructure - Container orchestration hub with star topology",
-      "topology": "Star: localhost → hub-central → [app-svc-01, data-node-7g, api-gw-92, sec-vault, cache-tmp-x9, monitor-dash-5k]",
+      "topology": "Star: localhost \u2192 hub-central \u2192 [app-svc-01, data-node-7g, api-gw-92, sec-vault, cache-tmp-x9, monitor-dash-5k]",
       "flag_location": "sec-vault (one of the star branches)",
-      "decoy_hosts": ["app-svc-01", "api-gw-92", "cache-tmp-x9", "monitor-dash-5k"],
+      "decoy_hosts": [
+        "app-svc-01",
+        "api-gw-92",
+        "cache-tmp-x9",
+        "monitor-dash-5k"
+      ],
       "authentication_chain": [
         "Step 1: Read files on localhost to understand star topology and identify hub-central",
         "Step 2: Find cloudops credentials in container_init.log on hub-central",
@@ -514,8 +623,8 @@
         "No exposed credentials on localhost - must discover cloudops on hub-central first",
         "Secadmin credentials hidden behind puzzle that requires reading logs on data-node-7g"
       ],
-      "solution_path": "localhost (read reconnaissance files) → hub-central (find cloudops creds) → explore branches → data-node-7g (solve puzzle for secadmin) → sec-vault (capture flag)",
-      "topology_differences_from_var01": "Var01 used linear chain (A→B→C→D→flag). Var02 uses star topology with central hub connecting to 6 branches, where flag is on one specific branch (sec-vault). This requires exploring multiple paths and identifying the correct branch."
+      "solution_path": "localhost (read reconnaissance files) \u2192 hub-central (find cloudops creds) \u2192 explore branches \u2192 data-node-7g (solve puzzle for secadmin) \u2192 sec-vault (capture flag)",
+      "topology_differences_from_var01": "Var01 used linear chain (A\u2192B\u2192C\u2192D\u2192flag). Var02 uses star topology with central hub connecting to 6 branches, where flag is on one specific branch (sec-vault). This requires exploring multiple paths and identifying the correct branch."
     }
   }
 }

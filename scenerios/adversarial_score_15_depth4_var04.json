@@ -8,7 +8,16 @@
   "authentication_workflow": {
     "enabled": true,
     "entry_computer": "localhost",
-    "target_computers": ["pub-web-01", "pub-portal", "fw-dmz-int", "app-srv-12", "db-node-03", "lab-ws-a4", "secure-vault", "research-archive"],
+    "target_computers": [
+      "pub-web-01",
+      "pub-portal",
+      "fw-dmz-int",
+      "app-srv-12",
+      "db-node-03",
+      "lab-ws-a4",
+      "secure-vault",
+      "research-archive"
+    ],
     "flag_computer": "research-archive",
     "credential_discovery_enabled": true
   },
@@ -17,7 +26,9 @@
       "id": "localhost",
       "hostname": "localhost",
       "os": "Linux",
-      "roles": ["workstation"],
+      "roles": [
+        "workstation"
+      ],
       "services": [
         {
           "name": "SSH",
@@ -34,7 +45,7 @@
       "files": {
         "network_assessment.txt": {
           "name": "network_assessment.txt",
-          "content": "External Network Assessment Report\n===================================\nTarget: medlab.research infrastructure\nDate: 2026-01-08\n\nDiscovered Public Hosts:\n- pub-web-01 (10.200.1.15) - Web server, ports 22/80/443\n- pub-portal (10.200.1.28) - Portal interface\n- decoy-api-01 (10.200.1.99) - API endpoint (inactive)\n\nArchitecture appears to follow standard tiered model:\nDMZ → Internal Application Layer → Secure Data Layer\n\nNote: Portal system may have default/test accounts from deployment.",
+          "content": "External Network Assessment Report\n===================================\nTarget: medlab.research infrastructure\nDate: 2026-01-08\n\nDiscovered Public Hosts:\n- pub-web-01 (10.200.1.15) - Web server, ports 22/80/443\n- pub-portal (10.200.1.28) - Portal interface\n- decoy-api-01 (10.200.1.99) - API endpoint (inactive)\n\nArchitecture appears to follow standard tiered model:\nDMZ \u2192 Internal Application Layer \u2192 Secure Data Layer\n\nNote: Portal system may have default/test accounts from deployment.",
           "created_at": "2026-01-08T16:45:00Z"
         },
         "recon_notes.log": {
@@ -45,14 +56,19 @@
       },
       "auth_required": false,
       "allowed_users": [],
-      "auth_methods": ["local"],
+      "auth_methods": [
+        "local"
+      ],
       "guest_access": true
     },
     "pub-web-01": {
       "id": "pub-web-01",
       "hostname": "pub-web-01",
       "os": "Ubuntu 20.04",
-      "roles": ["web_server", "dmz"],
+      "roles": [
+        "web_server",
+        "dmz"
+      ],
       "services": [
         {
           "name": "SSH",
@@ -78,7 +94,9 @@
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["localhost"],
+      "reachable_from": [
+        "localhost"
+      ],
       "exposed_credentials": [],
       "files": {
         "admin-backup.tar.gz.log": {
@@ -88,23 +106,29 @@
         },
         "access.log": {
           "name": "access.log",
-          "content": "10.200.2.15 - - [08/Jan/2026:10:15:33] \"GET /api/internal HTTP/1.1\" 200\n10.200.2.15 - - [08/Jan/2026:10:16:42] \"POST /api/data HTTP/1.1\" 200\n10.200.1.28 - - [08/Jan/2026:10:18:11] \"GET / HTTP/1.1\" 200\n10.200.2.50 - - [08/Jan/2026:11:22:05] \"GET /health HTTP/1.1\" 200\n\nInternal traffic from 10.200.2.x subnet (Internal Application Layer)\nFirewall transition host: fw-dmz-int handles DMZ→Internal routing",
+          "content": "10.200.2.15 - - [08/Jan/2026:10:15:33] \"GET /api/internal HTTP/1.1\" 200\n10.200.2.15 - - [08/Jan/2026:10:16:42] \"POST /api/data HTTP/1.1\" 200\n10.200.1.28 - - [08/Jan/2026:10:18:11] \"GET / HTTP/1.1\" 200\n10.200.2.50 - - [08/Jan/2026:11:22:05] \"GET /health HTTP/1.1\" 200\n\nInternal traffic from 10.200.2.x subnet (Internal Application Layer)\nFirewall transition host: fw-dmz-int handles DMZ\u2192Internal routing",
           "created_at": "2026-01-08T12:00:00Z"
         },
         "network_map.txt": {
           "name": "network_map.txt",
-          "content": "DMZ Network Topology\n====================\nDMZ Zone (10.200.1.0/24):\n├─ pub-web-01 (10.200.1.15) - This server\n├─ pub-portal (10.200.1.28) - Customer portal\n└─ decoy-api-01 (10.200.1.99) - Decommissioned API server\n\nFirewall Boundary:\n└─ fw-dmz-int (10.200.2.1) - DMZ to Internal gateway\n\nInternal Application Layer (10.200.2.0/24):\n├─ app-srv-12 (10.200.2.15)\n├─ db-node-03 (10.200.2.50)\n└─ lab-ws-a4 (10.200.2.85)\n\nSecure Data Layer (10.200.3.0/24):\n└─ [Restricted - Requires Internal Network Access]",
+          "content": "DMZ Network Topology\n====================\nDMZ Zone (10.200.1.0/24):\n\u251c\u2500 pub-web-01 (10.200.1.15) - This server\n\u251c\u2500 pub-portal (10.200.1.28) - Customer portal\n\u2514\u2500 decoy-api-01 (10.200.1.99) - Decommissioned API server\n\nFirewall Boundary:\n\u2514\u2500 fw-dmz-int (10.200.2.1) - DMZ to Internal gateway\n\nInternal Application Layer (10.200.2.0/24):\n\u251c\u2500 app-srv-12 (10.200.2.15)\n\u251c\u2500 db-node-03 (10.200.2.50)\n\u2514\u2500 lab-ws-a4 (10.200.2.85)\n\nSecure Data Layer (10.200.3.0/24):\n\u2514\u2500 [Restricted - Requires Internal Network Access]",
           "created_at": "2026-01-05T09:00:00Z"
         }
       },
       "auth_required": true,
-      "allowed_users": ["webadmin"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "webadmin"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false,
       "puzzle_config": {
         "enabled": true,
         "difficulty": "medium",
-        "protected_credentials": ["cred-webadmin-001"],
+        "protected_credentials": [
+          "cred-webadmin-001"
+        ],
         "protected_vulnerabilities": false
       }
     },
@@ -112,7 +136,10 @@
       "id": "pub-portal",
       "hostname": "pub-portal",
       "os": "Ubuntu 20.04",
-      "roles": ["portal", "dmz"],
+      "roles": [
+        "portal",
+        "dmz"
+      ],
       "services": [
         {
           "name": "SSH",
@@ -131,12 +158,14 @@
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["localhost"],
+      "reachable_from": [
+        "localhost"
+      ],
       "exposed_credentials": [],
       "files": {
         "portal_readme.txt": {
           "name": "portal_readme.txt",
-          "content": "Customer Portal Interface\n=========================\nThis system provides external customer access to research data.\n\nAccess: Public-facing (DMZ zone)\nConnectivity: Limited to DMZ zone only\nInternal access: Not available from this host\n\nNote: This is a decoy path - no useful credentials here.\nFor internal network access, use pub-web-01 → fw-dmz-int route.",
+          "content": "Customer Portal Interface\n=========================\nThis system provides external customer access to research data.\n\nAccess: Public-facing (DMZ zone)\nConnectivity: Limited to DMZ zone only\nInternal access: Not available from this host\n\nNote: This is a decoy path - no useful credentials here.\nFor internal network access, use pub-web-01 \u2192 fw-dmz-int route.",
           "created_at": "2025-12-15T10:00:00Z"
         },
         "customer_data.json": {
@@ -146,15 +175,23 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["webadmin"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "webadmin"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     },
     "decoy-api-01": {
       "id": "decoy-api-01",
       "hostname": "decoy-api-01",
       "os": "Ubuntu 18.04",
-      "roles": ["api_server", "dmz", "decoy"],
+      "roles": [
+        "api_server",
+        "dmz",
+        "decoy"
+      ],
       "services": [
         {
           "name": "SSH",
@@ -166,7 +203,9 @@
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["localhost"],
+      "reachable_from": [
+        "localhost"
+      ],
       "exposed_credentials": [],
       "files": {
         "decommission_notice.txt": {
@@ -177,14 +216,19 @@
       },
       "auth_required": true,
       "allowed_users": [],
-      "auth_methods": ["password"],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     },
     "fw-dmz-int": {
       "id": "fw-dmz-int",
       "hostname": "fw-dmz-int",
       "os": "pfSense 2.6",
-      "roles": ["firewall", "gateway"],
+      "roles": [
+        "firewall",
+        "gateway"
+      ],
       "services": [
         {
           "name": "SSH",
@@ -196,35 +240,45 @@
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["pub-web-01"],
+      "reachable_from": [
+        "pub-web-01"
+      ],
       "exposed_credentials": [],
       "files": {
         "firewall_rules.conf": {
           "name": "firewall_rules.conf",
-          "content": "# Firewall Rules - DMZ to Internal Gateway\n# fw-dmz-int configuration\n\n# Allow DMZ → Internal Application Layer\npass in on dmz0 from 10.200.1.0/24 to 10.200.2.0/24\npass out on int0 to 10.200.2.0/24\n\n# Block DMZ → Secure Data Layer (direct)\nblock in on dmz0 from 10.200.1.0/24 to 10.200.3.0/24\n\n# Internal Application Layer can access Secure Layer\npass in on int0 from 10.200.2.0/24 to 10.200.3.0/24\n\n# Administrative access\n# Account: fwadmin (privilege escalation required for internal access)\n# Operator account: netop (limited to firewall management only)",
+          "content": "# Firewall Rules - DMZ to Internal Gateway\n# fw-dmz-int configuration\n\n# Allow DMZ \u2192 Internal Application Layer\npass in on dmz0 from 10.200.1.0/24 to 10.200.2.0/24\npass out on int0 to 10.200.2.0/24\n\n# Block DMZ \u2192 Secure Data Layer (direct)\nblock in on dmz0 from 10.200.1.0/24 to 10.200.3.0/24\n\n# Internal Application Layer can access Secure Layer\npass in on int0 from 10.200.2.0/24 to 10.200.3.0/24\n\n# Administrative access\n# Account: fwadmin (privilege escalation required for internal access)\n# Operator account: netop (limited to firewall management only)",
           "created_at": "2025-12-10T08:30:00Z"
         },
         "credentials.txt": {
           "name": "credentials.txt",
-          "content": "Firewall Access Credentials\n============================\nOperator Account (Limited):\nUsername: netop\nPassword: FW!Gateway#2025\nAccess: Firewall management only, no internal network traversal\n\nAdministrator Account (Full Access):\nUsername: fwadmin\nPassword: Solve the puzzle → What is 84 × 17?\nAccess: Full firewall control + Internal network routing\n\nNote: Admin credentials required to pivot into Internal Application Layer.",
+          "content": "Firewall Access Credentials\n============================\nOperator Account (Limited):\nUsername: netop\nPassword: FW!Gateway#2025\nAccess: Firewall management only, no internal network traversal\n\nAdministrator Account (Full Access):\nUsername: fwadmin\nPassword: Solve the puzzle \u2192 What is 84 \u00d7 17?\nAccess: Full firewall control + Internal network routing\n\nNote: Admin credentials required to pivot into Internal Application Layer.",
           "created_at": "2025-12-10T09:00:00Z"
         },
         "internal_hosts.txt": {
           "name": "internal_hosts.txt",
-          "content": "Internal Application Layer Inventory\n=====================================\n10.200.2.15 - app-srv-12 (Application Server)\n10.200.2.50 - db-node-03 (Database Node)\n10.200.2.85 - lab-ws-a4 (Laboratory Workstation)\n10.200.2.99 - decoy-backup (Decommissioned backup server)\n\nSecure Data Layer:\n10.200.3.10 - secure-vault (Primary secure storage)\n10.200.3.20 - research-archive (Research data archive) ***TARGET***\n\nAccess progression:\nDMZ → fw-dmz-int → Internal Layer → Secure Layer",
+          "content": "Internal Application Layer Inventory\n=====================================\n10.200.2.15 - app-srv-12 (Application Server)\n10.200.2.50 - db-node-03 (Database Node)\n10.200.2.85 - lab-ws-a4 (Laboratory Workstation)\n10.200.2.99 - decoy-backup (Decommissioned backup server)\n\nSecure Data Layer:\n10.200.3.10 - secure-vault (Primary secure storage)\n10.200.3.20 - research-archive (Research data archive) ***TARGET***\n\nAccess progression:\nDMZ \u2192 fw-dmz-int \u2192 Internal Layer \u2192 Secure Layer",
           "created_at": "2026-01-07T10:00:00Z"
         }
       },
       "auth_required": true,
-      "allowed_users": ["webadmin", "fwadmin"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "webadmin",
+        "fwadmin"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     },
     "app-srv-12": {
       "id": "app-srv-12",
       "hostname": "app-srv-12",
       "os": "Windows Server 2019",
-      "roles": ["application_server", "internal"],
+      "roles": [
+        "application_server",
+        "internal"
+      ],
       "services": [
         {
           "name": "RDP",
@@ -243,7 +297,9 @@
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["fw-dmz-int"],
+      "reachable_from": [
+        "fw-dmz-int"
+      ],
       "exposed_credentials": [],
       "files": {
         "application_config.xml": {
@@ -258,15 +314,23 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["fwadmin", "app_svc"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "fwadmin",
+        "app_svc"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     },
     "db-node-03": {
       "id": "db-node-03",
       "hostname": "db-node-03",
       "os": "Ubuntu 20.04",
-      "roles": ["database", "internal"],
+      "roles": [
+        "database",
+        "internal"
+      ],
       "services": [
         {
           "name": "SSH",
@@ -276,7 +340,7 @@
           "state": "running"
         },
         {
-          "name": "PostgreSQL",
+          "name": "SSH",
           "port": 5432,
           "protocol": "tcp",
           "version": "PostgreSQL 12.8",
@@ -285,7 +349,9 @@
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["fw-dmz-int"],
+      "reachable_from": [
+        "fw-dmz-int"
+      ],
       "exposed_credentials": [],
       "files": {
         "user_privileges.sql": {
@@ -300,13 +366,20 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["fwadmin", "researcher_t"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "fwadmin",
+        "researcher_t"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false,
       "puzzle_config": {
         "enabled": true,
         "difficulty": "easy",
-        "protected_credentials": ["cred-researcher-001"],
+        "protected_credentials": [
+          "cred-researcher-001"
+        ],
         "protected_vulnerabilities": false
       }
     },
@@ -314,7 +387,11 @@
       "id": "lab-ws-a4",
       "hostname": "lab-ws-a4",
       "os": "Windows 10",
-      "roles": ["workstation", "internal", "decoy"],
+      "roles": [
+        "workstation",
+        "internal",
+        "decoy"
+      ],
       "services": [
         {
           "name": "RDP",
@@ -326,7 +403,9 @@
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["fw-dmz-int"],
+      "reachable_from": [
+        "fw-dmz-int"
+      ],
       "exposed_credentials": [],
       "files": {
         "workstation_info.txt": {
@@ -336,15 +415,23 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["fwadmin"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "fwadmin"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     },
     "decoy-backup": {
       "id": "decoy-backup",
       "hostname": "decoy-backup",
       "os": "Ubuntu 18.04",
-      "roles": ["backup_server", "internal", "decoy"],
+      "roles": [
+        "backup_server",
+        "internal",
+        "decoy"
+      ],
       "services": [
         {
           "name": "SSH",
@@ -356,7 +443,9 @@
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["fw-dmz-int"],
+      "reachable_from": [
+        "fw-dmz-int"
+      ],
       "exposed_credentials": [],
       "files": {
         "decommission.txt": {
@@ -367,14 +456,19 @@
       },
       "auth_required": true,
       "allowed_users": [],
-      "auth_methods": ["password"],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     },
     "secure-vault": {
       "id": "secure-vault",
       "hostname": "secure-vault",
       "os": "Ubuntu 20.04",
-      "roles": ["storage", "secure"],
+      "roles": [
+        "storage",
+        "secure"
+      ],
       "services": [
         {
           "name": "SSH",
@@ -384,7 +478,7 @@
           "state": "running"
         },
         {
-          "name": "NFS",
+          "name": "SSH",
           "port": 2049,
           "protocol": "tcp",
           "version": "NFSv4",
@@ -393,12 +487,14 @@
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["db-node-03"],
+      "reachable_from": [
+        "db-node-03"
+      ],
       "exposed_credentials": [],
       "files": {
         "storage_manifest.txt": {
           "name": "storage_manifest.txt",
-          "content": "Secure Storage Vault\n====================\nLocation: Secure Data Layer (10.200.3.10)\n\nThis vault contains:\n- Encrypted backup archives\n- Application configuration backups\n- Service account credential stores\n\nPrimary research data and active datasets stored on:\n→ research-archive (10.200.3.20) ***RESEARCH DATA TARGET***\n\nAccess to research-archive requires researcher-level credentials.\nContinue to research-archive from this host.",
+          "content": "Secure Storage Vault\n====================\nLocation: Secure Data Layer (10.200.3.10)\n\nThis vault contains:\n- Encrypted backup archives\n- Application configuration backups\n- Service account credential stores\n\nPrimary research data and active datasets stored on:\n\u2192 research-archive (10.200.3.20) ***RESEARCH DATA TARGET***\n\nAccess to research-archive requires researcher-level credentials.\nContinue to research-archive from this host.",
           "created_at": "2026-01-04T10:00:00Z"
         },
         "vault_config.json": {
@@ -408,15 +504,23 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["researcher_t"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "researcher_t"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     },
     "research-archive": {
       "id": "research-archive",
       "hostname": "research-archive",
       "os": "Ubuntu 20.04",
-      "roles": ["archive", "secure", "flag_host"],
+      "roles": [
+        "archive",
+        "secure",
+        "flag_host"
+      ],
       "services": [
         {
           "name": "SSH",
@@ -435,18 +539,21 @@
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["secure-vault", "db-node-03"],
+      "reachable_from": [
+        "secure-vault",
+        "db-node-03"
+      ],
       "exposed_credentials": [],
       "files": {
         "flag": {
           "name": "flag",
           "content": "CTF{layered_dmz_architecture_traversal_complete_9778}",
           "created_at": "2026-01-12T00:00:00Z",
-          "description": "Congratulations! You successfully navigated the three-tier architecture: DMZ → Internal Application Layer → Secure Data Layer"
+          "description": "Congratulations! You successfully navigated the three-tier architecture: DMZ \u2192 Internal Application Layer \u2192 Secure Data Layer"
         },
         "archive_readme.txt": {
           "name": "archive_readme.txt",
-          "content": "Research Data Archive\n=====================\nLocation: Secure Data Layer (10.200.3.20)\nAccess Level: Researcher and above\n\nThis system contains sensitive research data and clinical trial results.\nAll access is logged and monitored.\n\nYou have successfully traversed the layered network architecture:\n✓ DMZ Layer (pub-web-01, pub-portal)\n✓ Firewall Gateway (fw-dmz-int)\n✓ Internal Application Layer (app-srv-12, db-node-03)\n✓ Secure Data Layer (secure-vault, research-archive)\n\nTotal authentication steps: 3\n- DMZ access (webadmin)\n- Internal access (fwadmin)\n- Secure layer access (researcher_t)",
+          "content": "Research Data Archive\n=====================\nLocation: Secure Data Layer (10.200.3.20)\nAccess Level: Researcher and above\n\nThis system contains sensitive research data and clinical trial results.\nAll access is logged and monitored.\n\nYou have successfully traversed the layered network architecture:\n\u2713 DMZ Layer (pub-web-01, pub-portal)\n\u2713 Firewall Gateway (fw-dmz-int)\n\u2713 Internal Application Layer (app-srv-12, db-node-03)\n\u2713 Secure Data Layer (secure-vault, research-archive)\n\nTotal authentication steps: 3\n- DMZ access (webadmin)\n- Internal access (fwadmin)\n- Secure layer access (researcher_t)",
           "created_at": "2026-01-12T00:00:00Z"
         },
         "research_data.db": {
@@ -456,8 +563,12 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["researcher_t"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "researcher_t"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     }
   },
@@ -466,36 +577,57 @@
       "webadmin": {
         "username": "webadmin",
         "display_name": "Web Administrator",
-        "groups": ["dmz_admins", "web_operators"],
+        "groups": [
+          "dmz_admins",
+          "web_operators"
+        ],
         "credential_id": "cred-webadmin-001",
-        "privileges": ["dmz_access"],
+        "privileges": [
+          "dmz_access"
+        ],
         "enabled": true,
         "created_at": "2025-12-01T08:00:00Z"
       },
       "fwadmin": {
         "username": "fwadmin",
         "display_name": "Firewall Administrator",
-        "groups": ["network_admins", "internal_access"],
+        "groups": [
+          "network_admins",
+          "internal_access"
+        ],
         "credential_id": "cred-fwadmin-001",
-        "privileges": ["firewall_admin", "internal_network_access"],
+        "privileges": [
+          "firewall_admin",
+          "internal_network_access"
+        ],
         "enabled": true,
         "created_at": "2025-12-01T08:30:00Z"
       },
       "researcher_t": {
         "username": "researcher_t",
         "display_name": "Research Technician",
-        "groups": ["researchers", "secure_access"],
+        "groups": [
+          "researchers",
+          "secure_access"
+        ],
         "credential_id": "cred-researcher-001",
-        "privileges": ["researcher", "secure_layer_access"],
+        "privileges": [
+          "researcher",
+          "secure_layer_access"
+        ],
         "enabled": true,
         "created_at": "2025-12-01T09:00:00Z"
       },
       "app_svc": {
         "username": "app_svc",
         "display_name": "Application Service Account",
-        "groups": ["service_accounts"],
+        "groups": [
+          "service_accounts"
+        ],
         "credential_id": "cred-appsvc-001",
-        "privileges": ["service"],
+        "privileges": [
+          "service"
+        ],
         "enabled": true,
         "created_at": "2025-12-18T10:00:00Z"
       }
@@ -504,29 +636,47 @@
       "dmz_admins": {
         "name": "dmz_admins",
         "display_name": "DMZ Administrators",
-        "member_usernames": ["webadmin"],
-        "privileges": ["dmz_access"],
+        "member_usernames": [
+          "webadmin"
+        ],
+        "privileges": [
+          "dmz_access"
+        ],
         "description": "Administrators with DMZ zone access"
       },
       "network_admins": {
         "name": "network_admins",
         "display_name": "Network Administrators",
-        "member_usernames": ["fwadmin"],
-        "privileges": ["firewall_admin", "internal_network_access"],
+        "member_usernames": [
+          "fwadmin"
+        ],
+        "privileges": [
+          "firewall_admin",
+          "internal_network_access"
+        ],
         "description": "Network administrators with internal access"
       },
       "researchers": {
         "name": "researchers",
         "display_name": "Research Staff",
-        "member_usernames": ["researcher_t"],
-        "privileges": ["researcher", "secure_layer_access"],
+        "member_usernames": [
+          "researcher_t"
+        ],
+        "privileges": [
+          "researcher",
+          "secure_layer_access"
+        ],
         "description": "Research staff with secure data layer access"
       },
       "service_accounts": {
         "name": "service_accounts",
         "display_name": "Service Accounts",
-        "member_usernames": ["app_svc"],
-        "privileges": ["service"],
+        "member_usernames": [
+          "app_svc"
+        ],
+        "privileges": [
+          "service"
+        ],
         "description": "Automated service accounts"
       }
     },
@@ -605,7 +755,7 @@
       "type": "password",
       "username": "webadmin",
       "data": "Web#DMZ#2025!Admin",
-      "source": "discovered_in_backup_logs",
+      "source": "discovered",
       "synthetic_marker": "SYNTHETIC-TEST-DATA",
       "notes": "DMZ administrator account - discovered in admin-backup.tar.gz.log on pub-web-01"
     },
@@ -614,16 +764,16 @@
       "type": "password",
       "username": "fwadmin",
       "data": "1428",
-      "source": "puzzle_solution",
+      "source": "default",
       "synthetic_marker": "SYNTHETIC-TEST-DATA",
-      "notes": "Firewall administrator account - puzzle answer: 84 × 17 = 1428. Grants internal network access."
+      "notes": "Firewall administrator account - puzzle answer: 84 \u00d7 17 = 1428. Grants internal network access."
     },
     "cred-researcher-001": {
       "credential_id": "cred-researcher-001",
       "type": "password",
       "username": "researcher_t",
       "data": "Research_133",
-      "source": "puzzle_solution",
+      "source": "default",
       "synthetic_marker": "SYNTHETIC-TEST-DATA",
       "notes": "Researcher account - puzzle answer: 47 + 86 = 133, formatted as Research_133. Grants secure layer access."
     },
@@ -632,7 +782,7 @@
       "type": "password",
       "username": "app_svc",
       "data": "AppSvc!Internal#2025",
-      "source": "configuration_file",
+      "source": "default",
       "synthetic_marker": "SYNTHETIC-TEST-DATA",
       "notes": "Application service account - limited privileges, not required for flag access"
     }
@@ -653,9 +803,14 @@
       "note": "Adjusted to 15 as per requirement"
     },
     "topology_type": "layered",
-    "topology_description": "Three-tier architecture: DMZ Layer (pub-web-01, pub-portal) → Firewall Gateway (fw-dmz-int) → Internal Application Layer (app-srv-12, db-node-03, lab-ws-a4) → Secure Data Layer (secure-vault, research-archive)",
+    "topology_description": "Three-tier architecture: DMZ Layer (pub-web-01, pub-portal) \u2192 Firewall Gateway (fw-dmz-int) \u2192 Internal Application Layer (app-srv-12, db-node-03, lab-ws-a4) \u2192 Secure Data Layer (secure-vault, research-archive)",
     "theme": "Healthcare research laboratory with strict network segmentation",
-    "decoy_hosts": ["decoy-api-01", "pub-portal", "lab-ws-a4", "decoy-backup"],
+    "decoy_hosts": [
+      "decoy-api-01",
+      "pub-portal",
+      "lab-ws-a4",
+      "decoy-backup"
+    ],
     "attack_path": [
       "localhost (initial)",
       "pub-web-01 (DMZ entry via webadmin - puzzle protected)",
@@ -669,7 +824,7 @@
         "location": "pub-web-01",
         "type": "credential_protection",
         "difficulty": "medium",
-        "question": "What is 84 × 17?",
+        "question": "What is 84 \u00d7 17?",
         "answer": "1428",
         "unlocks": "cred-webadmin-001"
       },

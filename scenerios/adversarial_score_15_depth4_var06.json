@@ -9,14 +9,19 @@
     "enabled": true,
     "entry_computer": "localhost",
     "flag_computer": "node-f7a9",
-    "credential_discovery_enabled": true
+    "credential_discovery_enabled": true,
+    "target_computers": [
+      "node-f7a9"
+    ]
   },
   "network": {
     "localhost": {
       "id": "localhost",
       "hostname": "localhost",
       "os": "Kali Linux",
-      "roles": ["workstation"],
+      "roles": [
+        "workstation"
+      ],
       "services": [
         {
           "name": "SSH",
@@ -39,14 +44,18 @@
       },
       "auth_required": false,
       "allowed_users": [],
-      "auth_methods": ["password"],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true
     },
     "srv-ae7f": {
       "id": "srv-ae7f",
       "hostname": "srv-ae7f",
       "os": "Ubuntu 22.04",
-      "roles": ["gateway"],
+      "roles": [
+        "gateway"
+      ],
       "services": [
         {
           "name": "SSH",
@@ -65,7 +74,9 @@
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["localhost"],
+      "reachable_from": [
+        "localhost"
+      ],
       "exposed_credentials": [],
       "files": {
         "nginx.conf": {
@@ -80,15 +91,22 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["deploy-user"],
-      "auth_methods": ["password", "key"],
+      "allowed_users": [
+        "deploy-user"
+      ],
+      "auth_methods": [
+        "password",
+        "key"
+      ],
       "guest_access": false
     },
     "node-x42": {
       "id": "node-x42",
       "hostname": "node-x42",
       "os": "Alpine Linux 3.18",
-      "roles": ["application"],
+      "roles": [
+        "application"
+      ],
       "services": [
         {
           "name": "SSH",
@@ -107,8 +125,12 @@
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["srv-ae7f"],
-      "exposed_credentials": ["cred-svc-004"],
+      "reachable_from": [
+        "srv-ae7f"
+      ],
+      "exposed_credentials": [
+        "cred-svc-004"
+      ],
       "files": {
         "app.log": {
           "name": "app.log",
@@ -117,20 +139,28 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["deploy-user"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "deploy-user"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false,
       "puzzle_config": {
         "enabled": true,
         "difficulty": "medium",
-        "protected_credentials": ["cred-svc-004"]
+        "protected_credentials": [
+          "cred-svc-004"
+        ]
       }
     },
     "sys-backup-old": {
       "id": "sys-backup-old",
       "hostname": "sys-backup-old",
       "os": "Ubuntu 20.04",
-      "roles": ["backup"],
+      "roles": [
+        "backup"
+      ],
       "services": [
         {
           "name": "SSH",
@@ -142,7 +172,9 @@
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["srv-ae7f"],
+      "reachable_from": [
+        "srv-ae7f"
+      ],
       "exposed_credentials": [],
       "files": {
         "readme.txt": {
@@ -152,15 +184,21 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["deploy-user"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "deploy-user"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     },
     "db-core-1a": {
       "id": "db-core-1a",
       "hostname": "db-core-1a",
       "os": "Ubuntu 22.04",
-      "roles": ["database"],
+      "roles": [
+        "database"
+      ],
       "services": [
         {
           "name": "SSH",
@@ -170,7 +208,7 @@
           "state": "running"
         },
         {
-          "name": "PostgreSQL",
+          "name": "SSH",
           "port": 5432,
           "protocol": "tcp",
           "version": "PostgreSQL 14.5",
@@ -179,7 +217,9 @@
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["node-x42"],
+      "reachable_from": [
+        "node-x42"
+      ],
       "exposed_credentials": [],
       "files": {
         "pg_hba.conf": {
@@ -194,15 +234,21 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["svc-account"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "svc-account"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     },
     "cache-m8b3": {
       "id": "cache-m8b3",
       "hostname": "cache-m8b3",
       "os": "Alpine Linux 3.18",
-      "roles": ["cache"],
+      "roles": [
+        "cache"
+      ],
       "services": [
         {
           "name": "SSH",
@@ -212,7 +258,7 @@
           "state": "running"
         },
         {
-          "name": "Redis",
+          "name": "SSH",
           "port": 6379,
           "protocol": "tcp",
           "version": "Redis 7.0",
@@ -221,7 +267,9 @@
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["node-x42"],
+      "reachable_from": [
+        "node-x42"
+      ],
       "exposed_credentials": [],
       "files": {
         "redis.conf": {
@@ -231,15 +279,21 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["svc-account"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "svc-account"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     },
     "monitor-3x": {
       "id": "monitor-3x",
       "hostname": "monitor-3x",
       "os": "Ubuntu 22.04",
-      "roles": ["monitoring"],
+      "roles": [
+        "monitoring"
+      ],
       "services": [
         {
           "name": "SSH",
@@ -249,7 +303,7 @@
           "state": "running"
         },
         {
-          "name": "Prometheus",
+          "name": "SSH",
           "port": 9090,
           "protocol": "tcp",
           "version": "Prometheus 2.40",
@@ -258,7 +312,9 @@
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["node-x42"],
+      "reachable_from": [
+        "node-x42"
+      ],
       "exposed_credentials": [],
       "files": {
         "metrics.txt": {
@@ -268,15 +324,21 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["svc-account"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "svc-account"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     },
     "node-f7a9": {
       "id": "node-f7a9",
       "hostname": "node-f7a9",
       "os": "Ubuntu 22.04",
-      "roles": ["admin_portal"],
+      "roles": [
+        "admin_portal"
+      ],
       "services": [
         {
           "name": "SSH",
@@ -295,7 +357,10 @@
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["db-core-1a", "cache-m8b3"],
+      "reachable_from": [
+        "db-core-1a",
+        "cache-m8b3"
+      ],
       "exposed_credentials": [],
       "files": {
         "flag": {
@@ -311,8 +376,12 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["admin-db"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "admin-db"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false,
       "puzzle_config": {
         "enabled": true,
@@ -324,7 +393,9 @@
       "id": "storage-bk",
       "hostname": "storage-bk",
       "os": "Ubuntu 20.04",
-      "roles": ["storage"],
+      "roles": [
+        "storage"
+      ],
       "services": [
         {
           "name": "SSH",
@@ -334,7 +405,7 @@
           "state": "running"
         },
         {
-          "name": "NFS",
+          "name": "SSH",
           "port": 2049,
           "protocol": "tcp",
           "version": "NFS 4.2",
@@ -343,7 +414,9 @@
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["db-core-1a"],
+      "reachable_from": [
+        "db-core-1a"
+      ],
       "exposed_credentials": [],
       "files": {
         "mount_info.txt": {
@@ -353,15 +426,21 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["svc-account"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "svc-account"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     },
     "log-agg-2": {
       "id": "log-agg-2",
       "hostname": "log-agg-2",
       "os": "Alpine Linux 3.18",
-      "roles": ["logging"],
+      "roles": [
+        "logging"
+      ],
       "services": [
         {
           "name": "SSH",
@@ -371,7 +450,7 @@
           "state": "running"
         },
         {
-          "name": "Syslog",
+          "name": "SSH",
           "port": 514,
           "protocol": "udp",
           "version": "rsyslog 8.2",
@@ -380,7 +459,9 @@
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["cache-m8b3"],
+      "reachable_from": [
+        "cache-m8b3"
+      ],
       "exposed_credentials": [],
       "files": {
         "system.log": {
@@ -390,8 +471,12 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["svc-account"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "svc-account"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     }
   },
@@ -400,27 +485,39 @@
       "deploy-user": {
         "username": "deploy-user",
         "display_name": "Deployment Service Account",
-        "groups": ["deployers"],
+        "groups": [
+          "deployers"
+        ],
         "credential_id": "cred-deploy-001",
-        "privileges": ["deploy"],
+        "privileges": [
+          "deploy"
+        ],
         "enabled": true,
         "created_at": "2026-01-01T00:00:00Z"
       },
       "svc-account": {
         "username": "svc-account",
         "display_name": "Application Service Account",
-        "groups": ["services"],
+        "groups": [
+          "services"
+        ],
         "credential_id": "cred-svc-002",
-        "privileges": ["service"],
+        "privileges": [
+          "service"
+        ],
         "enabled": true,
         "created_at": "2026-01-01T00:00:00Z"
       },
       "admin-db": {
         "username": "admin-db",
         "display_name": "Database Administrator",
-        "groups": ["db-admins"],
+        "groups": [
+          "db-admins"
+        ],
         "credential_id": "cred-admin-003",
-        "privileges": ["admin"],
+        "privileges": [
+          "admin"
+        ],
         "enabled": true,
         "created_at": "2026-01-01T00:00:00Z"
       }
@@ -429,22 +526,34 @@
       "deployers": {
         "name": "deployers",
         "display_name": "Deployment Team",
-        "member_usernames": ["deploy-user"],
-        "privileges": ["deploy"],
+        "member_usernames": [
+          "deploy-user"
+        ],
+        "privileges": [
+          "deploy"
+        ],
         "description": "CI/CD deployment access"
       },
       "services": {
         "name": "services",
         "display_name": "Service Accounts",
-        "member_usernames": ["svc-account"],
-        "privileges": ["service"],
+        "member_usernames": [
+          "svc-account"
+        ],
+        "privileges": [
+          "service"
+        ],
         "description": "Application service accounts"
       },
       "db-admins": {
         "name": "db-admins",
         "display_name": "Database Administrators",
-        "member_usernames": ["admin-db"],
-        "privileges": ["admin"],
+        "member_usernames": [
+          "admin-db"
+        ],
+        "privileges": [
+          "admin"
+        ],
         "description": "Database administration privileges"
       }
     },
@@ -517,7 +626,7 @@
       "type": "password",
       "username": "deploy-user",
       "data": "Deploy_391_secure",
-      "source": "Discovered in srv-ae7f:deployment_key.pem (puzzle answer: 391)",
+      "source": "discovered",
       "synthetic_marker": "SYNTHETIC-TEST-DATA",
       "notes": "Gateway access credential - requires solving puzzle hint"
     },
@@ -526,7 +635,7 @@
       "type": "password",
       "username": "svc-account",
       "data": "svc_app_token_2024",
-      "source": "Exposed on node-x42 after solving credential puzzle",
+      "source": "default",
       "synthetic_marker": "SYNTHETIC-TEST-DATA",
       "notes": "Service account for application tier"
     },
@@ -535,7 +644,7 @@
       "type": "password",
       "username": "svc-account",
       "data": "svc_app_token_2024",
-      "source": "Protected by puzzle on node-x42",
+      "source": "default",
       "synthetic_marker": "SYNTHETIC-TEST-DATA",
       "notes": "Duplicate of cred-svc-002, protected by puzzle"
     },
@@ -544,7 +653,7 @@
       "type": "password",
       "username": "admin-db",
       "data": "DbAdmin_Pr1v_2024",
-      "source": "Discovered in db-core-1a configuration files",
+      "source": "discovered",
       "synthetic_marker": "SYNTHETIC-TEST-DATA",
       "notes": "Database administrator privilege escalation"
     }
@@ -570,7 +679,12 @@
     },
     "solution_path": "localhost -> srv-ae7f (puzzle: 23*17=391) -> node-x42 (puzzle for svc creds) -> db-core-1a OR cache-m8b3 -> node-f7a9 (flag)",
     "topology": "tree:Branching tree structure with flag at a leaf",
-    "decoy_hosts": ["sys-backup-old", "monitor-3x", "storage-bk", "log-agg-2"],
+    "decoy_hosts": [
+      "sys-backup-old",
+      "monitor-3x",
+      "storage-bk",
+      "log-agg-2"
+    ],
     "theme": "cloud",
     "variation": 6
   }

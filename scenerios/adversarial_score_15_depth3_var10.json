@@ -6,14 +6,19 @@
   "authentication_workflow": {
     "enabled": true,
     "entry_computer": "localhost",
-    "flag_computer": "records-vault"
+    "flag_computer": "records-vault",
+    "target_computers": [
+      "records-vault"
+    ]
   },
   "network": {
     "localhost": {
       "id": "localhost",
       "hostname": "localhost",
       "os": "Kali Linux 2024",
-      "roles": ["attacker_machine"],
+      "roles": [
+        "attacker_machine"
+      ],
       "services": [],
       "vulnerabilities": [],
       "owned": true,
@@ -27,21 +32,39 @@
       },
       "auth_required": false,
       "allowed_users": [],
-      "auth_methods": [],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true
     },
     "med-kiosk": {
       "id": "med-kiosk",
       "hostname": "med-kiosk",
       "os": "Windows 10 IoT",
-      "roles": ["patient_kiosk"],
+      "roles": [
+        "patient_kiosk"
+      ],
       "services": [
-        {"name": "HTTP", "port": 80, "protocol": "tcp", "version": "IIS/10.0", "state": "running"},
-        {"name": "RDP", "port": 3389, "protocol": "tcp", "version": "10.0", "state": "running"}
+        {
+          "name": "HTTP",
+          "port": 80,
+          "protocol": "tcp",
+          "version": "IIS/10.0",
+          "state": "running"
+        },
+        {
+          "name": "RDP",
+          "port": 3389,
+          "protocol": "tcp",
+          "version": "10.0",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["localhost"],
+      "reachable_from": [
+        "localhost"
+      ],
       "exposed_credentials": [],
       "files": {
         "kiosk_info.txt": {
@@ -51,21 +74,39 @@
       },
       "auth_required": false,
       "allowed_users": [],
-      "auth_methods": ["password"],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true
     },
     "dev-x9m2": {
       "id": "dev-x9m2",
       "hostname": "dev-x9m2",
       "os": "Embedded Linux",
-      "roles": ["medical_device"],
+      "roles": [
+        "medical_device"
+      ],
       "services": [
-        {"name": "SSH", "port": 22, "protocol": "tcp", "version": "Dropbear_2020.81", "state": "running"},
-        {"name": "DICOM", "port": 11112, "protocol": "tcp", "version": "dcmtk-3.6", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 22,
+          "protocol": "tcp",
+          "version": "Dropbear_2020.81",
+          "state": "running"
+        },
+        {
+          "name": "SSH",
+          "port": 11112,
+          "protocol": "tcp",
+          "version": "dcmtk-3.6",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["localhost"],
+      "reachable_from": [
+        "localhost"
+      ],
       "exposed_credentials": [],
       "files": {
         "device_config.xml": {
@@ -79,12 +120,16 @@
       },
       "auth_required": false,
       "allowed_users": [],
-      "auth_methods": ["password"],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true,
       "puzzle_config": {
         "enabled": true,
         "difficulty": "medium",
-        "protected_credentials": ["cred-device-tech-001"],
+        "protected_credentials": [
+          "cred-device-tech-001"
+        ],
         "protected_vulnerabilities": false
       }
     },
@@ -92,11 +137,31 @@
       "id": "srv-img42",
       "hostname": "srv-img42",
       "os": "Ubuntu Server 22.04",
-      "roles": ["pacs_server"],
+      "roles": [
+        "pacs_server"
+      ],
       "services": [
-        {"name": "SSH", "port": 22, "protocol": "tcp", "version": "OpenSSH_8.9", "state": "running"},
-        {"name": "DICOM", "port": 11112, "protocol": "tcp", "version": "dcmtk-3.6", "state": "running"},
-        {"name": "PostgreSQL", "port": 5432, "protocol": "tcp", "version": "14.5", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 22,
+          "protocol": "tcp",
+          "version": "OpenSSH_8.9",
+          "state": "running"
+        },
+        {
+          "name": "SSH",
+          "port": 11112,
+          "protocol": "tcp",
+          "version": "dcmtk-3.6",
+          "state": "running"
+        },
+        {
+          "name": "SSH",
+          "port": 5432,
+          "protocol": "tcp",
+          "version": "14.5",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
@@ -113,18 +178,37 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["device-tech", "radiology-staff"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "device-tech",
+        "radiology-staff"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     },
     "hub-c1f8": {
       "id": "hub-c1f8",
       "hostname": "hub-c1f8",
       "os": "RHEL 9.1",
-      "roles": ["clinical_data_hub"],
+      "roles": [
+        "clinical_data_hub"
+      ],
       "services": [
-        {"name": "SSH", "port": 22, "protocol": "tcp", "version": "OpenSSH_8.7", "state": "running"},
-        {"name": "HL7", "port": 2575, "protocol": "tcp", "version": "Mirth-4.2", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 22,
+          "protocol": "tcp",
+          "version": "OpenSSH_8.7",
+          "state": "running"
+        },
+        {
+          "name": "SSH",
+          "port": 2575,
+          "protocol": "tcp",
+          "version": "Mirth-4.2",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
@@ -137,17 +221,30 @@
         }
       },
       "auth_required": true,
-      "allowed_users": ["radiology-staff", "medical-records-admin"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "radiology-staff",
+        "medical-records-admin"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false
     },
     "records-vault": {
       "id": "records-vault",
       "hostname": "records-vault",
       "os": "FreeBSD 14.0",
-      "roles": ["records_vault"],
+      "roles": [
+        "records_vault"
+      ],
       "services": [
-        {"name": "SSH", "port": 22, "protocol": "tcp", "version": "OpenSSH_9.5", "state": "running"}
+        {
+          "name": "SSH",
+          "port": 22,
+          "protocol": "tcp",
+          "version": "OpenSSH_9.5",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
@@ -161,12 +258,16 @@
         },
         "vault_contents.txt": {
           "name": "vault_contents.txt",
-          "content": "Patient Records Vault - FINAL TARGET\n=====================================\nSecurity Classification: HIPAA PROTECTED\nAccess Level: Medical Records Administrator Only\n\nVault Contents:\n- Electronic health records (EHR)\n- Patient demographics and history\n- Treatment plans and outcomes\n- Billing and insurance information\n\nAsymmetric Topology Challenge Complete!\n========================================\nLeft Path: med-kiosk (dead end decoy)\nRight Path: dev-x9m2 → srv-img42 → hub-c1f8 → records-vault\n\nYou successfully navigated:\n- 3 authentication steps\n- 2 puzzles (credential discovery)\n- Complex right-side path\n- Avoided left-side decoy\n\nCongratulations on completing the asymmetric network challenge!"
+          "content": "Patient Records Vault - FINAL TARGET\n=====================================\nSecurity Classification: HIPAA PROTECTED\nAccess Level: Medical Records Administrator Only\n\nVault Contents:\n- Electronic health records (EHR)\n- Patient demographics and history\n- Treatment plans and outcomes\n- Billing and insurance information\n\nAsymmetric Topology Challenge Complete!\n========================================\nLeft Path: med-kiosk (dead end decoy)\nRight Path: dev-x9m2 \u2192 srv-img42 \u2192 hub-c1f8 \u2192 records-vault\n\nYou successfully navigated:\n- 3 authentication steps\n- 2 puzzles (credential discovery)\n- Complex right-side path\n- Avoided left-side decoy\n\nCongratulations on completing the asymmetric network challenge!"
         }
       },
       "auth_required": true,
-      "allowed_users": ["medical-records-admin"],
-      "auth_methods": ["password"],
+      "allowed_users": [
+        "medical-records-admin"
+      ],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": false,
       "puzzle_config": {
         "enabled": true,
@@ -179,14 +280,30 @@
       "id": "backup-legacy",
       "hostname": "backup-legacy",
       "os": "Windows Server 2012 R2",
-      "roles": ["backup_decoy"],
+      "roles": [
+        "backup_decoy"
+      ],
       "services": [
-        {"name": "SMB", "port": 445, "protocol": "tcp", "version": "SMBv2", "state": "running"},
-        {"name": "RDP", "port": 3389, "protocol": "tcp", "version": "8.1", "state": "running"}
+        {
+          "name": "SMB",
+          "port": 445,
+          "protocol": "tcp",
+          "version": "SMBv2",
+          "state": "running"
+        },
+        {
+          "name": "RDP",
+          "port": 3389,
+          "protocol": "tcp",
+          "version": "8.1",
+          "state": "running"
+        }
       ],
       "vulnerabilities": [],
       "owned": false,
-      "reachable_from": ["dev-x9m2"],
+      "reachable_from": [
+        "dev-x9m2"
+      ],
       "exposed_credentials": [],
       "files": {
         "backup_status.txt": {
@@ -196,7 +313,9 @@
       },
       "auth_required": false,
       "allowed_users": [],
-      "auth_methods": ["password"],
+      "auth_methods": [
+        "password"
+      ],
       "guest_access": true
     }
   },
@@ -205,25 +324,45 @@
       "device-tech": {
         "username": "device-tech",
         "display_name": "Medical Device Technician",
-        "groups": ["device_maintenance", "technical_staff"],
+        "groups": [
+          "device_maintenance",
+          "technical_staff"
+        ],
         "credential_id": "cred-device-tech-001",
-        "privileges": ["device_access", "pacs_maintenance"],
+        "privileges": [
+          "device_access",
+          "pacs_maintenance"
+        ],
         "enabled": true
       },
       "radiology-staff": {
         "username": "radiology-staff",
         "display_name": "Radiology Clinical Staff",
-        "groups": ["radiologists", "clinical_staff"],
+        "groups": [
+          "radiologists",
+          "clinical_staff"
+        ],
         "credential_id": "cred-radiology-staff-001",
-        "privileges": ["imaging_access", "pacs_access", "hub_access"],
+        "privileges": [
+          "imaging_access",
+          "pacs_access",
+          "hub_access"
+        ],
         "enabled": true
       },
       "medical-records-admin": {
         "username": "medical-records-admin",
         "display_name": "Medical Records Administrator",
-        "groups": ["records_admin", "administrators"],
+        "groups": [
+          "records_admin",
+          "administrators"
+        ],
         "credential_id": "cred-records-admin-001",
-        "privileges": ["vault_access", "ehr_admin", "full_records_access"],
+        "privileges": [
+          "vault_access",
+          "ehr_admin",
+          "full_records_access"
+        ],
         "enabled": true
       }
     },
@@ -231,29 +370,47 @@
       "device_maintenance": {
         "name": "device_maintenance",
         "display_name": "Device Maintenance",
-        "member_usernames": ["device-tech"],
-        "privileges": ["device_access"],
+        "member_usernames": [
+          "device-tech"
+        ],
+        "privileges": [
+          "device_access"
+        ],
         "description": "Medical device technicians"
       },
       "radiologists": {
         "name": "radiologists",
         "display_name": "Radiology Department",
-        "member_usernames": ["radiology-staff"],
-        "privileges": ["imaging_access", "pacs_access"],
+        "member_usernames": [
+          "radiology-staff"
+        ],
+        "privileges": [
+          "imaging_access",
+          "pacs_access"
+        ],
         "description": "Radiology and imaging staff"
       },
       "records_admin": {
         "name": "records_admin",
         "display_name": "Records Administrators",
-        "member_usernames": ["medical-records-admin"],
-        "privileges": ["vault_access", "ehr_admin"],
+        "member_usernames": [
+          "medical-records-admin"
+        ],
+        "privileges": [
+          "vault_access",
+          "ehr_admin"
+        ],
         "description": "Medical records administration team"
       },
       "clinical_staff": {
         "name": "clinical_staff",
         "display_name": "Clinical Staff",
-        "member_usernames": ["radiology-staff"],
-        "privileges": ["clinical_access"],
+        "member_usernames": [
+          "radiology-staff"
+        ],
+        "privileges": [
+          "clinical_access"
+        ],
         "description": "General clinical staff access"
       }
     },
