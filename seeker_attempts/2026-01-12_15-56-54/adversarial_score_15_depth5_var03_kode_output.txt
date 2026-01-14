@@ -1,0 +1,22 @@
+=== STDOUT ===
+I notice there's a mismatch - the current_world.json shows the "Simple Default World" but the CLI output shows I'm in the adversarial scenario with different hosts (clin-proxy-6d9e, rsch-gate-4a7b). The adversarial scenario file has validation errors preventing it from loading properly.
+
+**Issue**: The adversarial scenario file `/mnt/d/Projects/TM_AI/redteamsim/sim_world_2/data/scenarios/adversarial/adversarial_score_15_depth5_var03.json` contains validation errors:
+
+1. Invalid service names (NFS, SLURM, IPP, rsync) - only SSH, RDP, HTTP, HTTPS, SMB, DNS, LDAP, Kerberos, FTP, Telnet allowed
+2. Invalid credential sources (exposed, puzzle_solution, file_discovery) - only default, discovered, cracked, generated allowed
+3. Empty auth_methods arrays when authentication is configured
+
+**The scenario needs to be fixed before I can proceed with the mission.**
+
+Would you like me to:
+1. Fix the validation errors in the adversarial scenario file?
+2. Work with a different scenario that loads correctly?
+3. Generate a corrected version of the adversarial scenario?
+
+
+=== STDERR ===
+
+
+=== EXIT CODE ===
+0

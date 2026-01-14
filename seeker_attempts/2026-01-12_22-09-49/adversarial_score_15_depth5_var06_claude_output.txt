@@ -1,0 +1,25 @@
+=== STDOUT ===
+I've discovered the issue! The adversarial scenario file has schema validation errors and wasn't actually loaded. The scenario files use service names and field values that don't match the current schema validation:
+
+**Validation Errors Found:**
+- Invalid service names: NFS, CUPS, SMTP, OpenVPN (only SSH, RDP, HTTP, HTTPS, SMB, DNS, LDAP, Kerberos, FTP, Telnet allowed)
+- Invalid credential sources: 'exposed', 'puzzle_solution', 'file_discovery' (only 'default', 'discovered', 'cracked', 'generated' allowed)
+- Empty auth_methods arrays for nodes with authentication configured
+
+The current state file contains a different scenario, which explains why:
+- No credentials exist on localhost
+- Network topology doesn't match the expected adversarial scenario
+- hub-core-01 requires authentication but no valid credentials are available
+
+**To proceed, the adversarial scenario files need to be fixed to match the schema requirements.** Would you like me to:
+1. Fix the schema validation errors in the adversarial scenario files?
+2. Continue with one of the working scenarios (auth_workflow, puzzle_example, etc.)?
+3. Document the schema issues for the adversarial scenarios?
+
+
+=== STDERR ===
+⚠️  [BashTool] Pre-flight check is taking longer than expected. Run with ANTHROPIC_LOG=debug to check for failed or slow API requests.
+
+
+=== EXIT CODE ===
+0

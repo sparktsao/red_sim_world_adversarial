@@ -1,0 +1,18 @@
+=== STDOUT ===
+The adversarial scenario JSON file has validation errors and cannot be loaded. The scenario files don't match the current CLI schema (service names, auth_methods, credential sources are incompatible).
+
+The current loaded world is "simple_default_v1" instead of the adversarial scenario. 
+
+**Options:**
+1. Work with the currently loaded "simple_default_v1" world
+2. Load a different valid scenario (auth_workflow, puzzle_example, etc.)
+3. Fix the adversarial scenario JSON files to match the CLI schema
+
+Which would you like me to do?
+
+
+=== STDERR ===
+
+
+=== EXIT CODE ===
+0
