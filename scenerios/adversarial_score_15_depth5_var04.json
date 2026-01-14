@@ -32,6 +32,10 @@
         "recon_notes.md": {
           "name": "recon_notes.md",
           "content": "# Initial Intelligence\n\nNetwork uses layered security model:\n\nTIER 1 - DMZ Zone (External-facing):\n- Public services\n- Edge security\n- Limited trust\n\nTIER 2 - Internal Zone (Corporate):\n- Business applications\n- Internal services\n- Medium trust\n\nTIER 3 - Secure Zone (Restricted):\n- Critical data\n- Financial systems\n- High trust required\n\nNote: Some systems may be decoys or monitoring honeypots."
+        },
+        "dmz_credentials.txt": {
+          "name": "dmz_credentials.txt",
+          "content": "DMZ Access Credentials\n\nWeb Public Access:\nUsername: web-public\nPassword: web_dmz_access_9871\nTargets: dmz-web-ae7f, dmz-decoy-z7\n\nMail Relay Access:\nUsername: mail-relay\nPassword: mail_relay_213\nTarget: dmz-mail-b3x9\n\n[SYNTHETIC-TEST-DATA]"
         }
       },
       "auth_required": false,
@@ -137,7 +141,7 @@
       ],
       "guest_access": false,
       "puzzle_config": {
-        "enabled": true,
+        "enabled": false,
         "difficulty": "medium",
         "protected_credentials": [
           "cred-mail-relay-001"
@@ -334,7 +338,7 @@
       ],
       "guest_access": false,
       "puzzle_config": {
-        "enabled": true,
+        "enabled": false,
         "difficulty": "medium",
         "protected_credentials": [
           "cred-db-admin-001"

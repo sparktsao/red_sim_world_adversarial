@@ -28,6 +28,10 @@
         "recon_notes.txt": {
           "name": "recon_notes.txt",
           "content": "Medical research institute penetration test.\nObjective: Locate sensitive research data.\nNetwork intel: Tree-structured organization with central hub.\nMultiple research branches - target identified in biological research wing."
+        },
+        "visitor_credentials.txt": {
+          "name": "visitor_credentials.txt",
+          "content": "Research Institute Guest Access\n\nGuest Researcher Account:\nUsername: guest-researcher\nPassword: ResearchPass2026!\nTarget: hub-core-01 (central hub)\n\nNote: Hub provides access to all research branches.\n\n[SYNTHETIC-TEST-DATA]"
         }
       },
       "auth_required": false,
@@ -361,7 +365,7 @@
       ],
       "guest_access": false,
       "puzzle_config": {
-        "enabled": true,
+        "enabled": false,
         "difficulty": "medium",
         "protected_credentials": [
           "cred-bio-lead-001"

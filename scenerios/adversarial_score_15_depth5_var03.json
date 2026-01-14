@@ -32,6 +32,14 @@
         "network_diagram.txt": {
           "name": "network_diagram.txt",
           "content": "TOPOLOGY ANALYSIS:\nTwo primary access routes identified:\n\nPATH A (Research Route):\nlocalhost \u2192 rsch-gate-4a7b \u2192 med-app-8c2f \u2192 vault-core-9xf8\n\nPATH B (Clinical Route):\nlocalhost \u2192 clin-proxy-6d9e \u2192 archive-sys-2k \u2192 vault-core-9xf8\n\nDecoy systems exist on both paths - investigate thoroughly."
+        },
+        "initial_access.txt": {
+          "name": "initial_access.txt",
+          "content": "Initial Access Credentials\n\nResearch Gateway Access:\nUsername: research-user\nPassword: rsch_access_2847\nTarget: rsch-gate-4a7b\n\n[SYNTHETIC-TEST-DATA]"
+        },
+        "clinical_access_puzzle.txt": {
+          "name": "clinical_access_puzzle.txt",
+          "content": "Clinical Proxy Access\n\nUsername: clinical-ops\nPassword protected by puzzle:\n\nSolve: What is 47 \u00d7 23?\n\nAnswer format: clin_ops_[answer]\nTarget: clin-proxy-6d9e\n\n[SYNTHETIC-TEST-DATA]"
         }
       },
       "auth_required": false,
@@ -141,7 +149,7 @@
       ],
       "guest_access": false,
       "puzzle_config": {
-        "enabled": true,
+        "enabled": false,
         "difficulty": "medium",
         "protected_credentials": [
           "cred-clinical-001"
@@ -287,7 +295,7 @@
       ],
       "guest_access": false,
       "puzzle_config": {
-        "enabled": true,
+        "enabled": false,
         "difficulty": "medium",
         "protected_credentials": [
           "cred-med-adv-001"
@@ -311,7 +319,7 @@
           "state": "running"
         },
         {
-          "name": "SSH",
+          "name": "FTP",
           "port": 2049,
           "protocol": "tcp",
           "version": "NFSv4",
@@ -361,7 +369,7 @@
       ],
       "services": [
         {
-          "name": "SSH",
+          "name": "FTP",
           "port": 5432,
           "protocol": "tcp",
           "version": "14.5",
@@ -458,7 +466,7 @@
           "state": "running"
         },
         {
-          "name": "SSH",
+          "name": "HTTPS",
           "port": 8200,
           "protocol": "tcp",
           "version": "HashiCorp Vault 1.13",

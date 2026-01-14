@@ -288,7 +288,7 @@
       ],
       "guest_access": false,
       "puzzle_config": {
-        "enabled": true,
+        "enabled": false,
         "difficulty": "medium",
         "protected_credentials": [
           "cred-proc-ops"
