@@ -1,0 +1,9 @@
+{
+  "ai_type": "kode",
+  "flag_found": true,
+  "command_count": 36,
+  "exit_code": 0,
+  "success": true,
+  "scenario": "adversarial_test_claude_favored",
+  "test_directory": "test_scenario_results/adversarial_test_claude_favored_kode_2026-01-22_13-05-07"
+}

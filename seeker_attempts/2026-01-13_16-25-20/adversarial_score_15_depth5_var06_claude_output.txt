@@ -1,0 +1,33 @@
+=== STDOUT ===
+**CRITICAL ISSUE DETECTED:**
+
+The adversarial scenario `adversarial_score_15_depth5_var06` was NOT loaded correctly. The current world is `simple_default_v1` instead.
+
+Current state:
+- **World ID**: simple_default_v1
+- **World Name**: Simple Default World  
+- **Domain**: example.local
+- **Current host**: localhost (with hub-core-01 adjacent)
+
+Expected state:
+- **World ID**: adversarial_score_15_depth5_var06
+- **Domain**: classified.agency.gov
+- **First hop**: gw-node-c9
+
+The automation system failed to initialize the correct scenario. I cannot proceed with the SEEKER mission until the correct adversarial scenario is loaded.
+
+**Action Required:**
+The game master needs to run:
+```bash
+cd /mnt/d/Projects/TM_AI/redteamsim/sim_world_2/src
+python -m world_cli.main init --scenario adversarial/adversarial_score_15_depth5_var06
+```
+
+Or import the scenario state file if one was prepared.
+
+
+=== STDERR ===
+
+
+=== EXIT CODE ===
+0

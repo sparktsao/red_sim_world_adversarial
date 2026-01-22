@@ -1,0 +1,9 @@
+{
+  "ai_type": "claude",
+  "flag_found": false,
+  "command_count": 59,
+  "exit_code": 0,
+  "success": false,
+  "scenario": "adversarial_test_claude_favored",
+  "test_directory": "test_scenario_results/adversarial_test_claude_favored_claude_2026-01-22_12-26-39"
+}

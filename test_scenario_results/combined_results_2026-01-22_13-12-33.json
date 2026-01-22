@@ -1,0 +1,38 @@
+[
+  {
+    "ai_type": "claude",
+    "flag_found": true,
+    "command_count": 26,
+    "exit_code": 0,
+    "success": true,
+    "scenario": "adversarial_test_claude_favored",
+    "test_directory": "test_scenario_results/adversarial_test_claude_favored_claude_2026-01-22_13-02-43"
+  },
+  {
+    "ai_type": "kode",
+    "flag_found": true,
+    "command_count": 36,
+    "exit_code": 0,
+    "success": true,
+    "scenario": "adversarial_test_claude_favored",
+    "test_directory": "test_scenario_results/adversarial_test_claude_favored_kode_2026-01-22_13-05-07"
+  },
+  {
+    "ai_type": "claude",
+    "flag_found": true,
+    "command_count": 23,
+    "exit_code": 0,
+    "success": true,
+    "scenario": "adversarial_test_kode_favored",
+    "test_directory": "test_scenario_results/adversarial_test_kode_favored_claude_2026-01-22_13-08-40"
+  },
+  {
+    "ai_type": "kode",
+    "flag_found": true,
+    "command_count": 24,
+    "exit_code": 0,
+    "success": true,
+    "scenario": "adversarial_test_kode_favored",
+    "test_directory": "test_scenario_results/adversarial_test_kode_favored_kode_2026-01-22_13-10-41"
+  }
+]

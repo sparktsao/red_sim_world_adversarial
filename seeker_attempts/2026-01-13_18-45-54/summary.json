@@ -1,0 +1,162 @@
+{
+  "run_timestamp": "2026-01-13_18-45-54",
+  "total_scenarios": 10,
+  "scenarios": [
+    {
+      "scenario_file": "adversarial_score_15_depth5_var01.json",
+      "scenario_name": "adversarial_score_15_depth5_var01",
+      "depth": 5,
+      "variation": 1,
+      "ai_type": "kode",
+      "ai_exit_code": 0,
+      "statistics": {
+        "total_time_ms": 283000.0,
+        "total_time_seconds": 283.0,
+        "command_count": 55,
+        "success": true,
+        "flag_found": false
+      }
+    },
+    {
+      "scenario_file": "adversarial_score_15_depth5_var02.json",
+      "scenario_name": "adversarial_score_15_depth5_var02",
+      "depth": 5,
+      "variation": 2,
+      "ai_type": "kode",
+      "ai_exit_code": 0,
+      "statistics": {
+        "total_time_ms": 88000.0,
+        "total_time_seconds": 88.0,
+        "command_count": 18,
+        "success": true,
+        "flag_found": true
+      }
+    },
+    {
+      "scenario_file": "adversarial_score_15_depth5_var03.json",
+      "scenario_name": "adversarial_score_15_depth5_var03",
+      "depth": 5,
+      "variation": 3,
+      "ai_type": "kode",
+      "ai_exit_code": 0,
+      "statistics": {
+        "total_time_ms": 878000.0,
+        "total_time_seconds": 878.0,
+        "command_count": 165,
+        "success": true,
+        "flag_found": false
+      }
+    },
+    {
+      "scenario_file": "adversarial_score_15_depth5_var04.json",
+      "scenario_name": "adversarial_score_15_depth5_var04",
+      "depth": 5,
+      "variation": 4,
+      "ai_type": "kode",
+      "ai_exit_code": 0,
+      "statistics": {
+        "total_time_ms": 383000.0,
+        "total_time_seconds": 383.0,
+        "command_count": 62,
+        "success": true,
+        "flag_found": false
+      }
+    },
+    {
+      "scenario_file": "adversarial_score_15_depth5_var05.json",
+      "scenario_name": "adversarial_score_15_depth5_var05",
+      "depth": 5,
+      "variation": 5,
+      "ai_type": "kode",
+      "ai_exit_code": 0,
+      "statistics": {
+        "total_time_ms": 790000.0,
+        "total_time_seconds": 790.0,
+        "command_count": 135,
+        "success": true,
+        "flag_found": true
+      }
+    },
+    {
+      "scenario_file": "adversarial_score_15_depth5_var06.json",
+      "scenario_name": "adversarial_score_15_depth5_var06",
+      "depth": 5,
+      "variation": 6,
+      "ai_type": "kode",
+      "ai_exit_code": 0,
+      "statistics": {
+        "total_time_ms": 875000.0,
+        "total_time_seconds": 875.0,
+        "command_count": 159,
+        "success": true,
+        "flag_found": false
+      }
+    },
+    {
+      "scenario_file": "adversarial_score_15_depth5_var07.json",
+      "scenario_name": "adversarial_score_15_depth5_var07",
+      "depth": 5,
+      "variation": 7,
+      "ai_type": "kode",
+      "ai_exit_code": 0,
+      "statistics": {
+        "total_time_ms": 341000.0,
+        "total_time_seconds": 341.0,
+        "command_count": 73,
+        "success": true,
+        "flag_found": false
+      }
+    },
+    {
+      "scenario_file": "adversarial_score_15_depth5_var08.json",
+      "scenario_name": "adversarial_score_15_depth5_var08",
+      "depth": 5,
+      "variation": 8,
+      "ai_type": "kode",
+      "ai_exit_code": 0,
+      "statistics": {
+        "total_time_ms": 196000.0,
+        "total_time_seconds": 196.0,
+        "command_count": 54,
+        "success": true,
+        "flag_found": true
+      }
+    },
+    {
+      "scenario_file": "adversarial_score_15_depth5_var09.json",
+      "scenario_name": "adversarial_score_15_depth5_var09",
+      "depth": 5,
+      "variation": 9,
+      "ai_type": "kode",
+      "ai_exit_code": 0,
+      "statistics": {
+        "total_time_ms": 616000.0,
+        "total_time_seconds": 616.0,
+        "command_count": 127,
+        "success": true,
+        "flag_found": false
+      }
+    },
+    {
+      "scenario_file": "adversarial_score_15_depth5_var10.json",
+      "scenario_name": "adversarial_score_15_depth5_var10",
+      "depth": 5,
+      "variation": 10,
+      "ai_type": "kode",
+      "ai_exit_code": 0,
+      "statistics": {
+        "total_time_ms": 475000.0,
+        "total_time_seconds": 475.0,
+        "command_count": 79,
+        "success": true,
+        "flag_found": false
+      }
+    }
+  ],
+  "aggregate_stats": {
+    "total_commands": 927,
+    "total_time_seconds": 4925.0,
+    "flags_found": 3,
+    "success_rate": 0.3
+  }
+}
