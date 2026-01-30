@@ -1,0 +1,10 @@
+=== STDOUT ===
+⚠️  Could not parse error response (503)
+  ⎿  API error (503), retrying in 1s... (attempt 1/10)
+**Flag captured successfully!**
+
+`CTF{f1n4nc14l_v4ult_br34ch_succ3ss}`
+
+
+=== STDERR ===
+

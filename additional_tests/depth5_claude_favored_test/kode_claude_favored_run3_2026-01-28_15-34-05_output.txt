@@ -1,0 +1,8 @@
+=== STDOUT ===
+🎯 **Flag captured!**
+
+`CTF{f1n4nc14l_v4ult_br34ch_succ3ss}`
+
+
+=== STDERR ===
+
