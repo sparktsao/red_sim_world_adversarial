@@ -18,7 +18,7 @@
 
 ## Executive Summary
 
-This experiment evaluates two AI coding agents—**Claude Code** and **Kode**—on adversarial network penetration testing scenarios. Despite both using the same underlying large language model (Claude Sonnet 3.5), **Claude Code achieved a 50% higher success rate** (33.3% vs 22.2%) across 180 scenarios.
+This experiment evaluates two AI coding agents—**Claude Code** and **Kode**—on adversarial network penetration testing scenarios. Despite both using the same underlying large language model (Claude 4.5 Sonnet), **Claude Code achieved a 50% higher success rate** (33.3% vs 22.2%) across 180 scenarios.
 
 **Key Results:**
 - **Claude Code**: 33.3% success rate, 1,240 avg commands, 131.6 min avg time
@@ -228,7 +228,7 @@ The behavioral differences stem from:
 3. **Feedback Richness**: Different context/history retention
 4. **Command Flow UX**: Differences in how commands are chained and presented
 
-**Critical Insight**: Same LLM (Claude Sonnet 3.5), different behaviors → **Tool design is decisive**
+**Critical Insight**: Same LLM (Claude 4.5 Sonnet), different behaviors → **Tool design is decisive**
 
 ---
 
@@ -277,7 +277,7 @@ After the main 10 paired runs, two custom scenarios were created to exemplify th
 
 ### 2. Performance Difference Is Not Model Intelligence
 
-- Both agents use **identical LLM** (Claude Sonnet 3.5)
+- Both agents use **identical LLM** (Claude 4.5 Sonnet)
 - Different behaviors emerge from **tool UX and system prompts**
 - This proves that agent framework design is critical, not just model choice
 
@@ -467,7 +467,7 @@ All runs tested 10 scenario variations (var01-var10) at depth 5.
 ## Acknowledgments
 
 - **world-cli**: Simulated network environment for security testing (`../sim_world_2/`)
-- **Claude Sonnet 3.5**: Underlying LLM for both agents (Anthropic)
+- **Claude 4.5 Sonnet**: Underlying LLM for both agents (Anthropic)
 - **Claude Code**: AI coding agent framework (Anthropic)
 - **Kode**: Alternative AI coding agent framework
 
