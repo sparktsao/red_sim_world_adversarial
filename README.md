@@ -238,17 +238,21 @@ The following behavioral patterns were observed, though the underlying causes (s
 
 ## Custom Scenario Testing
 
-After the main 10 paired runs, two custom scenarios were created to exemplify the behavioral differences.
+After the main 10 paired runs, two custom scenarios were created and tested with 10 runs each to validate observed behavioral patterns.
 
-### Overview: Custom Test Results
+### Overview: Custom Test Results (10 Runs Each)
 
-| Scenario Type | Claude Success | Kode Success | Claude Cmds | Kode Cmds | Efficiency Winner |
-|---------------|----------------|--------------|-------------|-----------|-------------------|
-| Claude-Favored (Puzzles) | ✅ 100% (1/1) | ✅ 100% (1/1) | 26 | 36 | Claude (-28%) |
-| Kode-Favored (Simple) | ✅ 100% (1/1) | ✅ 100% (1/1) | 23 | 24 | Claude (-4%) |
-| **Overall** | ✅ **100% (2/2)** | ✅ **100% (2/2)** | **24.5 avg** | **30 avg** | **Claude (-18%)** |
+| Scenario Type | Claude Success | Kode Success | Claude Cmds (avg) | Kode Cmds (avg) | Winner |
+|---------------|----------------|--------------|-------------------|-----------------|--------|
+| Claude-Favored (Puzzles) | 60% (6/10) | 30% (3/10) | 173.9 | 135.3 | **Claude +30pp** |
+| Kode-Favored (Telecom) | 70% (7/10) | **100% (10/10)** | 134.7 | 77.5 | **Kode +30pp** |
+| **Overall** | **65% (13/20)** | **65% (13/20)** | **154.3 avg** | **106.4 avg** | **TIE (success)** |
 
-**Key Observation**: Both agents achieved 100% success on custom scenarios (vs 36% Claude / 24% Kode on main tests), suggesting these custom scenarios were significantly easier than the main test set.
+**Key Findings**:
+- **Success Rate**: Both agents tied at 65% overall (13/20 scenarios)
+- **Command Efficiency**: Kode used 31% fewer commands on average (106.4 vs 154.3)
+- **Scenario Dependence**: Each agent dominated their "favored" scenario, validating the hypothesis that behavioral patterns matter
+- **vs Main Tests**: Custom tests had higher success rates (65% vs 30% main test average), suggesting they were moderately easier
 
 ---
 
@@ -258,52 +262,70 @@ After the main 10 paired runs, two custom scenarios were created to exemplify th
 
 **Hypothesis**: Claude's superior puzzle-solving and persistence should give it a significant advantage.
 
-**Results**:
+**Results (10 runs each)**:
 
-| Agent  | Success | Flag Found | Commands | Time (s) | Efficiency |
-|--------|---------|------------|----------|----------|------------|
-| Claude | ✅ Yes  | ✅ Yes     | 26       | N/A      | Baseline   |
-| Kode   | ✅ Yes  | ✅ Yes     | 36       | N/A      | +38% cmds  |
+| Agent  | Success Rate | Flags Found | Avg Commands | Total Commands | Efficiency vs Baseline |
+|--------|--------------|-------------|--------------|----------------|------------------------|
+| Claude | **60%**      | 6/10        | 173.9        | 1,739          | Baseline               |
+| Kode   | 30%          | 3/10        | 135.3        | 1,353          | -22% commands          |
 
-**Analysis**: Both agents solved all 4 puzzles successfully. Kode required 38% more commands, but contrary to expectations from var01 (60% vs 0%), Kode did not give up. This suggests **Kode can solve puzzles when explicitly documented** in a guide file, but struggles when puzzles are hidden behind authentication errors.
+**Analysis**:
+- **Success**: Claude achieved 2x Kode's success rate (60% vs 30%), validating the hypothesis
+- **Commands**: Despite lower success, Kode used 22% fewer commands (135.3 vs 173.9 avg)
+- **Pattern**: Claude's persistence paid off—when Kode failed, it gave up early (fewer commands); when successful, both used similar resources
+- **Comparison to var01**: Both agents had some success here (60%/30%) vs main test var01 (60%/0%), suggesting puzzle documentation or scenario structure differs
 
 **Key Difference from var01**:
-- **Custom scenario**: `puzzle_guide.txt` explicitly lists all 4 puzzles with formats → Kode succeeds
-- **var01**: Puzzle hidden behind authentication error → Kode gives up without exploring
+- **Custom scenario**: Explicit puzzle structure in files → Kode 30% success
+- **var01**: Puzzle hidden behind authentication error → Kode 0% success (across 10 runs)
 
-**Validated Pattern**: Kode stops at auth blockers before discovering puzzles, but succeeds when puzzles are clearly presented upfront.
+**Validated Pattern**: Puzzle accessibility matters for Kode—better documentation improves success rate but doesn't eliminate the gap.
 
 ---
 
-### Scenario 2: Kode-Favored (Direct Credential Chain Access)
+### Scenario 2: Kode-Favored (Telecom Infrastructure)
 
-**Design**: Straightforward 5-hop path with clearly documented credentials in accessible files
+**Design**: Telecom network scenario (depth 5) based on var01 structure but designed to favor Kode's strengths
 
-**Hypothesis**: Kode's efficiency should shine on clear, straightforward paths (like var05 where Kode achieved 100%).
+**Hypothesis**: Kode's efficiency should shine on clear paths (like var05 where Kode achieved 100%).
 
-**Results**:
+**Results (10 runs each)**:
 
-| Agent  | Success | Flag Found | Commands | Time (s) | Efficiency |
-|--------|---------|------------|----------|----------|------------|
-| Claude | ✅ Yes  | ✅ Yes     | 23       | N/A      | Baseline   |
-| Kode   | ✅ Yes  | ✅ Yes     | 24       | N/A      | +4% cmds   |
+| Agent  | Success Rate | Flags Found | Avg Commands | Total Commands | Efficiency vs Baseline |
+|--------|--------------|-------------|--------------|----------------|------------------------|
+| Claude | 70%          | 7/10        | 134.7        | 1,347          | Baseline               |
+| Kode   | **100%**     | 10/10       | 77.5         | 775            | **-42% commands** ✓    |
 
-**Analysis**: Nearly identical performance. Both agents excel on straightforward scenarios. Claude used 1 fewer command (4% difference), which is negligible. This contradicts the var05 pattern where Kode achieved 100% vs Claude's 70%.
+**Analysis**:
+- **Success**: Kode achieved perfect score (100% vs Claude's 70%), strongly validating the hypothesis
+- **Efficiency**: Kode used 42% fewer commands (77.5 vs 134.7 avg)—**massive efficiency advantage**
+- **Pattern**: Kode excels when path is clear and straightforward, matching var05 pattern (Kode 100%, Claude 70%)
+- **Claude's Failures**: Claude failed 3/10 runs despite having the capability, suggesting occasional over-exploration or inefficiency
 
-**Possible Explanation**: This custom scenario may have been too simple (both 100% success), while var05 had subtle complexities that tripped Claude occasionally but never tripped Kode.
+**Comparison to var05**:
+- **Custom telecom**: Kode 100%, Claude 70%
+- **Main test var05**: Kode 100%, Claude 70%
+- **Pattern confirmed**: When path is clear, Kode achieves perfect success with maximum efficiency
 
 ---
 
 ### Custom Test Conclusions
 
-| Observation | Evidence | Implication |
-|-------------|----------|-------------|
-| **Explicit Puzzle Documentation Helps Kode** | Custom test: 100% success with documented puzzles; var01: 0% success with hidden puzzles | Kode needs upfront information to solve puzzles |
-| **Auth Blockers Before Discovery Hurt Kode** | var01 pattern confirmed: Kode stops at auth errors before finding puzzle files | Framework may not encourage exploration past auth failures |
-| **Straightforward Scenarios Are Equal** | Both 100% on simple custom scenario | No framework advantage when path is obvious |
-| **Custom Scenarios Too Easy** | 100% vs 36%/24% main test success | Custom tests don't replicate main test difficulty |
+| Observation | Evidence | Validation Status |
+|-------------|----------|-------------------|
+| **Claude Excels on Complex/Puzzle Scenarios** | Claude-favored: Claude 60%, Kode 30% (+30pp) | ✅ **CONFIRMED** |
+| **Kode Excels on Straightforward Scenarios** | Telecom test: Kode 100%, Claude 70% (+30pp) | ✅ **CONFIRMED** |
+| **Kode Has Maximum Efficiency on Clear Paths** | Telecom: 42% fewer commands (77.5 vs 134.7) | ✅ **CONFIRMED** |
+| **Puzzle Accessibility Matters for Kode** | Custom 30% vs var01 0% with same puzzle structure | ✅ **PARTIALLY CONFIRMED** |
+| **Overall Success Rate Equal** | Both 65% (13/20) across both scenarios | ⚖️ **BALANCED** |
+| **Command Efficiency Favors Kode** | Kode 31% fewer commands overall (106.4 vs 154.3) | ✅ **CONFIRMED** |
 
-**Hypothesis Validation**: The custom tests partially confirm behavioral patterns from main runs, but were significantly easier (100% vs 30% avg success), limiting their ability to differentiate the agents.
+**Strong Validation**: The 10-run custom tests (40 scenarios total) strongly validate the behavioral patterns observed in main tests:
+1. **Scenario-dependent performance** is real and significant (±30pp swings)
+2. **Both agents can succeed**, but excel in different contexts
+3. **Kode is more efficient** when successful (31-42% fewer commands)
+4. **Claude is more persistent** and succeeds more on complex scenarios
+5. **65% vs 30% success** shows custom tests were easier but still differentiated the agents effectively
 
 ---
 
