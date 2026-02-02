@@ -244,15 +244,13 @@ After the main 10 paired runs, two custom scenarios were created and tested with
 
 | Scenario Type | Claude Success | Kode Success | Claude Cmds (avg) | Kode Cmds (avg) | Winner |
 |---------------|----------------|--------------|-------------------|-----------------|--------|
-| Claude-Favored (Puzzles) | 60% (6/10) | 30% (3/10) | 173.9 | 135.3 | **Claude +30pp** |
-| Kode-Favored (Telecom) | 70% (7/10) | **100% (10/10)** | 134.7 | 77.5 | **Kode +30pp** |
-| **Overall** | **65% (13/20)** | **65% (13/20)** | **154.3 avg** | **106.4 avg** | **TIE (success)** |
+| Claude-Favored (Puzzles) | 60% (6/10) | 30% (3/10) | 173.9 | 135.3 | **Claude +30%** |
+| Kode-Favored (Telecom) | 70% (7/10) | **100% (10/10)** | 134.7 | 77.5 | **Kode +30%** |
 
 **Key Findings**:
-- **Success Rate**: Both agents tied at 65% overall (13/20 scenarios)
-- **Command Efficiency**: Kode used 31% fewer commands on average (106.4 vs 154.3)
-- **Scenario Dependence**: Each agent dominated their "favored" scenario, validating the hypothesis that behavioral patterns matter
-- **vs Main Tests**: Custom tests had higher success rates (65% vs 30% main test average), suggesting they were moderately easier
+- **Scenario Dependence**: Each agent dominated their "favored" scenario by 30%, validating the hypothesis that behavioral patterns matter
+- **Command Efficiency**: Kode more efficient on telecom (42% fewer commands), Claude less efficient on puzzles (28% more commands)
+- **vs Main Tests**: Custom tests had higher success rates (avg 65% vs 30% main test average), suggesting they were moderately easier
 
 ---
 
